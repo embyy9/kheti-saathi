@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kheti Saathi — Pitch Deck</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark:  #1a3a1a;
+    --green-mid:   #2d5a2d;
+    --green-light: #4a8c4a;
+    --cream:       #f5f0e8;
+    --cream-dark:  #ede7d8;
+    --amber:       #c8973a;
+    --text:        #1a1a1a;
+    --text-mid:    #3a3a3a;
+    --text-muted:  #6b6b6b;
+    --white:       #ffffff;
+    --rule:        rgba(26,58,26,0.12);
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Slide layout ───────────────────────────── */
+  .slide {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    break-after: page;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  /* ── Shared typography ──────────────────────── */
+  .kicker {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green-light);
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.08;
+    color: var(--green-dark);
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--green-dark);
+  }
+
+  h3 {
+    font-size: clamp(1rem, 1.8vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--green-dark);
+  }
+
+  p, li {
+    font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+    line-height: 1.65;
+    color: var(--text-mid);
+  }
+
+  .lead {
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    line-height: 1.55;
+    color: var(--text-mid);
+    font-weight: 400;
+  }
+
+  .num {
+    font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--green-dark);
+  }
+
+  .num-unit {
+    font-size: clamp(1rem, 2vw, 1.6rem);
+    font-weight: 500;
+    color: var(--green-light);
+    margin-left: 4px;
+  }
+
+  .num-label {
+    font-size: clamp(0.72rem, 1.1vw, 0.9rem);
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* ── Slide 1 — Title ────────────────────────── */
+  #s1 {
+    background: var(--green-dark);
+    justify-content: flex-end;
+    padding: 6% 8%;
+  }
+
+  #s1 .hindi {
+    font-size: clamp(0.95rem, 1.6vw, 1.3rem);
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+    margin-bottom: 2%;
+  }
+
+  #s1 h1 {
+    color: var(--white);
+    font-size: clamp(3rem, 7vw, 6rem);
+    margin-bottom: 2%;
+  }
+
+  #s1 .tagline {
+    font-size: clamp(0.95rem, 1.6vw, 1.4rem);
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+    max-width: 54%;
+    line-height: 1.6;
+    margin-bottom: 7%;
+  }
+
+  #s1 .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 2.5%;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    padding-top: 3%;
+  }
+
+  #s1 .meta-item {
+    font-size: clamp(0.68rem, 1vw, 0.82rem);
+    color: rgba(255,255,255,0.45);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  #s1 .dot { color: rgba(255,255,255,0.2); }
+
+  #s1 .badge {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: clamp(0.68rem, 1vw, 0.8rem);
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    margin-left: auto;
+  }
+
+  /* ── Slide 2 — Problem ──────────────────────── */
+  #s2 {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+  }
+
+  #s2 .left {
+    background: var(--green-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8%;
+  }
+
+  #s2 .left .kicker { color: rgba(255,255,255,0.45); }
+  #s2 .left h2 { color: var(--white); margin-top: 3%; }
+
+  #s2 .right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8%;
+    gap: 7%;
+  }
+
+  .stat-block { display: flex; flex-direction: column; gap: 4px; }
+
+  .stat-block .num { color: var(--green-dark); }
+
+  /* ── Slide 3 — Solution ─────────────────────── */
+  #s3 {
+    background: var(--cream);
+    padding: 7% 8%;
+    gap: 5%;
+    justify-content: center;
+  }
+
+  #s3 .top {
+    display: flex;
+    flex-direction: column;
+    gap: 2%;
+  }
+
+  #s3 .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3%;
+    align-items: start;
+  }
+
+  .sol-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 7% 8%;
+    display: flex;
+    flex-direction: column;
+    gap: 7%;
+    border: 1px solid var(--rule);
+  }
+
+  .sol-icon {
+    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+    line-height: 1;
+  }
+
+  /* ── Slide 4 — Users ────────────────────────── */
+  #s4 {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+  }
+
+  #s4 .left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8%;
+    gap: 5%;
+  }
+
+  #s4 .right {
+    background: var(--cream-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8%;
+    gap: 6%;
+  }
+
+  .user-attr {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 5%;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .user-attr:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .attr-label {
+    font-size: clamp(0.68rem, 1vw, 0.8rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .attr-value {
+    font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── Slide 5 — Voice Loop ───────────────────── */
+  #s5 {
+    background: var(--cream);
+    padding: 6% 8%;
+    gap: 5%;
+    justify-content: center;
+  }
+
+  .flow-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    flex: 1;
+    gap: 0;
+  }
+
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10%;
+    padding: 0 4%;
+  }
+
+  .flow-circle {
+    width: clamp(60px, 10vw, 100px);
+    height: clamp(60px, 10vw, 100px);
+    border-radius: 50%;
+    background: var(--green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+    flex-shrink: 0;
+  }
+
+  .flow-step p {
+    font-size: clamp(0.72rem, 1.1vw, 0.9rem);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .flow-step h3 {
+    font-size: clamp(0.82rem, 1.3vw, 1.05rem);
+    color: var(--green-dark);
+  }
+
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green-light);
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    opacity: 0.6;
+  }
+
+  /* ── Slide 6 — Tech Stack ───────────────────── */
+  #s6 {
+    background: var(--green-dark);
+    padding: 7% 8%;
+    gap: 6%;
+  }
+
+  #s6 .kicker { color: rgba(255,255,255,0.45); }
+  #s6 h2 { color: var(--white); }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3%;
+    flex: 1;
+  }
+
+  .tech-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 7% 8%;
+    display: flex;
+    flex-direction: column;
+    gap: 8%;
+  }
+
+  .tech-card .layer {
+    font-size: clamp(0.62rem, 0.9vw, 0.75rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .tech-card h3 {
+    color: var(--white);
+    font-size: clamp(0.88rem, 1.4vw, 1.1rem);
+  }
+
+  .tech-card p {
+    color: rgba(255,255,255,0.55);
+    font-size: clamp(0.72rem, 1.1vw, 0.88rem);
+    line-height: 1.55;
+  }
+
+  /* ── Slide 7 — Market ───────────────────────── */
+  #s7 {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    padding: 0;
+  }
+
+  #s7 .left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8%;
+    gap: 5%;
+  }
+
+  #s7 .right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8%;
+    gap: 6%;
+    border-left: 1px solid var(--rule);
+  }
+
+  .market-num { display: flex; flex-direction: column; gap: 4px; }
+  .market-num + .market-num { padding-top: 7%; border-top: 1px solid var(--rule); }
+
+  .gtm-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 5%;
+  }
+
+  .gtm-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green-light);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  /* ── Slide 8 — CTA ──────────────────────────── */
+  #s8 {
+    background: var(--green-dark);
+    justify-content: center;
+    align-items: center;
+    padding: 8%;
+    text-align: center;
+    gap: 4%;
+  }
+
+  #s8 h2 {
+    color: var(--white);
+    font-size: clamp(2rem, 4.5vw, 3.8rem);
+  }
+
+  #s8 .sub {
+    color: rgba(255,255,255,0.65);
+    font-size: clamp(0.95rem, 1.6vw, 1.3rem);
+    max-width: 55%;
+    line-height: 1.6;
+  }
+
+  #s8 .links {
+    display: flex;
+    gap: 3%;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2%;
+  }
+
+  #s8 .link-pill {
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    padding: 1% 4%;
+    font-size: clamp(0.78rem, 1.2vw, 1rem);
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  #s8 .link-pill strong {
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  #s8 .hackathon-note {
+    font-size: clamp(0.65rem, 1vw, 0.8rem);
+    color: rgba(255,255,255,0.3);
+    margin-top: 4%;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── Slide number ───────────────────────────── */
+  .slide-num {
+    position: absolute;
+    bottom: 3%;
+    right: 4%;
+    font-size: clamp(0.6rem, 0.8vw, 0.72rem);
+    color: rgba(255,255,255,0.2);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .slide-num.dark { color: rgba(26,26,26,0.2); }
+
+  /* ── Print ──────────────────────────────────── */
+  @media print {
+    body { background: white; }
+    .slide {
+      max-width: none;
+      width: 100%;
+      margin: 0;
+      page-break-after: always;
+    }
+  }
+
+  @media screen {
+    body { padding: 0; }
+    .slide { margin: 0 auto; display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Slide 1 — Title ──────────────────────── -->
+<div class="slide" id="s1">
+  <p class="hindi">खेती साथी</p>
+  <h1>Kheti Saathi</h1>
+  <p class="tagline">A voice-first farm advisory companion for smallholder farmers in rural India — speak Hindi, get instant help.</p>
+  <div class="meta-row">
+    <span class="meta-item">Scaler Build for Bharat Hackathon 2026</span>
+    <span class="dot">·</span>
+    <span class="meta-item">Livelihoods & Small Business</span>
+    <span class="badge">github.com/embyy9/kheti-saathi</span>
+  </div>
+  <span class="slide-num">01 / 08</span>
+</div>
+
+<!-- ── Slide 2 — Problem ─────────────────────── -->
+<div class="slide" id="s2">
+  <div class="left">
+    <span class="kicker">The Problem</span>
+    <h2>When crops fail, farmers have no one to call</h2>
+  </div>
+  <div class="right">
+    <div class="stat-block">
+      <div>
+        <span class="num">86</span><span class="num-unit">%</span>
+      </div>
+      <p class="num-label">of Indian farmers are smallholders with no expert on call</p>
+    </div>
+    <div class="stat-block">
+      <div>
+        <span class="num">600M</span>
+      </div>
+      <p class="num-label">people depend on agriculture in India</p>
+    </div>
+    <div class="stat-block">
+      <div>
+        <span class="num">1</span><span class="num-unit">extension worker</span>
+      </div>
+      <p class="num-label">per 800 farmers — far too few to reach everyone in time</p>
+    </div>
+    <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2%; line-height:1.6;">
+      Existing apps require literacy, good internet, and English. The farmers who need help most are left out entirely.
+    </p>
+  </div>
+  <span class="slide-num dark">02 / 08</span>
+</div>
+
+<!-- ── Slide 3 — Solution ────────────────────── -->
+<div class="slide" id="s3">
+  <div class="top">
+    <span class="kicker">The Solution</span>
+    <h2>Ask in Hindi. Get expert advice in seconds.</h2>
+  </div>
+  <div class="cards">
+    <div class="sol-card">
+      <span class="sol-icon">🎙</span>
+      <div>
+        <h3>Voice-first</h3>
+        <p>Farmers speak naturally in Hindi or Hinglish. No typing, no menus — just ask.</p>
+      </div>
+    </div>
+    <div class="sol-card">
+      <span class="sol-icon">🌾</span>
+      <div>
+        <h3>Instant advisory</h3>
+        <p>Crop diagnosis, mandi prices, weather forecasts, and government scheme guidance in one place.</p>
+      </div>
+    </div>
+    <div class="sol-card">
+      <span class="sol-icon">🌐</span>
+      <div>
+        <h3>Works everywhere</h3>
+        <p>Demo mode runs fully offline — no API key needed. Any Android Chrome user can try it today.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num dark">03 / 08</span>
+</div>
+
+<!-- ── Slide 4 — Users ───────────────────────── -->
+<div class="slide" id="s4">
+  <div class="left">
+    <span class="kicker">Who We Serve</span>
+    <h2>The smallholder farmer of the Hindi belt</h2>
+    <p class="lead">86 million smallholder families farming 1–5 acres across UP, MP, Bihar, Rajasthan, Haryana — the backbone of Indian agriculture.</p>
+  </div>
+  <div class="right">
+    <div class="user-attr">
+      <span class="attr-label">Farm size</span>
+      <span class="attr-value">1–5 acres (owns or leases)</span>
+    </div>
+    <div class="user-attr">
+      <span class="attr-label">Language</span>
+      <span class="attr-value">Hindi, Hinglish — limited English literacy</span>
+    </div>
+    <div class="user-attr">
+      <span class="attr-label">Device</span>
+      <span class="attr-value">Android smartphone, low-end data plan</span>
+    </div>
+    <div class="user-attr">
+      <span class="attr-label">Pain point</span>
+      <span class="attr-value">No expert advice when crops fail or prices drop</span>
+    </div>
+    <div class="user-attr">
+      <span class="attr-label">Secondary users</span>
+      <span class="attr-value">Agricultural extension officers, input dealers</span>
+    </div>
+  </div>
+  <span class="slide-num dark">04 / 08</span>
+</div>
+
+<!-- ── Slide 5 — Voice Loop ──────────────────── -->
+<div class="slide" id="s5">
+  <div class="top">
+    <span class="kicker">How It Works</span>
+    <h2>The voice loop — from field to answer in &lt; 3 seconds</h2>
+  </div>
+  <div class="flow-row">
+    <div class="flow-step">
+      <div class="flow-circle">🎙</div>
+      <h3>Farmer speaks</h3>
+      <p>Hindi or Hinglish, natural speech</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-circle">🧠</div>
+      <h3>Intent detected</h3>
+      <p>Crop · Mandi · Weather · Scheme</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-circle">⚡</div>
+      <h3>AI advisory</h3>
+      <p>Claude Haiku or offline mock</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-circle">🔊</div>
+      <h3>Spoken reply</h3>
+      <p>Google हिन्दी neural TTS</p>
+    </div>
+  </div>
+  <span class="slide-num dark">05 / 08</span>
+</div>
+
+<!-- ── Slide 6 — Tech Stack ──────────────────── -->
+<div class="slide" id="s6">
+  <span class="kicker">Technology</span>
+  <h2>Built on open web standards — zero install required</h2>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <span class="layer">Voice Input</span>
+      <h3>Web Speech API</h3>
+      <p>Browser-native, no SDK, hi-IN locale. Works in Chrome on desktop and Android.</p>
+    </div>
+    <div class="tech-card">
+      <span class="layer">Voice Output</span>
+      <h3>Speech Synthesis API</h3>
+      <p>Google हिन्दी neural voice priority. Rate 0.82, pitch 0.95 for rural listener clarity.</p>
+    </div>
+    <div class="tech-card">
+      <span class="layer">Backend</span>
+      <h3>Node.js + Express</h3>
+      <p>Single container via Docker Compose. Runs on any cloud or local machine in one command.</p>
+    </div>
+    <div class="tech-card">
+      <span class="layer">AI Layer</span>
+      <h3>Claude Haiku 5.5</h3>
+      <p>Fast, low-cost Hindi responses. Graceful offline fallback with pre-written mock advisory data.</p>
+    </div>
+  </div>
+  <span class="slide-num">06 / 08</span>
+</div>
+
+<!-- ── Slide 7 — Market & Go-to-Market ──────── -->
+<div class="slide" id="s7">
+  <div class="left">
+    <span class="kicker">Market Opportunity</span>
+    <h2>A large, underserved market with growing smartphone penetration</h2>
+    <div class="market-num">
+      <div><span class="num">86M</span></div>
+      <p class="num-label">smallholder farming families in India — primary target</p>
+    </div>
+    <div class="market-num">
+      <div><span class="num">1.2B</span></div>
+      <p class="num-label">mobile subscribers; rural smartphone growth 18% YoY</p>
+    </div>
+  </div>
+  <div class="right">
+    <span class="kicker">Go-to-Market</span>
+    <div style="display:flex; flex-direction:column; gap:5%;">
+      <div class="gtm-item">
+        <span class="gtm-dot"></span>
+        <div>
+          <h3 style="font-size:clamp(0.82rem,1.3vw,1rem); margin-bottom:3px;">WhatsApp share link</h3>
+          <p>Farmers share "Kheti Saathi" with neighbors — no app store needed, URL is enough.</p>
+        </div>
+      </div>
+      <div class="gtm-item">
+        <span class="gtm-dot"></span>
+        <div>
+          <h3 style="font-size:clamp(0.82rem,1.3vw,1rem); margin-bottom:3px;">State agri department tie-ups</h3>
+          <p>Distribute through state Kisan portals and extension officer training programs.</p>
+        </div>
+      </div>
+      <div class="gtm-item">
+        <span class="gtm-dot"></span>
+        <div>
+          <h3 style="font-size:clamp(0.82rem,1.3vw,1rem); margin-bottom:3px;">Agri-input dealer network</h3>
+          <p>Seed and fertilizer dealers demo the app to buyers — natural distribution at the last mile.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num dark">07 / 08</span>
+</div>
+
+<!-- ── Slide 8 — CTA ─────────────────────────── -->
+<div class="slide" id="s8">
+  <span class="kicker" style="color:rgba(255,255,255,0.4);">Open Source · MIT License</span>
+  <h2>Built in a weekend.<br>Ready for every farmer's field.</h2>
+  <p class="sub">Try it now — no account, no API key, no install. Any Chrome browser, one URL.</p>
+  <div class="links">
+    <span class="link-pill"><strong>GitHub</strong> &nbsp;github.com/embyy9/kheti-saathi</span>
+    <span class="link-pill"><strong>Run locally</strong> &nbsp;docker compose up</span>
+  </div>
+  <p class="hackathon-note">Scaler Build for Bharat Hackathon 2026 · Submission Nov 30, 2026</p>
+  <span class="slide-num">08 / 08</span>
+</div>
+
+</body>
+</html>

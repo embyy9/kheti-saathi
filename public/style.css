@@ -1,0 +1,216 @@
+:root {
+  --green-dark:  #1a4a1a;
+  --green-mid:   #2d6a2d;
+  --green-light: #4a9a4a;
+  --cream:       #f5f0e8;
+  --text-dark:   #1a1a1a;
+  --text-light:  #f5f5f5;
+  --accent:      #e8c547;
+  --danger:      #c0392b;
+  --radius:      12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Sans Devanagari", "Noto Sans", Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: var(--green-dark);
+  color: var(--text-light);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 { font-size: 1.4rem; font-weight: 700; flex: 1; }
+
+.mock-badge {
+  background: var(--accent);
+  color: var(--text-dark);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: none;
+}
+.mock-badge.visible { display: block; }
+
+main {
+  flex: 1;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Mic indicator */
+.mic-container {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.mic-btn {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid var(--green-mid);
+  background: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(45,106,45,0.2);
+}
+.mic-btn:active { transform: scale(0.93); }
+
+[data-state="LISTENING"] .mic-btn {
+  background: var(--green-mid);
+  animation: pulse-ring 1.4s ease-in-out infinite;
+}
+[data-state="PROCESSING"] .mic-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  animation: spin 1.2s linear infinite;
+}
+[data-state="SPEAKING"] .mic-btn {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45,106,45,0.4); }
+  50% { box-shadow: 0 0 0 16px rgba(45,106,45,0); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.status-text {
+  font-size: 0.9rem;
+  color: var(--green-dark);
+  min-height: 1.5em;
+  font-weight: 500;
+}
+
+/* Reply card */
+.reply-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  border-left: 4px solid var(--green-mid);
+  min-height: 110px;
+  flex: 1;
+}
+
+#reply-text {
+  font-size: 1.2rem;
+  line-height: 1.75;
+  color: var(--text-dark);
+}
+
+#reply-text[data-type="question"] {
+  color: #555;
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* Transcript (live) */
+.transcript {
+  font-size: 0.85rem;
+  color: #888;
+  min-height: 1.3em;
+  font-style: italic;
+  text-align: center;
+  padding: 0 8px;
+}
+
+/* Action buttons */
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.action-buttons .btn-primary {
+  grid-column: 1 / -1;
+}
+
+.btn {
+  padding: 18px 12px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s;
+  min-height: 60px;
+  font-family: inherit;
+}
+.btn:active { transform: scale(0.96); }
+
+.btn-primary {
+  background: var(--green-mid);
+  color: white;
+  box-shadow: 0 4px 12px rgba(45,106,45,0.3);
+}
+.btn-secondary {
+  background: white;
+  color: var(--green-dark);
+  border: 2px solid var(--green-mid);
+}
+.btn-danger {
+  background: white;
+  color: var(--danger);
+  border: 2px solid var(--danger);
+}
+
+/* Text fallback */
+.text-fallback {
+  background: white;
+  border-radius: var(--radius);
+  padding: 16px;
+  border: 2px dashed #ccc;
+  display: none;
+}
+.text-fallback.visible { display: block; }
+.text-fallback p { font-size: 0.9rem; color: #666; margin-bottom: 8px; }
+.text-fallback textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  resize: vertical;
+}
+
+footer {
+  text-align: center;
+  padding: 12px;
+  background: var(--green-dark);
+  color: rgba(255,255,255,0.55);
+  font-size: 0.78rem;
+}
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+}

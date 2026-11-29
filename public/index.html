@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a4a1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Kheti Saathi — किसान मित्र</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="IDLE">
+
+  <header>
+    <span style="font-size:1.5rem">🌾</span>
+    <h1>Kheti Saathi</h1>
+    <span id="mock-badge" class="mock-badge">Demo Mode</span>
+  </header>
+
+  <main>
+    <!-- Mic button + status -->
+    <div class="mic-container">
+      <button id="mic-btn" class="mic-btn" aria-label="Mic button — speak your question">
+        🎤
+      </button>
+      <div id="status" class="status-text">Shuru ho raha hai...</div>
+      <div id="transcript" class="transcript"></div>
+    </div>
+
+    <!-- Main reply card — large text -->
+    <div class="reply-card">
+      <p id="reply-text" data-type="answer">Kheti Saathi shuru ho raha hai...</p>
+    </div>
+
+    <!-- 3 big action buttons -->
+    <div class="action-buttons">
+      <button id="btn-new" class="btn btn-primary">🎙️ Naya Sawal</button>
+      <button id="btn-replay" class="btn btn-secondary">🔁 Phir se suno</button>
+      <button id="btn-stop" class="btn btn-danger">🛑 Band karo</button>
+    </div>
+
+    <!-- Text fallback for non-Chrome browsers -->
+    <div id="text-fallback" class="text-fallback">
+      <p>Voice kaam nahi kar rahi. Yahan type karein:</p>
+      <textarea id="text-input" rows="3"
+        placeholder="Jaise: mere dhaan ke patte peele ho rahe hain"></textarea>
+      <button onclick="submitTextQuery()" class="btn btn-primary">Jawab lo</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>Kisan ke liye, kisan ki bhasha mein &nbsp;•&nbsp; Kheti Saathi 2024</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

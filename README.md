@@ -1,8 +1,27 @@
 # Kheti Saathi — किसान मित्र
 
-A voice-first farm advisory companion for smallholder farmers in rural India. Farmers speak naturally in **Hindi or Hinglish** and get instant, practical spoken advice on crop problems, local mandi prices, weather, and government schemes.
+A voice-first farm advisory **prototype** for smallholder farmers in rural India. Farmers ask questions in **Hindi or Hinglish** and hear short, conversational responses about crop problems, mandi prices, weather, and government schemes.
+
+**Current status:** The app demonstrates a focused farmer experience using pre-written demo responses or optional Claude-generated answers. It does **not** currently provide live mandi prices, real weather forecasts, or verified crop diagnoses. Do not use its responses alone to make spraying, fertilizer, selling, or planting decisions.
 
 Built for **Scaler "Build for Bharat" Hackathon 2026** — Theme: Livelihoods and small business.
+
+---
+
+## Why Kheti Saathi? Why Not ChatGPT?
+
+**Farmers can use ChatGPT for many of the same questions.** Hindi conversations, voice interaction, and agricultural explanations are not unique to this app. A farming-specific prompt alone is not a defensible advantage.
+
+Kheti Saathi's current differentiation is its **focused user experience**:
+
+- **Less setup:** Open a browser link without an app-level account or separate app installation.
+- **Voice-first interaction:** A prominent mic button reduces typing and reading effort on supported browsers.
+- **Clear starting points:** Crop, mandi, and weather shortcuts help users begin without composing a prompt.
+- **Short, familiar language:** The AI prompt targets Hindi/Hinglish replies of at most 50 words, with a specific follow-up question.
+
+These are useful accessibility and onboarding choices, but they are easy to reproduce. Whether they work better than ChatGPT for farmers must be tested with farmers, not assumed.
+
+**The longer-term opportunity:** A companion that knows the farmer's crop and location, checks trusted local information, and helps complete the next action. Farm context, reliable data integrations, human support, and demonstrated outcomes—not access to an LLM—would create stronger differentiation. Those capabilities are planned, not implemented today.
 
 ---
 
@@ -13,9 +32,9 @@ Built for **Scaler "Build for Bharat" Hackathon 2026** — Theme: Livelihoods an
 git clone https://github.com/embyy9/kheti-saathi
 cd kheti-saathi
 
-# 2. (Optional) Add your Anthropic API key for real AI responses
+# 2. (Optional) Create an environment file for Claude mode
 cp .env.example .env
-# Edit .env and set ANTHROPIC_API_KEY=your_key_here
+# Optionally set ANTHROPIC_API_KEY for Claude-generated responses
 
 # 3. Start
 docker compose up
@@ -24,7 +43,9 @@ docker compose up
 open http://localhost:3000
 ```
 
-The app works **without an API key** — it uses pre-written Hindi advisory responses in demo mode.
+The app starts **without an API key or a .env file** — skip step 2 for the default demo mode. Docker Compose **2.24.0 or newer** is required for optional environment-file support. The container serves the app on port **3000**.
+
+Demo mode uses pre-written Hindi advisory responses. This is not an offline-voice guarantee: browser speech recognition may require internet access. Claude mode also requires connectivity, and enabling it does not connect live agricultural data sources.
 
 ---
 
@@ -39,25 +60,58 @@ The app works **without an API key** — it uses pre-written Hindi advisory resp
 
 | Query | What you get |
 |-------|-------------|
-| `Mere patte peele ho rahe hain` | Crop diagnosis — nitrogen/fungal advice |
-| `Aaj gehun ka bhaav kya hai` | Live-style mandi price (Azadpur ₹2340/qtl) |
-| `Kal mausam kaisa rahega` | 2-day weather forecast |
-| `PM-KISAN yojana kya hai` | ₹6000/year scheme details |
-| `Cotton bollworm ka ilaj` | Spinosad spray + sticky trap advice |
-| `KCC loan kaise milega` | Kisan Credit Card 4% loan guide |
-| `Drip irrigation ke baare mein batao` | State-wise subsidy info |
-| `दिसंबर में कौन सा फसल करना अच्छा रहेगा` | Rabi season crop guide (asks your state) |
+| `Mere patte peele ho rahe hain` | Example crop-problem guidance, not a verified diagnosis |
+| `Aaj gehun ka bhaav kya hai` | Illustrative mandi prices in demo mode, not current quotes |
+| `Kal mausam kaisa rahega` | A sample weather response, not a real forecast |
+| `PM-KISAN yojana kya hai` | General scheme explanation; confirm current rules with official sources |
+| `Cotton bollworm ka ilaj` | Example pest-management guidance; treatment needs local validation |
+| `KCC loan kaise milega` | General loan guidance, not verified eligibility or an interest-rate offer |
+| `Drip irrigation ke baare mein batao` | General subsidy guidance; availability and rules vary |
+| `दिसंबर में कौन सा फसल करना अच्छा रहेगा` | Seasonal crop suggestions with a follow-up question |
+
+These examples describe the demo experience. Claude-generated wording may differ and is not independently verified.
 
 ---
 
 ## Features
 
 - **Voice-first**: Web Speech API (`hi-IN`) — works in Chrome/Android Chrome
-- **Bilingual**: Devanagari Hindi + Hinglish both understood
-- **Natural TTS**: Google हिन्दी neural voice priority chain; rate 0.82, pitch 0.95 for rural listener clarity
-- **15+ intents**: crop problems, mandi prices (gehun/dhaan/tamatar/sarso/pyaaz), weather, 4 government schemes, cotton bollworm, drip irrigation, water/drought, soil testing, KCC loan
-- **Mock mode**: runs fully offline — no API key needed
+- **Hindi/Hinglish input**: Supports Devanagari Hindi and Roman-script Hinglish; recognition is fixed to `hi-IN`, not a multilingual advisory system
+- **Browser TTS**: Prefers an available Hindi voice, with rate 0.82 and pitch 0.95; voice availability and quality depend on the browser and device
+- **Demo topic coverage**: Crop problems, illustrative mandi prices, sample weather, government schemes, cotton bollworm, drip irrigation, water/drought, soil testing, and KCC loans
+- **Mock mode**: Pre-written responses without an AI API key; not a guarantee of offline speech recognition
+- **Optional AI mode**: Claude-generated responses with automatic demo fallback on API errors
 - **Mobile-first**: 44px touch targets, farm-green design, bottom-sheet info modal
+
+---
+
+## Current Limitations and Safety
+
+| Area | What is implemented today | What is missing |
+|------|---------------------------|-----------------|
+| Mandi prices | Hardcoded example prices and trends in demo mode | Live feeds, timestamps, source attribution, and reliable local comparisons |
+| Weather | Randomly selected sample responses in demo mode | Location-based forecasts and weather-backed farm recommendations |
+| Crop advice | Pre-written guidance or LLM-generated answers | Validated diagnosis, sufficient farm context, and treatment safety checks |
+| Conversation | A chat interface with follow-up questions | Prior turns are not sent to Claude; answers do not reliably retain conversational context |
+| Personalization | Some keyword-based regional demo guidance | A persistent farm profile, crop-stage tracking, and reminders |
+| Schemes | General explanations | Current eligibility checks, verified deadlines, and application assistance |
+
+**AI-generated does not mean verified.** Claude mode currently receives the question and system prompt, without retrieved agricultural sources or live weather/market tools. It can generate unsupported prices, forecasts, or treatment recommendations. Some existing prompt examples encourage exact quantities and confident predictions without enough evidence; safer prompting and validation remain necessary.
+
+Use this app as a demonstration and a starting point for questions. Confirm consequential advice with a local agricultural expert/KVK, official scheme information, and applicable product labels. Demo data must not be treated as current market or weather information.
+
+---
+
+## Roadmap: From Chatbot to Farm Companion
+
+The following are **planned improvements**, not current features:
+
+1. **Start narrow:** Choose one district, one crop, and one recurring decision rather than claiming comprehensive farm advisory coverage.
+2. **Remember farm context with consent:** District, crop, sowing date, acreage, irrigation, and relevant conversation history.
+3. **Integrate trusted local data:** Mandi observations and weather forecasts with sources, timestamps, and explicit stale/unavailable states. Distinguish MSP from observed market prices.
+4. **Make advice safer:** Ask diagnostic questions before treatment recommendations, avoid unsupported certainty, and offer human escalation.
+5. **Help complete actions:** Scheme document checklists, reminders, and nearby KVK contacts.
+6. **Validate with farmers:** Compare against ChatGPT on the same tasks; measure comprehension, task completion, repeat use, and avoidable expenses before claiming superiority.
 
 ---
 
@@ -68,7 +122,7 @@ The app works **without an API key** — it uses pre-written Hindi advisory resp
 | Voice Input | Web Speech API (`hi-IN`) |
 | Voice Output | Web Speech Synthesis API |
 | Backend | Node.js + Express |
-| AI | Claude API (`claude-haiku-5-5`) with mock fallback |
+| AI | Claude API (default: `claude-haiku-4-5`, configurable) with mock fallback |
 | Container | Docker Compose (single container) |
 
 ---
@@ -83,7 +137,7 @@ The app works **without an API key** — it uses pre-written Hindi advisory resp
 | Safari | ❌ | ✅ |
 | Firefox | ❌ | ✅ |
 
-Safari/Firefox users get a text input fallback automatically.
+Safari/Firefox users get a text input fallback automatically. Actual speech support and Hindi voice availability vary by browser version and device; speech recognition may require internet access.
 
 ---
 
@@ -112,6 +166,8 @@ kheti-saathi/
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `ANTHROPIC_API_KEY` | No | Claude API key. App runs in demo mode without it |
+| `ANTHROPIC_MODEL` | No | Model identifier (default: `claude-haiku-4-5`); availability depends on the API endpoint |
+| `ANTHROPIC_BASE_URL` | No | Optional Anthropic-compatible proxy endpoint |
 | `PORT` | No | Server port (default: 3000) |
 
 ---
@@ -120,8 +176,14 @@ kheti-saathi/
 
 [YouTube Demo](https://youtube.com/shorts/fqEiDJA3bc8?feature=share)
 
+## Pitch Deck
+
+[Download the pitch deck PDF](demo/pitch-deck.pdf) · [HTML source](demo/pitch-deck.html)
+
+The deck covers the problem and solution, target users and market size, technology dependencies and risks, and launch channels. Review its claims before submission: the current deck overstates offline support and contains unverified market/cost assumptions and planned capabilities described as implemented. The prototype limitations above are the source of truth for current functionality.
+
 ---
 
 ## Acknowledgements
 
-Emergency farm helpline for farmers: **Kisan Call Center 1551** (free, 7am–10pm)
+The demo references **Kisan Call Center 1551** and local **Krishi Vigyan Kendras (KVKs)** for agricultural support. Verify current contact details and operating hours through official sources; these are not emergency services.

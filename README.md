@@ -118,7 +118,7 @@ kheti-saathi/
 
 ## Demo
 
-[YouTube Demo](https://youtube.com) — coming soon
+[YouTube Demo](https://youtube.com/shorts/fqEiDJA3bc8?feature=share)
 
 ---
 

@@ -13,7 +13,6 @@ const MANDI_PRICES = {
   ],
   dhaan: [
     { market: "Cuttack Mandi, Odisha",    price: 2075, unit: "quintal", trend: "stable" },
-    { market: "Azadpur Mandi, Delhi",     price: 3200, unit: "quintal", trend: "badhta" },
     { market: "Thanjavur Mandi, TN",      price: 2050, unit: "quintal", trend: "stable" },
     { market: "Patna Mandi, Bihar",       price: 2100, unit: "quintal", trend: "badhta" },
   ],

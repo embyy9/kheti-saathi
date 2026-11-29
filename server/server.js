@@ -1,13 +1,21 @@
 require('dotenv').config();
 const express = require('express');
 const path = require('path');
+const fs = require('fs');
 const { queryAdvisor, hasApiKey } = require('./ai');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Resolve the static dir for both layouts: Docker copies public/ next to
+// server.js (/app/public); running locally from server/ it sits one level up
+// at the repo root (../public).
+const PUBLIC_DIR = fs.existsSync(path.join(__dirname, 'public'))
+  ? path.join(__dirname, 'public')
+  : path.join(__dirname, '..', 'public');
+
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(PUBLIC_DIR));
 
 app.post('/api/query', async (req, res) => {
   const text = (req.body.text || '').trim();
@@ -36,7 +44,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
 app.listen(PORT, '0.0.0.0', () => {

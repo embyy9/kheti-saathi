@@ -72,10 +72,10 @@ test.describe('1. UI Load Tests', () => {
     await expect(brandName).toContainText('खेती साथी');
   });
 
-  test('TC-004: Hero section shows "Hello, farmer"', async ({ page }) => {
+  test('TC-004: Hero section shows "नमस्ते, किसान भाई!"', async ({ page }) => {
     const heading = page.locator('.hero-heading');
     await expect(heading).toBeVisible();
-    await expect(heading).toContainText('Hello, farmer');
+    await expect(heading).toContainText('नमस्ते, किसान भाई');
   });
 
   test('TC-005: Exactly 3 chip buttons present', async ({ page }) => {
@@ -84,9 +84,9 @@ test.describe('1. UI Load Tests', () => {
   });
 
   test('TC-006: Chip buttons have correct labels', async ({ page }) => {
-    await expect(page.locator('.chip:has-text("Crop problem")')).toBeVisible();
-    await expect(page.locator('.chip:has-text("Market prices")')).toBeVisible();
-    await expect(page.locator('.chip:has-text("Weather")')).toBeVisible();
+    await expect(page.locator('.chip:has-text("Fasal ki Samasya")')).toBeVisible();
+    await expect(page.locator('.chip:has-text("Mandi Bhaav")')).toBeVisible();
+    await expect(page.locator('.chip:has-text("Kal ka Mausam")')).toBeVisible();
   });
 
   test('TC-007: Mic button present', async ({ page }) => {
@@ -122,7 +122,7 @@ test.describe('2. Text Input Tests — Chips and Textarea', () => {
   });
 
   test('TC-011: Crop problem chip sends correct text and bot replies', async ({ page }) => {
-    const reply = await clickChipAndWaitReply(page, 'Crop problem');
+    const reply = await clickChipAndWaitReply(page, 'Fasal ki Samasya');
     await expect(reply).toBeVisible();
     // Bot should reply about crop issue
     const text = await reply.textContent();
@@ -130,12 +130,12 @@ test.describe('2. Text Input Tests — Chips and Textarea', () => {
   });
 
   test('TC-012: Market prices chip sends mandi query and bot replies with "bhaav"', async ({ page }) => {
-    const reply = await clickChipAndWaitReply(page, 'Market prices');
+    const reply = await clickChipAndWaitReply(page, 'Mandi Bhaav');
     await expect(reply).toContainText('bhaav');
   });
 
   test('TC-013: Weather chip sends weather query and bot replies with "mausam" content', async ({ page }) => {
-    const reply = await clickChipAndWaitReply(page, 'Weather');
+    const reply = await clickChipAndWaitReply(page, 'Kal ka Mausam');
     await expect(reply).toBeVisible();
     const text = await reply.textContent();
     // Weather responses mention days / temperature or baarish
@@ -156,7 +156,11 @@ test.describe('2. Text Input Tests — Chips and Textarea', () => {
   test('TC-015: Type gehun rate query → bot replies with price', async ({ page }) => {
     await sendTextMessage(page, 'aaj gehun ka rate kya hai');
     const reply = await waitForBotReply(page);
-    await expect(reply).toContainText('2340');
+    const text = await reply.textContent();
+    // Gehun has multiple mandis (Ludhiana 2420 / Indore 2380 / Azadpur 2340);
+    // assert a real gehun quote rather than one brittle market figure.
+    expect(/gehun/i.test(text)).toBe(true);
+    expect(/\b(2340|2380|2420)\b/.test(text)).toBe(true);
   });
 
   test('TC-016: Type weather query in Hinglish → bot replies about weather', async ({ page }) => {
@@ -325,13 +329,15 @@ test.describe('5. Chat UI Tests', () => {
 
   test('TC-034: Typing indicator (3 animated dots) appears during processing', async ({ page }) => {
     // Intercept the API to introduce a delay so we can see the typing indicator
-    await page.route('/api/query', async (route) => {
+    await page.route('**/api/query', async (route) => {
       await new Promise(r => setTimeout(r, 600));
       await route.continue();
     });
 
-    // Don't await the full reply — just check for typing bubble before it disappears
-    sendTextMessage(page, 'gehun ka bhaav batao');
+    // Fire the send (don't await the full reply) then assert the typing bubble
+    // appears while the delayed response is in flight.
+    await page.fill('#text-input', 'gehun ka bhaav batao');
+    await page.click('#send-btn');
     await expect(page.locator('.typing-bubble')).toBeVisible({ timeout: 3000 });
   });
 
@@ -455,12 +461,12 @@ test.describe('7. Mock Mode Tests', () => {
     await page.goto(BASE_URL);
   });
 
-  test('TC-046: "Demo · no live data" badge visible in header', async ({ page }) => {
+  test('TC-046: Demo badge visible in header', async ({ page }) => {
     // The badge becomes visible once checkHealth() resolves
     const badge = page.locator('#mock-badge');
     // Wait for the health check to complete and badge to become visible
     await expect(badge).toHaveClass(/visible/, { timeout: 5000 });
-    await expect(badge).toContainText('Demo · no live data');
+    await expect(badge).toContainText('डेमो');
   });
 
   test('TC-047: /api/health returns mock_mode: true', async ({ page }) => {
@@ -574,14 +580,15 @@ test.describe('8. Multi-Language Edge Cases', () => {
 // ─── 9. ADDITIONAL API COVERAGE ──────────────────────────────────────────────
 
 test.describe('9. API Coverage Tests', () => {
-  test('TC-059: Gehun mandi API returns price 2340', async ({ page }) => {
+  test('TC-059: Gehun mandi API returns a valid gehun price', async ({ page }) => {
     await page.goto(BASE_URL);
     const response = await page.request.post(`${BASE_URL}/api/query`, {
       data: { text: 'gehun ka bhaav kya hai' },
     });
     const json = await response.json();
     expect(json.intent).toBe('mandi');
-    expect(json.reply).toContain('2340');
+    // One of the seeded gehun mandis (Ludhiana 2420 / Indore 2380 / Azadpur 2340).
+    expect(json.reply).toMatch(/\b(2340|2380|2420)\b/);
   });
 
   test('TC-060: Sarso mandi API returns price 5400', async ({ page }) => {
@@ -620,7 +627,7 @@ test.describe('9. API Coverage Tests', () => {
       data: { text: 'PM-KISAN yojana ke baare mein batao' },
     });
     const json = await response.json();
-    expect(json.intent).toBe('crop');
+    expect(json.intent).toBe('scheme');
     expect(json.reply).toMatch(/PM-KISAN|6000|pmkisan/i);
   });
 

@@ -19,9 +19,9 @@ npx playwright test tests/kheti-saathi.spec.js
 | TC-001 | UI Load | Navigate to http://localhost:3000 | Page loads, URL is `http://localhost:3000/` | |
 | TC-002 | UI Load | Check page title | Title contains "खेती साथी" (Devanagari) | |
 | TC-003 | UI Load | Inspect header `.brand-name` | Text reads "खेती साथी" | |
-| TC-004 | UI Load | Inspect `.hero-heading` | Text reads "Hello, farmer" | |
+| TC-004 | UI Load | Inspect `.hero-heading` | Text reads "नमस्ते, किसान भाई!" (Devanagari) | |
 | TC-005 | UI Load | Count `.chip` buttons | Exactly 3 chip buttons present | |
-| TC-006 | UI Load | Read chip button labels | "🌱 Crop problem", "📊 Market prices", "☀️ Weather" | |
+| TC-006 | UI Load | Read chip button labels | "🌱 Fasal ki Samasya", "📊 Mandi Bhaav", "☀️ Kal ka Mausam" | |
 | TC-007 | UI Load | Inspect `#mic-btn` | Mic button is visible | |
 | TC-008 | UI Load | Inspect `#send-btn` | Send button is visible | |
 | TC-009 | UI Load | Wait for first `.bot-bubble` | Greeting appears: "Namaste! Main Kheti Saathi hoon..." | |
@@ -33,11 +33,11 @@ npx playwright test tests/kheti-saathi.spec.js
 
 | Test ID | Category | Input / Action | Expected Output | Pass/Fail |
 |---------|----------|----------------|-----------------|-----------|
-| TC-011 | Chips | Click "🌱 Crop problem" chip | Bot replies about crop problem (patte, nitrogen, etc.) | |
-| TC-012 | Chips | Click "📊 Market prices" chip | Bot reply contains "bhaav" | |
-| TC-013 | Chips | Click "☀️ Weather" chip | Bot reply mentions weather terms (din, degree, barish, dhoop) | |
+| TC-011 | Chips | Click "🌱 Fasal ki Samasya" chip | Bot replies about crop problem (patte, nitrogen, etc.) | |
+| TC-012 | Chips | Click "📊 Mandi Bhaav" chip | Bot reply contains "bhaav" | |
+| TC-013 | Chips | Click "☀️ Kal ka Mausam" chip | Bot reply mentions weather terms (din, degree, barish, dhoop) | |
 | TC-014 | Textarea | Type: `meri sarso ke patte peele ho rahe hain` → Send | Bot replies with yellow-leaf crop advice (nitrogen, urea, Mancozeb) | |
-| TC-015 | Textarea | Type: `aaj gehun ka rate kya hai` → Send | Bot reply contains "2340" (Azadpur gehun price) | |
+| TC-015 | Textarea | Type: `aaj gehun ka rate kya hai` → Send | Bot reply contains a gehun mandi price (2340/2380/2420) | |
 | TC-016 | Textarea | Type: `kal mausam kaisa rahega` → Send | Bot replies about weather forecast | |
 
 ---
@@ -103,7 +103,7 @@ npx playwright test tests/kheti-saathi.spec.js
 
 | Test ID | Category | Input / Action | Expected Output | Pass/Fail |
 |---------|----------|----------------|-----------------|-----------|
-| TC-046 | Mock Mode | Load page; inspect `#mock-badge` | Badge has `.visible` class; text reads "Demo · no live data" | |
+| TC-046 | Mock Mode | Load page; inspect `#mock-badge` | Badge has `.visible` class; text reads "डेमो · असली डेटा नहीं" | |
 | TC-047 | Mock Mode | GET `/api/health` | JSON: `{ status: "ok", mock_mode: true, timestamp: "..." }` | |
 | TC-048 | Mock Mode | GET `/api/health` | `timestamp` field is a valid ISO 8601 date string | |
 | TC-049 | Mock Mode | POST `/api/query` with crop text | JSON has `reply`, `intent: "crop"`, `mock: true` | |
@@ -130,11 +130,11 @@ npx playwright test tests/kheti-saathi.spec.js
 
 | Test ID | Category | Input / Action | Expected Output | Pass/Fail |
 |---------|----------|----------------|-----------------|-----------|
-| TC-059 | API | POST `/api/query`: `gehun ka bhaav kya hai` | `intent: "mandi"`, reply contains "2340" | |
+| TC-059 | API | POST `/api/query`: `gehun ka bhaav kya hai` | `intent: "mandi"`, reply contains a gehun price (2340/2380/2420) | |
 | TC-060 | API | POST `/api/query`: `sarso ka bhaav kya hai` | `intent: "mandi"`, reply contains "5400" | |
 | TC-061 | API | POST `/api/query`: `meri fasal ke patte peele ho rahe hain` | `intent: "crop"`, reply matches `/nitrogen|urea|fungal|mancozeb/i` | |
 | TC-062 | API | POST `/api/query`: `meri fasal mein keede lag gaye hain` | `intent: "crop"`, reply mentions spray/neem/imidacloprid | |
-| TC-063 | API | POST `/api/query`: `PM-KISAN yojana ke baare mein batao` | `intent: "crop"`, reply mentions PM-KISAN/6000/pmkisan | |
+| TC-063 | API | POST `/api/query`: `PM-KISAN yojana ke baare mein batao` | `intent: "scheme"`, reply mentions PM-KISAN/6000/pmkisan | |
 | TC-064 | API | POST `/api/query` with 501-character text | HTTP 400 response | |
 
 ---

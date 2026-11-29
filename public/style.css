@@ -125,9 +125,12 @@ html, body {
 }
 
 /* ─── Page scroll wrapper ────────────────────────────── */
+/* UX-13: use flex column layout so chat area can fill remaining height */
 .page-scroll {
   overflow-y: auto;
   height: calc(100vh - 61px); /* below sticky header */
+  display: flex;
+  flex-direction: column;
 }
 
 .page-col {
@@ -137,6 +140,8 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  flex: 1;
+  width: 100%;
 }
 
 /* ─── Hero ───────────────────────────────────────────── */
@@ -167,10 +172,12 @@ html, body {
 }
 
 /* ─── Chips row ──────────────────────────────────────── */
+/* UX-20: position:relative so ::after pseudo-element can overlay a fade gradient */
 .chips-row {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  position: relative;
 }
 
 .chips-row-top {
@@ -205,14 +212,29 @@ html, body {
   text-align: right;
 }
 
+/* UX-20: overflow-x scroll with right-edge fade to signal more content */
 .chip-pills {
   display: flex;
   gap: 8px;
   flex-wrap: nowrap;
   overflow-x: auto;
   padding-bottom: 2px;
+  position: relative;
 }
 .chip-pills::-webkit-scrollbar { display: none; }
+
+/* UX-20: gradient fade-out at right edge to suggest horizontal scrollability */
+.chip-pills::after {
+  content: '';
+  position: sticky;
+  right: 0;
+  top: 0;
+  flex-shrink: 0;
+  width: 32px;
+  height: 100%;
+  background: linear-gradient(to right, transparent, var(--bg));
+  pointer-events: none;
+}
 
 .chip {
   display: flex;
@@ -241,23 +263,31 @@ html, body {
 .chip:active { transform: scale(0.97); }
 
 /* ─── Chat card ──────────────────────────────────────── */
+/* UX-13: use flex column so chat-area can grow to fill available space */
 .chat-card {
   background: var(--card);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-md);
   overflow: hidden;
   min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
+/* UX-13: replaced fixed max-height:420px with flex:1 so chat area fills available viewport */
 main#chat-area {
   padding: 20px 16px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  min-height: 280px;
-  max-height: 420px;
+  min-height: 200px;
+  max-height: none;
+  flex: 1;
   overflow-y: auto;
   scroll-behavior: smooth;
+  /* subtle shadow when content overflows, suggesting scrollability */
+  box-shadow: inset 0 -20px 20px -10px rgba(0,0,0,0.05);
 }
 
 main#chat-area::-webkit-scrollbar { display: none; }
@@ -293,18 +323,20 @@ main#chat-area::-webkit-scrollbar { display: none; }
   font-size: 0.8rem;
 }
 
+/* UX-08: increased base bubble from 0.95rem to 1rem */
 .bubble {
   max-width: 78%;
   padding: 11px 15px;
   border-radius: 18px;
   line-height: 1.6;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .bubble.bot-bubble {
   background: #f0f0ec;
   color: var(--text);
   border-radius: 18px 18px 18px 4px;
+  font-size: 1.0625rem; /* UX-08: bot bubbles carry actionable info, slightly larger */
 }
 
 .bubble.user-bubble {
@@ -313,9 +345,10 @@ main#chat-area::-webkit-scrollbar { display: none; }
   border-radius: 18px 18px 4px 18px;
 }
 
+/* UX-15: increased from 0.63rem/0.5 opacity to 0.75rem/0.65 opacity */
 .bubble-time {
-  font-size: 0.63rem;
-  opacity: 0.5;
+  font-size: 0.75rem;
+  opacity: 0.65;
   margin-top: 4px;
   display: block;
 }
@@ -323,15 +356,16 @@ main#chat-area::-webkit-scrollbar { display: none; }
 .bubble.user-bubble .bubble-time { text-align: right; }
 
 /* Intent badge */
+/* UX-16: increased from 0.63rem to 0.75rem, removed uppercase/letter-spacing for Devanagari legibility */
 .intent-badge {
   display: inline-block;
-  font-size: 0.63rem;
+  font-size: 0.75rem;
   padding: 2px 7px;
   border-radius: 10px;
   font-weight: 700;
   margin-bottom: 5px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: none;
+  letter-spacing: 0;
 }
 .intent-mandi   { background: #fff3cd; color: #856404; }
 .intent-weather { background: #cff4fc; color: #055160; }
@@ -373,6 +407,7 @@ main#chat-area::-webkit-scrollbar { display: none; }
 }
 
 /* Voice status row (hidden when IDLE) */
+/* UX-06: increased font-size from 0.8rem to 1rem for rural readability */
 .voice-status-row {
   display: none;
   align-items: center;
@@ -380,7 +415,7 @@ main#chat-area::-webkit-scrollbar { display: none; }
   padding: 6px 10px;
   border-radius: 8px;
   background: #f8f4ee;
-  font-size: 0.8rem;
+  font-size: 1rem;
 }
 
 [data-state="LISTENING"]  .voice-status-row,
@@ -439,7 +474,7 @@ main#chat-area::-webkit-scrollbar { display: none; }
 
 .voice-status-text {
   color: var(--text-mid);
-  font-weight: 500;
+  font-weight: 600; /* UX-06: bumped from 500 to 600 for extra legibility */
   flex-shrink: 0;
 }
 .live-transcript-inline {
@@ -507,17 +542,42 @@ main#chat-area::-webkit-scrollbar { display: none; }
   color: var(--green-mid);
   animation: mic-pulse 1.2s ease-in-out infinite;
 }
-[data-state="PROCESSING"] .mic-info-btn { color: var(--amber); }
+/* UX-17: PROCESSING state — disable mic and send to prevent double-submit */
+[data-state="PROCESSING"] .mic-info-btn {
+  color: var(--amber);
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+[data-state="PROCESSING"] .send-fab {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
 [data-state="SPEAKING"] .mic-info-btn { color: #2563eb; }
+
+/* UX-17: Spinner for send button during PROCESSING */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
 
 @keyframes mic-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(45,90,45,0.4); }
   50%       { box-shadow: 0 0 0 8px rgba(45,90,45,0); }
 }
 
+/* UX-07: increased from 0.72rem to 0.875rem, improved contrast from text-light to text-mid */
 .mic-label {
-  font-size: 0.72rem;
-  color: var(--text-light);
+  font-size: 0.875rem;
+  color: var(--text-mid);
 }
 
 .send-fab {
@@ -574,11 +634,12 @@ main#chat-area::-webkit-scrollbar { display: none; }
   flex-shrink: 0;
   margin-top: 2px;
 }
+/* UX-08: welcome hint bubble font-size updated to 1rem to match bubble base */
 .welcome-hint-bubble {
   background: #f0f0ec;
   border-radius: 18px 18px 18px 4px;
   padding: 11px 15px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--text-mid);
   line-height: 1.6;
   max-width: 86%;
@@ -597,10 +658,27 @@ main#chat-area::-webkit-scrollbar { display: none; }
   .live-data-note { display: none; }
 }
 
+/* ─── UX-18: reduce hero vertical space on small phones ─ */
+@media (max-width: 480px) {
+  .hero { padding: 4px 4px 2px; }
+  .hero-heading { font-size: 1.8rem; }
+  .page-col { gap: 12px; }
+}
+
+/* ─── UX-19: current-lang — plain non-interactive label ─ */
+.current-lang {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 /* ─── Info button ─────────────────────────────────────── */
+/* UX-01: enlarged from 34px to 44px touch target (WCAG 2.5.5) */
 .info-btn {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
+  padding: 5px;
   border: 1.5px solid var(--chip-border);
   border-radius: 50%;
   background: white;
@@ -638,17 +716,18 @@ main#chat-area::-webkit-scrollbar { display: none; }
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
+/* UX-02: enlarged from 32px to 44px touch target, repositioned */
 .info-modal-close {
   position: absolute;
-  top: 16px;
-  right: 20px;
+  top: 12px;
+  right: 12px;
   background: #f0ece4;
   border: none;
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.1rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -672,9 +751,10 @@ main#chat-area::-webkit-scrollbar { display: none; }
   background: #f8f4ee;
   border-radius: 12px;
 }
+/* UX-22: increased from 0.9rem to 1rem for strong labels, 0.82rem to 1rem for paragraph text */
 .info-item-icon { font-size: 1.5rem; flex-shrink: 0; }
-.info-item strong { display: block; font-size: 0.9rem; color: var(--green-dark); margin-bottom: 3px; }
-.info-item p { font-size: 0.82rem; color: var(--text-mid); line-height: 1.5; margin: 0; }
+.info-item strong { display: block; font-size: 1rem; color: var(--green-dark); margin-bottom: 3px; }
+.info-item p { font-size: 1rem; color: var(--text-mid); line-height: 1.5; margin: 0; }
 .info-modal-footer { text-align: center; }
 .info-modal-cta {
   background: var(--green-dark);

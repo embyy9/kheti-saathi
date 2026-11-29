@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f0e8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>खेती साथी — किसान सहायक</title>
@@ -26,12 +26,9 @@
         <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM9 9a1 1 0 0 0 0 2v3a1 1 0 0 0 1 1h1a1 1 0 1 0 0-2v-3a1 1 0 0 0-1-1H9z" clip-rule="evenodd"/></svg>
       </button>
       <span id="mock-badge" class="demo-pill">
-        <span class="demo-dot"></span>Demo · no live data
+        <span class="demo-dot"></span>डेमो · असली डेटा नहीं
       </span>
-      <span class="lang-pill">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="14" height="14"><circle cx="10" cy="10" r="8"/><path d="M10 2a14 14 0 0 1 0 16M2 10h16"/></svg>
-        हिं
-      </span>
+      <span class="current-lang">🌐 हिंदी</span>
     </div>
   </header>
 
@@ -41,9 +38,9 @@
 
       <!-- Hero -->
       <section class="hero">
-        <p class="hero-label">Khet se mandi tak · hamesha aapke saath</p>
-        <h1 class="hero-heading">Hello, farmer</h1>
-        <p class="hero-sub">Aaj kya jaanna chahte ho?</p>
+        <p class="hero-label">खेत से मंडी तक · हमेशा आपके साथ</p>
+        <h1 class="hero-heading">नमस्ते, किसान भाई!</h1>
+        <p class="hero-sub">आज क्या जानना चाहते हो?</p>
       </section>
 
       <!-- Sample replies row + chips -->
@@ -51,9 +48,9 @@
         <div class="chips-row-top">
           <button class="sample-pill" onclick="toggleSampleReplies()">
             <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM9 9a1 1 0 0 0 0 2v3a1 1 0 0 0 1 1h1a1 1 0 1 0 0-2v-3a1 1 0 0 0-1-1H9z" clip-rule="evenodd"/></svg>
-            Sample replies
+            सवालों के उदाहरण
           </button>
-          <span class="live-data-note">Live market prices and weather are not available yet.</span>
+          <span class="live-data-note">अभी लाइव मार्केट और मौसम डेटा नहीं है</span>
         </div>
         <div class="chip-pills">
           <button class="chip" onclick="submitChip('Meri fasal ke patte peele ho rahe hain — kya karoon?')">🌱 Fasal ki Samasya</button>
@@ -64,8 +61,11 @@
 
       <!-- Chat card -->
       <div class="chat-card">
-        <main id="chat-area">
-          <!-- JS injects bubbles here -->
+        <main id="chat-area" aria-live="polite" aria-label="Chat conversation">
+          <div class="welcome-hint" id="welcome-hint">
+            <div class="welcome-hint-avatar">🌾</div>
+            <div class="welcome-hint-bubble">नमस्ते! मैं खेती साथी हूँ। माइक दबाओ या नीचे लिखो।</div>
+          </div>
         </main>
       </div>
 
@@ -74,8 +74,8 @@
         <!-- Voice status (shown only when active) -->
         <div class="voice-status-row" id="voice-status-row">
           <div id="voice-dots" class="voice-dots"><span></span><span></span><span></span></div>
-          <span id="status" class="voice-status-text"></span>
-          <span id="live-transcript" class="live-transcript-inline"></span>
+          <span id="status" class="voice-status-text" aria-live="assertive" aria-atomic="true"></span>
+          <span id="live-transcript" class="live-transcript-inline" aria-live="polite"></span>
         </div>
 
         <!-- Textarea -->
@@ -83,7 +83,7 @@
           id="text-input"
           class="main-textarea"
           rows="3"
-          placeholder="Yahan type karo ya mic button dabao..."
+          placeholder="यहाँ लिखो या माइक बटन दबाओ..."
           autocomplete="off"
           spellcheck="false"
           inputmode="text"
@@ -101,7 +101,7 @@
                 <rect x="6" y="6" width="12" height="12" rx="2"/>
               </svg>
             </button>
-            <span class="mic-label">Tap mic to speak · or type above</span>
+            <span class="mic-label">माइक दबाएं या ऊपर टाइप करें</span>
           </div>
           <button id="send-btn" class="send-fab" aria-label="Send">
             <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
@@ -113,7 +113,7 @@
 
       <!-- Bottom disclaimer -->
       <div class="bottom-bar">
-        <span>Demo app — asli data abhi connect nahi hai</span>
+        <span>डेमो ऐप — असली डेटा अभी कनेक्ट नहीं है</span>
       </div>
 
     </main>

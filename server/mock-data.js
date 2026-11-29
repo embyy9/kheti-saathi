@@ -4,9 +4,9 @@ const MANDI_PRICES = {
     { market: "Vashi APMC, Mumbai",   price: 2280, unit: "quintal", trend: "girta" },
   ],
   gehun: [
-    { market: "Azadpur Mandi, Delhi", price: 2340, unit: "quintal", trend: "stable" },
-    { market: "Indore Mandi, MP",     price: 2380, unit: "quintal", trend: "stable" },
     { market: "Ludhiana Mandi, Punjab", price: 2420, unit: "quintal", trend: "badhta" },
+    { market: "Indore Mandi, MP",     price: 2380, unit: "quintal", trend: "stable" },
+    { market: "Azadpur Mandi, Delhi", price: 2340, unit: "quintal", trend: "stable" },
   ],
   rice: [
     { market: "Azadpur Mandi, Delhi", price: 3200, unit: "quintal", trend: "stable" },
@@ -50,23 +50,33 @@ const MANDI_PRICES = {
   mustard: [
     { market: "Alwar Mandi, Rajasthan", price: 5400, unit: "quintal", trend: "badhta" },
   ],
+  // MKT-05: Ganna FRP fixed to 2024-25 Central FRP of 340, UP SAP 370 noted separately
   ganna: [
-    { market: "UP State Rate", price: 370, unit: "quintal", trend: "stable" },
+    { market: "Central FRP 2024-25", price: 340, unit: "quintal", trend: "stable" },
+    { market: "UP SAP (State Advised Price)", price: 370, unit: "quintal", trend: "stable" },
   ],
   makka: [
+    { market: "Davangere Mandi, Karnataka", price: 1950, unit: "quintal", trend: "stable" },
+  ],
+  makkai: [
     { market: "Davangere Mandi, Karnataka", price: 1950, unit: "quintal", trend: "stable" },
   ],
   maize: [
     { market: "Davangere Mandi, Karnataka", price: 1950, unit: "quintal", trend: "stable" },
   ],
+  // MKT-05: Cotton price fixed to 2024-25 MSP of 7121
   kapas: [
-    { market: "Akola APMC, Maharashtra", price: 6800, unit: "quintal", trend: "badhta" },
+    { market: "Akola APMC, Maharashtra", price: 7121, unit: "quintal", trend: "badhta" },
+    { market: "Yavatmal APMC, Maharashtra", price: 7050, unit: "quintal", trend: "stable" },
+    { market: "Wardha APMC, Maharashtra", price: 7000, unit: "quintal", trend: "stable" },
+    { market: "Hingoli APMC, Maharashtra", price: 6950, unit: "quintal", trend: "girta" },
   ],
   cotton: [
-    { market: "Akola APMC, Maharashtra", price: 6800, unit: "quintal", trend: "badhta" },
+    { market: "Akola APMC, Maharashtra", price: 7121, unit: "quintal", trend: "badhta" },
+    { market: "Yavatmal APMC, Maharashtra", price: 7050, unit: "quintal", trend: "stable" },
   ],
   narma: [
-    { market: "Akola APMC, Maharashtra", price: 6800, unit: "quintal", trend: "badhta" },
+    { market: "Akola APMC, Maharashtra", price: 7121, unit: "quintal", trend: "badhta" },
   ],
   chana: [
     { market: "Bikaner Mandi, Rajasthan", price: 5200, unit: "quintal", trend: "stable" },
@@ -91,27 +101,83 @@ const MANDI_PRICES = {
   ],
   mirchi: [
     { market: "Guntur Mandi, AP", price: 8500, unit: "quintal", trend: "badhta" },
+    { market: "Khammam Mandi, Telangana", price: 8800, unit: "quintal", trend: "badhta" },
+    { market: "Warangal Mandi, Telangana", price: 8700, unit: "quintal", trend: "stable" },
+  ],
+  chilli: [
+    { market: "Guntur Mandi, AP", price: 8500, unit: "quintal", trend: "badhta" },
+  ],
+  // MKT-05: Groundnut added
+  moongfali: [
+    { market: "Rajkot APMC, Gujarat", price: 6200, unit: "quintal", trend: "badhta" },
+    { market: "Kurnool Mandi, AP", price: 5800, unit: "quintal", trend: "stable" },
+  ],
+  mungfali: [
+    { market: "Rajkot APMC, Gujarat", price: 6200, unit: "quintal", trend: "badhta" },
+    { market: "Kurnool Mandi, AP", price: 5800, unit: "quintal", trend: "stable" },
+  ],
+  groundnut: [
+    { market: "Rajkot APMC, Gujarat", price: 6200, unit: "quintal", trend: "badhta" },
+    { market: "Kurnool Mandi, AP", price: 5800, unit: "quintal", trend: "stable" },
+  ],
+  // MKT-05: Turmeric added
+  haldi: [
+    { market: "Nizamabad Mandi, Telangana", price: 14000, unit: "quintal", trend: "badhta" },
+  ],
+  turmeric: [
+    { market: "Nizamabad Mandi, Telangana", price: 14000, unit: "quintal", trend: "badhta" },
+  ],
+  // LANG-08: masoor and arhar added
+  masoor: [
+    { market: "Kanpur Mandi, UP", price: 5800, unit: "quintal", trend: "stable" },
+  ],
+  lentil: [
+    { market: "Kanpur Mandi, UP", price: 5800, unit: "quintal", trend: "stable" },
+  ],
+  arhar: [
+    { market: "Latur APMC, Maharashtra", price: 7200, unit: "quintal", trend: "badhta" },
+  ],
+  tur: [
+    { market: "Latur APMC, Maharashtra", price: 7200, unit: "quintal", trend: "badhta" },
+  ],
+  toor: [
+    { market: "Latur APMC, Maharashtra", price: 7200, unit: "quintal", trend: "badhta" },
   ],
 };
 
 const REGIONAL_CROP_ADVICE = {
   north: { // UP, Bihar, Haryana, Punjab
     mainCrops: ["gehun", "dhaan", "ganna", "sarso"],
-    tip: "Rabi mein gehun, kharif mein dhaan — North India ka main pattern hai."
+    tip: "Rabi mein gehun, kharif mein dhaan — North India ka main pattern hai.",
+    stateKeywords: ["up", "uttar pradesh", "bihar", "haryana", "punjab", "hp", "himachal", "uttarakhand", "j&k", "jammu"]
   },
   west: { // Maharashtra, Gujarat, Rajasthan
     mainCrops: ["cotton", "soybean", "bajra", "chana"],
-    tip: "Cotton aur soybean Maharashtra mein, bajra Rajasthan mein zyada hota hai."
+    tip: "Cotton aur soybean Maharashtra mein, bajra Rajasthan mein zyada hota hai.",
+    stateKeywords: ["maharashtra", "gujarat", "rajasthan", "mp", "madhya pradesh", "goa"]
   },
   south: { // AP, Telangana, Karnataka, TN
     mainCrops: ["dhaan", "cotton", "maize", "mirchi"],
-    tip: "Guntur ki mirchi, Thanjavur ka dhaan — South India ke premium crops."
+    tip: "Guntur ki mirchi, Thanjavur ka dhaan — South India ke premium crops. December mein Tamil Nadu/AP mein Samba paddy season chal raha hota hai — seedha state bataao.",
+    stateKeywords: ["tamil nadu", "tamilnadu", "tn", "andhra", "ap", "telangana", "karnataka", "kerala", "thanjavur", "guntur", "hyderabad", "bangalore", "bengaluru", "chennai"]
   },
   east: { // Bengal, Odisha, Jharkhand
     mainCrops: ["dhaan", "jute", "maize"],
-    tip: "East India mein dhaan sabse zyada — Cuttack aur Durgapur main mandis."
+    tip: "East India mein dhaan sabse zyada — Cuttack aur Durgapur main mandis.",
+    stateKeywords: ["west bengal", "bengal", "odisha", "odisa", "orissa", "jharkhand", "assam", "chhattisgarh", "tripura", "meghalaya", "manipur", "mizoram", "nagaland", "arunachal", "sikkim", "cuttack", "bhubaneswar", "kolkata"]
   }
 };
+
+// MKT-07: Helper to detect region from text
+function getRegionFromText(text) {
+  const lower = text.toLowerCase();
+  for (const [regionKey, regionData] of Object.entries(REGIONAL_CROP_ADVICE)) {
+    if (regionData.stateKeywords.some(k => lower.includes(k))) {
+      return regionKey;
+    }
+  }
+  return null;
+}
 
 const SEASONAL_TIPS = {
   kharif: "June-July mein bawai: dhaan, cotton, bajra, maize. Barish ke baad khet taiyaar karo.",
@@ -120,84 +186,158 @@ const SEASONAL_TIPS = {
 };
 
 const CROP_PROBLEMS = [
+  // TXT-01: Yellow leaves — diagnostic-first, no immediate Urea prescription
+  // TXT-07, MKT-01: 1551 added; TXT-05: KVK expanded; TXT-11: reply array for variety
   {
     keywords: ["peele", "yellow", "pile", "patta", "पीले", "पत्ता", "पत्ते"],
-    reply: "Patte peele hain — seedha Urea 10 kilo per bigha daalo jad ke paas. Daag bhi hain toh Mancozeb 2 gram per liter spray karo. Teen din mein fark na aye toh KVK se mitti test karwaao. Aur kuch poochna hai?"
+    reply: [
+      "Patte peele hain — kaafi karan ho sakte hain. Pehle bata do: patte oopar se peele hain ya neeche se? Daag bhi hain? Paani zyada diya hai haal mein? Agar sirf rang peela hai bina daag ke toh Urea 5 kilo per bigha try karo. Nahi sudhre toh nazdiki Krishi Vigyan Kendra (KVK) ya Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?",
+      "Patte peele kyun hain — pehle poochhte hain: paani zyada diya kya? Agar nahi, toh nitrogen ki kami ho sakti hai. Urea 5 kilo per bigha jad ke paas daalo. Daag bhi hain toh Mancozeb 2 gram per liter spray karo. Teen din mein sudhaar na aye toh nazdiki Krishi Kendra ya government lab mein mitti test karwaao — 100 se 200 rupye mein hota hai. Ya Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
   },
+  // TXT-02: Imidacloprid removed, safer neem oil recommendation; TXT-07/MKT-01: 1551 added; TXT-11: reply array
   {
-    keywords: ["keeda", "keede", "keet", "insect", "sundi", "illees", "bug", "कीड़ा", "कीड़े", "कीट"],
-    reply: "Saphed makkhi ho toh imidacloprid spray karo. Aphid ho toh neem oil 5 ml per liter daalo. Spray subah ya shaam karo, dhoop mein nahi. Keeda kaisa dikhta hai — ek baar bata do, pakka salah de sakta hoon. Aur kuch?"
+    keywords: ["keeda", "keede", "keet", "insect", "sundi", "illees", "bug", "samasya", "takleef", "bimari", "ilaaj", "ilaj", "dawai", "dawa", "treatment", "problem", "कीड़ा", "कीड़े", "कीट"],
+    reply: [
+      "Saphed makkhi ho toh neem oil 5 ml per liter — zyada safe hai. Ya koi bhi systemic keetnashak lo dukan se, dukandar ko batao kaun sa keeda dikhaa. Spray subah ya shaam karo, dhoop mein nahi. Aphid ho toh bhi neem oil kaam karta hai. Kisan Call Center 1551 pe poochh sakte ho — free salah milti hai. Aur kuch?",
+      "Keeda kaisa dikhta hai — ek baar bata do, pakka salah de sakta hoon. Neem oil 5 ml per liter sabse pehle try karo — safe aur sasta hai. Spray subah 6 ya shaam 6 baje karo. Ya Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
   },
+  // TXT-07/MKT-01: 1551 added; TXT-11: reply array; MKT-04: wheat rust keywords added
   {
-    keywords: ["fungus", "phaphoond", "rust", "jang", "blight", "sadna", "daag", "dhabbe", "फफूंद", "दाग", "धब्बे"],
-    reply: "Phaphoond lag gayi — Mancozeb 2 gram per liter spray karo. 10 din baad dobara karo. Naali saaf rakho, khet mein paani mat rukte do. Agle season mein beej ko bawai se pehle fungicide se treat karo. Aur kuch?"
+    keywords: ["fungus", "phaphoond", "rust", "jang", "blight", "sadna", "daag", "dhabbe", "dab", "kariya", "gehun jang", "peel ki bimari", "wheat rust", "gehun rust", "gehun ka dab", "फफूंद", "दाग", "धब्बे", "दाब", "करिया"],
+    reply: [
+      "Phaphoond ya jang lag gayi — Mancozeb 2 gram per liter spray karo. 10 din baad dobara karo. Naali saaf rakho, khet mein paani mat rukte do. Gehun mein agar 20% patte par daag hain toh turant spray zaroori hai — Tebuconazole 250 EC ya Propiconazole 25 EC 1 ml per liter, 7 din baad dobara. Agle season mein beej ko bawai se pehle fungicide se treat karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch?",
+      "Gehun mein dab ya kariya lag gayi hai — yeh yellow/brown/black rust hai. Tebuconazole 250 EC ya Propiconazole 25 EC 1 ml per liter spray karo. 7 din ka interval rakho. Agar 20% se zyada patta prabhavit ho toh emergency spray karo. Rust wali fasal mandi mein quality deduction pe bik sakti hai — dhyan rakho. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
   },
+  // TXT-07/MKT-01: 1551 added; TXT-11: reply array
   {
     keywords: ["paani", "sookha", "sinchai", "seenchna", "drought", "पानी", "सूखा", "सिंचाई"],
-    reply: "Sinchai subah 6 ya shaam 6 baje karo — dopahar mein nahi. Drip laga lo toh 40% paani bachega. Gehun: 4-6 baar, tamatar: chhota-chhota roz. Aapki fasal kya hai? Aur kuch poochna hai?"
+    reply: [
+      "Sinchai subah 6 ya shaam 6 baje karo — dopahar mein nahi. Drip laga lo toh 40% paani bachega. Gehun: 4-6 baar, tamatar: chhota-chhota roz. Aapki fasal kya hai? Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?",
+      "Paani ki kami hai toh: subah ya shaam sinchai karo, dhoop mein nahi. Drip irrigation lagao toh 40 se 70% paani bachega. Aapka state kya hai — subsidy milti hai drip par. Kisan Call Center 1551 pe poochho — free hain. Aur kuch?"
+    ]
   },
+  // TXT-07/MKT-01: 1551 added; TXT-11: reply array
   {
     keywords: ["khaad", "fertilizer", "urea", "dap", "potash", "खाद", "उर्वरक", "यूरिया"],
-    reply: "Urea nitrogen ke liye, DAP phosphorus + nitrogen ke liye, Potash potassium ke liye. Gehun: bawai par DAP 50 kg, Urea teen baar mein. Pehle mitti test karwaao — tab sahi dose pata chalega. Aur kuch?"
+    reply: [
+      "Urea nitrogen ke liye, DAP phosphorus + nitrogen ke liye, Potash potassium ke liye. Gehun: bawai par DAP 50 kg, Urea teen baar mein. Pehle nazdiki Krishi Kendra ya government lab mein mitti test karwaao — 100 se 200 rupye mein hota hai, tab sahi dose pata chalega. Kisan Call Center 1551 pe call karo — free hain. Aur kuch?",
+      "Mitti test ke bina khaad waste hota hai — nazdiki Krishi Vigyan Kendra (KVK) ya government lab mein test karwaao. DAP phosphorus deta hai, Urea nitrogen, Potash potassium. 1551 pe call karo, free mein expert batayenge. Aur kuch poochna hai?"
+    ]
   },
+  // MKT-02: Pink bollworm and cotton pests; TXT-04: Spinosad explained; TXT-07/MKT-01: 1551 added; TXT-11: reply array
   {
-    keywords: ["bollworm", "kapas keeda", "boll", "कपास", "कीट"],
-    reply: "Cotton bollworm — Spinosad 45 SC 0.3 ml per liter spray karo, subah ya shaam. Yellow sticky traps lagao, 5 per acre. Bt cotton variety lagaate raho toh 80% attack kam hota hai. Aur kuch poochna hai?"
+    keywords: ["bollworm", "kapas keeda", "boll", "ghulaniya", "pink bollworm", "gulabi", "kapas ka keeda", "anda deta", "कपास", "कीट", "गुलाबी इल्ली"],
+    reply: [
+      "Cotton bollworm — Spinosad keetnashak (dukan par maanglo) 0.3 ml per liter spray karo, subah ya shaam. Yellow sticky traps lagao, 5 per acre. Bt cotton variety lagaate raho toh 80% attack kam hota hai. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?",
+      "Kapas mein ghulaniya keeda (pink bollworm/gulabi illi) lag gayi — yeh Pectinophora gossypiella hai, Maharashtra mein Bt resistance ki wajah se bahut nuksan karta hai. Bt cotton rotation karo, Emamectin Benzoate 5 SG 0.4 gram per liter spray karo. Yellow traps lagao. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
   },
+  // MKT-02: Soybean aphid new entry; TXT-07/MKT-01: 1551 added
+  {
+    keywords: ["soybean keeda", "soybean mein chota keeda", "msp soybean", "सोयाबीन कीड़ा", "soybean aphid", "soybean insect"],
+    reply: [
+      "Soybean mein chote keede (aphid) hain toh neem oil 5 ml per liter spray karo. Zyada attack ho toh Dimethoate ya Thiamethoxam dukan se lo — dukandar ko keeda bataao. Spray subah ya shaam karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
+  },
+  // MKT-02: Cotton whitefly new entry; TXT-07/MKT-01: 1551 added
+  {
+    keywords: ["safed makhi cotton", "kapas safed", "cotton whitefly", "kapas mein safed", "कपास सफेद", "cotton virus"],
+    reply: [
+      "Cotton mein safed makhi (whitefly) se CLCuV virus ho sakta hai — patta muda-teda hoga. Neem oil 5 ml per liter pehle try karo. Zyada attack mein Spiromesifen ya Pyriproxyfen dukan se lo — dukandar ko batao safed makhi cotton mein hai. Prabhavit paudhon ko nikal do. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
+  },
+  // TXT-04: FYM/vermi compost fixed; TXT-05: KVK expanded; TXT-07/MKT-01: 1551 added; TXT-11: reply array
   {
     keywords: ["mitti", "soil", "pH", "NPK", "mitti parikshan", "मिट्टी", "soil test"],
-    reply: "Mitti test karo — 100 se 200 rupye mein KVK ya government lab mein hota hai. pH 6.5 se 7.5 ke beech rakhna. FYM ya vermi compost daalo, crop rotation karo. Bina test khaad waste hota hai. Aur kuch?"
+    reply: [
+      "Mitti test karo — 100 se 200 rupye mein nazdiki Krishi Kendra ya government lab mein hota hai. pH 6.5 se 7.5 ke beech rakhna. Gobar ki khaad ya kechua khaad daalo, crop rotation karo. Bina test khaad waste hota hai. Kisan Call Center 1551 pe call karo — free hain. Aur kuch?",
+      "Mitti ki sehat ke liye: gobar ki khaad (FYM) ya kechua khaad (vermi compost) daalo. Nazdiki Krishi Vigyan Kendra (KVK) ya government lab mein mitti test karo — 100-200 rupye mein. pH 6.5-7.5 ideal hai. Kisan Call Center 1551 — free mein expert se poochho. Aur kuch poochna hai?"
+    ]
   },
+  // TXT-14: Removed duplicate scheme entry from CROP_PROBLEMS — scheme intent handles these
+  // MKT-06: Input dealer / pesticide availability query; MKT-01: 1551 added
   {
-    keywords: ["PM-KISAN", "PMKISAN", "yojana", "subsidy", "bima", "fasal bima", "insurance", "KCC", "kisan credit", "सरकारी", "योजना"],
-    reply: "Teen badi yojanaein: PM-KISAN (6000 rupye saal mein, pmkisan.gov.in), PMFBY fasal bima, KCC pe 3 lakh tak loan 4% par. Documents: Aadhaar, khet ka kagaz, bank passbook — naazdiki bank ya CSC le jaao. Aur kuch?"
+    keywords: ["kahan milega", "dukan", "agri shop", "krishi kendra", "khad ki dukan", "कृषि केंद्र", "खाद की दुकान", "pesticide kahan", "keetnashak kahan", "dap kahan", "neem oil kahan", "imidacloprid kahan"],
+    reply: [
+      "Naazdiki Krishi Vigyan Kendra ya government agri shop se lo — wahan naqli maal kam milta hai. DAP sarkari fair price pe milni chahiye — 1350 rupye per bag. Agar dealer zyada maang raha ho toh 1551 pe call karo ya district agriculture officer ko batao. Seedhi salah: government ya cooperative society ki dukan prefer karo. Aur kuch poochna hai?"
+    ]
   },
+  // TXT-04: Drip NABARD fixed; TXT-07/MKT-01: 1551 added; TXT-11: reply array
   {
-    keywords: ["drip", "sprinkler", "trickle", "drip irrigation", "ड्रिप", "बूंद"],
-    reply: "Drip lagao — 40 se 70% paani bachta hai. Maharashtra mein 90% subsidy milti hai! UP, MP, Rajasthan mein 50-80%. Tomato, cotton, anar ke liye best hai. NABARD ya state horticulture dept se apply karo. Aur kuch?"
+    keywords: ["drip", "sprinkler", "trickle", "drip irrigation", "sinchai yojana", "ड्रिप", "बूंद"],
+    reply: [
+      "Drip lagao — 40 se 70% paani bachta hai. Maharashtra mein 90% subsidy milti hai! UP, MP, Rajasthan mein 50-80%. Tomato, cotton, anar ke liye best hai. Sarkar ki horticulture yojana ya bank (NABARD ke zariye) se subsidy milti hai — nazdiki bank mein poochho. Kisan Call Center 1551 pe call karo — free hain. Aur kuch?",
+      "Drip irrigation ke liye PM Krishi Sinchai Yojana (PMKSY) ke tahat subsidy milti hai. Maharashtra 90%, UP-MP-Rajasthan 50-80%. Nazdiki bank ya jan seva kendra (CSC) mein jaao. Kisan Call Center 1551 pe poochho — free hain. Aur kuch poochna hai?"
+    ]
+  },
+  // MKT-08: KVK locator query; MKT-01: 1551 added
+  {
+    keywords: ["kvk", "krishi vigyan kendra", "nearest kvk", "kvk kahan", "kvk number", "कृषि विज्ञान केंद्र", "krishi kendra kahan"],
+    reply: [
+      "KVK dhoondne ke liye: kvk.icar.gov.in ya 1551 pe call karo — woh nearest KVK ka number denge. Har district mein ek KVK hota hai, free mein mitti test aur khet visit karte hain. Yeh government ki free service hai — zaroor lo. Aur kuch poochna hai?"
+    ]
+  },
+  // MKT-12: Harvest timing advisory; MKT-01: 1551 added
+  {
+    keywords: ["kab kaaten", "harvesting", "pakki fasal", "cutting time", "fasal kataai", "फसल कटाई", "kab katni hai", "fasal ready"],
+    reply: [
+      "Fasal pakne ke sanket: gehun — patta sookha hoga, daana sakht. Dhaan — 80% daane bhoore hone par kato. Tamatar — rang poora aane par, dabaane par thoda strong lage. Sarso — 75% phaliyaan peeli ho jaayein tab kato. Jaldi kaatoge toh nuksaan, der se kaatoge toh jhad jayegi. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
+  },
+  // MKT-12: Storage advisory; MKT-01: 1551 added
+  {
+    keywords: ["store karna", "ghun", "storage", "anaaj mein keeda", "bhandaran", "भंडारण", "घुन", "gehun mein ghun", "storage mein keeda", "anaaj store", "kab bechna chahiye"],
+    reply: [
+      "Anaaj mein ghun (weevil) lage hain toh: Aluminium Phosphide tablet istemal karo — 2 tablet per tonne, store band karo 7 din. Gehun 12% se kum moisture par rakhna — zyada moisture mein fungi lagti hai. Dhoop mein sookha ke phir store karo. Jaldi bechna ho ya wait karna — mandi ke trend dekho. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
   },
 ];
 
+
+
 const WEATHER_RESPONSES = [
   "Agle 2 din: aaj dhoop, kal se baarish. Spray ya bawai ka kaam aaj nipta lo. Naali saaf karo. Zyada jaankari ke liye Kisan Call Center 1551 pe call karo. Aur kuch poochna hai?",
-  "Is hafte saaf mausam — 22 se 36 degree. Khushk hai toh sinchai karo subah ya shaam. Dopahar 11 se 3 baje khet mein kam karo. Aur kuch?",
-  "Teen din: do din saaf, teesre din aandhi-baarish aa sakti hai. Fasal ko bamboo se sahara do. Harvesting nikalni ho toh do din mein nipta lo. Aur kuch poochna hai?",
-  "Aaj badal chhaye hain, baarish ho sakti hai shaam tak. Khule mein rakha anaaj ya khad cover kar lo. Spray plan ho toh kal kar lena. Aur kuch?",
+  "Is hafte saaf mausam — 22 se 36 degree. Khushk hai toh sinchai karo subah ya shaam. Dopahar 11 se 3 baje khet mein kam karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch?",
+  "Teen din: do din saaf, teesre din aandhi-baarish aa sakti hai. Fasal ko bamboo se sahara do. Harvesting nikalni ho toh do din mein nipta lo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?",
+  "Aaj badal chhaye hain, baarish ho sakti hai shaam tak. Khule mein rakha anaaj ya khad cover kar lo. Spray plan ho toh kal kar lena. Kisan Call Center 1551 pe call karo — free hain. Aur kuch?",
 ];
 
 const CROP_RECOMMENDATIONS = [
   {
-    // Odisha/East India specifically mentioned — give regional detail
+    // Odisha/East India specifically mentioned — TXT-03: dhaan as primary crop
     keywords: ["odisha", "odisa", "orissa", "उड़ीसा", "ओडिशा", "cuttack", "bhubaneswar", "puri"],
-    reply: "Odisha ke liye: December-January mein rabi season — gehun, chana, sarso, masoor. Kharif mein dhaan main crop hai (Cuttack mandi rate ~2075/quintal). Mitti zyaadatar clayey — masoor aur chana best fit hain. Koi specific mahine ya fasal ke baare mein jaanna hai? Aur kuch?"
+    reply: "Odisha ke liye: Kharif mein dhaan main crop hai (Cuttack mandi ~2075 rupye per quintal). Rabi mein gehun, chana, sarso lagao December-January mein. Clayey mitti ke liye rabi dhaan bhi try kar sakte ho. Specific district batao — toh aur sahi salah deta hoon. Kisan Call Center 1551 — free mein expert se poochho. Aur kuch?"
   },
   {
-    // December/rabi season without region — ask which state
+    // MKT-07: December — South India caveat added
     keywords: ["december", "disember", "disanbar", "daisanbar", "दिसंबर", "january", "जनवरी", "february", "फरवरी"],
-    reply: "December mein rabi season chal raha hai — gehun, chana, sarso, masoor. Lekin sahi salah ke liye aapka state bataao: UP/Punjab mein gehun best hai, Rajasthan mein sarso, Maharashtra mein chana, Odisha mein masoor aur gehun. Aapka khet kahan hai? Aur kuch poochna hai?"
+    reply: "December mein rabi season chal raha hai — gehun, chana, sarso, masoor. Lekin sahi salah ke liye aapka state bataao: UP/Punjab mein gehun best hai, Rajasthan mein sarso, Maharashtra mein chana. Tamil Nadu/AP mein December mein Samba paddy season chal raha hota hai — seedha state bataao. Aapka khet kahan hai? Kisan Call Center 1551 — free hain. Aur kuch poochna hai?"
   },
   {
     // Rabi/winter season (generic, no month)
     keywords: ["rabi", "november", "navanbar", "winter", "sardi", "नवंबर", "रबी", "सर्दी"],
-    reply: "Rabi season (October-March) mein: gehun, sarso, chana, masoor, jau. October-November mein bawai karni chahiye. Gehun ke liye 4-6 bar sinchai zaroori hai. Aapka state kya hai — uspe depend karta hai kaunsa variety best rahega. Aur kuch poochna hai?"
+    reply: "Rabi season (October-March) mein: gehun, sarso, chana, masoor, jau. October-November mein bawai karni chahiye. Gehun ke liye 4-6 bar sinchai zaroori hai. Aapka state kya hai — uspe depend karta hai kaunsa variety best rahega. Kisan Call Center 1551 — free hain. Aur kuch poochna hai?"
   },
   {
     // Kharif/summer season
     keywords: ["kharif", "june", "july", "august", "barsat", "barsaat", "जून", "जुलाई", "खरीफ", "बारसात"],
-    reply: "Kharif season mein (June-September): dhaan, cotton, bajra, maize, moong, udad. Barish pe depend karta hai — agar bore pump hai toh cotton ya soybean try karo. Aapki mitti kaisi hai, sandy ya clay? Aur kuch poochna hai?"
+    reply: "Kharif season mein (June-September): dhaan, cotton, bajra, maize, moong, udad. Barish pe depend karta hai — agar bore pump hai toh cotton ya soybean try karo. Aapki mitti kaisi hai, sandy ya clay? Kisan Call Center 1551 — free hain. Aur kuch poochna hai?"
   },
   {
     // General crop recommendation / suggestion
     keywords: ["recommend", "suggestion", "batao kaun sa", "kaun si fasal", "konsi fasal", "which crop", "कौन सी फसल", "कौन सा फसल", "रिकमेंडेशन", "सुझाव", "कौन सा लगाएं", "fasal suggest", "fasal batao", "best fasal", "acchi fasal"],
-    reply: "Acchi fasal ke liye teen cheez zaroori hain: mausam, mitti, aur paani. Seedha batao — aapka state kya hai aur abhi kaunsa mahina hai? Jaise December mein UP mein gehun, Rajasthan mein sarso, Odisha mein chana. Aur kuch poochna hai?"
+    reply: "Acchi fasal ke liye teen cheez zaroori hain: mausam, mitti, aur paani. Seedha batao — aapka state kya hai aur abhi kaunsa mahina hai? Jaise December mein UP mein gehun, Rajasthan mein sarso, Odisha mein dhaan. Kisan Call Center 1551 — free hain. Aur kuch poochna hai?"
   },
 ];
 
 const GENERAL_FALLBACK = [
-  "Samjha nahi bilkul. Yeh try karo: 'gehun ka bhaav batao', 'patte peele kyun', ya 'kal barish hogi kya'. Kuch bhi boliye!",
-  "Thoda clear bolo bhai. Fasal ki takleef hai, mandi rate chahiye, ya mausam poochhna hai?",
-  "Arey, main seedha samjhta hoon — boliye: 'tamatar ka bhaav', 'keede lag gaye', ya 'baarish kab hogi'. Phir se try karo!",
-  "Haan bolo! Teen kaam aata hoon — mandi bhaav, mausam, aur fasal ki samasya. Kya jaanna hai?",
+  "Samjha nahi bilkul. Yeh try karo: 'gehun ka bhaav batao', 'patte peele kyun', ya 'kal barish hogi kya'. Ya Kisan Call Center 1551 pe call karo — free hai, Hindi mein baat karo. Kuch bhi boliye!",
+  "Thoda clear bolo bhai. Fasal ki takleef hai, mandi rate chahiye, ya mausam poochhna hai? Ya 1551 pe call karo — free hai, Hindi mein baat karo.",
+  "Arey, main seedha samjhta hoon — boliye: 'tamatar ka bhaav', 'keede lag gaye', ya 'baarish kab hogi'. Ya Kisan Call Center 1551 pe call karo — free hai. Phir se try karo!",
+  "Haan bolo! Teen kaam aata hoon — mandi bhaav, mausam, aur fasal ki samasya. Ya Kisan Call Center 1551 pe call karo — free hai, Hindi mein baat karo. Kya jaanna hai?",
 ];
 
 const GREETINGS = [
@@ -209,33 +349,52 @@ const GREETINGS = [
 const GOVERNMENT_SCHEME_RESPONSES = [
   {
     keywords: ["pm-kisan", "pmkisan", "pm kisan", "6000"],
-    reply: "PM-KISAN: saal mein 6000 rupye, teen kisht mein seedha bank mein. pmkisan.gov.in pe naam check karo. Register nahi ho toh CSC ya naazdiki bank jaao, Aadhaar aur khet ka kagaz leke. Aur kuch poochna hai?"
+    reply: "PM-KISAN: saal mein 6000 rupye, teen kisht mein seedha bank mein. pmkisan.gov.in pe naam check karo. Register nahi ho toh jan seva kendra (CSC) ya naazdiki bank jaao, Aadhaar aur khet ka kagaz leke. Kisan Call Center 1551 ya nazdiki bank se bhi pooch sakte ho. Aur kuch poochna hai?"
   },
   {
-    keywords: ["pmfby", "fasal bima", "bima", "insurance", "crop insurance"],
-    reply: "PMFBY — Pradhan Mantri Fasal Bima Yojana. Baarish, keeda ya aandhi se fasal kharab ho toh muaavza milta hai. Premium bahut kam hai — Rabi ke liye 1.5%, Kharif ke liye 2%. Bank ya CSC se bawai ke waqt karwaao. Aur kuch?"
+    // MKT-10: Expanded with form-filling, documents, deadline
+    keywords: ["pmfby", "fasal bima", "bima", "insurance", "crop insurance", "form", "apply kaise", "kaise milega", "deadline", "last date"],
+    reply: "PMFBY — Pradhan Mantri Fasal Bima Yojana. Baarish, keeda ya aandhi se fasal kharab ho toh muaavza milta hai. Premium bahut kam — Rabi ke liye 1.5%, Kharif ke liye 2%. Documents chahiye: Aadhaar, khet ka patta, bank passbook, bawai proof. Last date: Rabi ke liye usually December 31, Kharif ke liye July end. Naazdiki bank ya jan seva kendra (CSC) mein jaao. Kisan Call Center 1551 pe call karke bhi pooch sakte ho — free hain. Aur kuch?"
   },
   {
     keywords: ["kcc", "kisan credit", "loan", "udhar"],
-    reply: "KCC — Kisan Credit Card. 3 lakh tak loan sirf 4% interest par. SBI, PNB, ya cooperative bank mein apply karo. Documents: Aadhaar, khet ka patta, photo. 7-14 din mein card milta hai. Aur kuch poochna hai?"
+    reply: "KCC — Kisan Credit Card. 3 lakh tak loan sirf 4% interest par. SBI, PNB, ya cooperative bank mein apply karo. Documents: Aadhaar, khet ka patta, photo. 7-14 din mein card milta hai. Kisan Call Center 1551 ya nazdiki bank se bhi pooch sakte ho. Aur kuch poochna hai?"
+  },
+  // MKT-03: e-NAM added
+  {
+    keywords: ["enam", "e-nam", "e nam", "online mandi", "दूसरे राज्य बेचना", "1551", "kisan call center"],
+    reply: "e-NAM — online mandi platform jahan aap doosre state mein bhi fasal bech sakte ho. Register karne ke liye apni naazdiki mandi secretary se milo ya enam.gov.in dekho. Aadhaar aur bank account chahiye. Kisan Call Center 1551 pe call karo — free hai, Hindi mein baat karo, woh nearest e-NAM mandi bhi batayenge. Aur kuch poochna hai?"
+  },
+  // MKT-03: Soil Health Card added
+  {
+    keywords: ["soil health card", "mitti card", "swasthya card", "मिट्टी कार्ड", "shc", "mitti ka swasthya card", "soil health"],
+    reply: "Mitti ka Swasthya Card (Soil Health Card) — sarkar ne 23 crore se zyada cards baante hain. Iske liye soilhealth.dac.gov.in ya nazdiki Krishi Kendra mein jaao. Card mein aapki mitti ka NPK level, pH, aur recommended khaad sab likha hota hai — free mein milta hai. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+  },
+  // MKT-03: PMKSY added
+  {
+    keywords: ["pmksy", "krishi sinchai", "drip subsidy", "sinchai yojana", "pm krishi sinchai"],
+    reply: "PM Krishi Sinchai Yojana (PMKSY) — drip aur sprinkler irrigation par subsidy milti hai. Maharashtra mein 90%, UP-MP-Rajasthan mein 50-80%. Nazdiki bank ya jan seva kendra (CSC) mein jaao ya state horticulture department se apply karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
   },
 ];
 
 function detectIntent(text) {
+  // LANG-01: Unicode NFC normalization to handle nukta variants (फ़सल → फसल)
+  text = text.normalize('NFC');
+  // LANG-05: Devanagari numeral normalization (०–९ → 0–9)
+  text = text.replace(/[०-९]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x0966 + 48));
+
   const lower = text.toLowerCase();
 
-  // Greeting detection
-  const greetingPattern = /^\s*(namaste|namaskar|hello|hi|helo|sat sri akal|jai kisan|hanji|haan bolo|bolo bhai|kheti saathi)\s*[!?.]*\s*$/i;
+  // LANG-09: Extended greeting detection (Ram Ram, Jai Ramji, Bhojpuri, Punjabi, etc.)
+  const greetingPattern = /^\s*(namaste|namaskar|hello|hi|helo|sat sri akal|jai kisan|hanji|haan bolo|bolo bhai|kheti saathi|ram ram|ramram|jai ramji|pairi pauna|suprabhat|kaise ho|kai ho|haan ji|arey|bolo)\s*[!?.]*\s*$/i;
   if (greetingPattern.test(lower)) return 'greeting';
 
-  // Government scheme detection
-  const schemePattern = /pm.?kisan|pmkisan|pmfby|fasal bima|kisan credit|kcc|sarkari yojana|subsidy|6000 rupye|crop insurance/i;
-  const schemeDevanagari = /पीएम किसान|फसल बीमा|किसान क्रेडिट|सरकारी योजना/;
+  // Government scheme detection — MKT-03: added enam, soil health card, pmksy, 1551
+  const schemePattern = /pm.?kisan|pmkisan|pmfby|fasal bima|kisan credit|kcc|sarkari yojana|subsidy|6000 rupye|crop insurance|enam|e.?nam|online mandi|soil health card|mitti card|swasthya card|pmksy|krishi sinchai|drip subsidy|1551|kisan call center/i;
+  const schemeDevanagari = /पीएम किसान|फसल बीमा|किसान क्रेडिट|सरकारी योजना|मिट्टी कार्ड|दूसरे राज्य बेचना/;
   if (schemePattern.test(lower) || schemeDevanagari.test(text)) return 'scheme';
 
   // Crop recommendation queries must be checked BEFORE generic mandi/crop patterns
-  // because they often contain words like "फसल" or "fasal" that would otherwise
-  // route to the generic crop-problem fallback
   const devanagariRecommend = /कौन सी फसल|कौन सा फसल|रिकमेंडेशन|सुझाव|कौन सा लगाएं|दिसंबर|नवंबर|जनवरी|फरवरी|खरीफ|रबी|उड़ीसा|ओडिशा/;
   const latinRecommend = /recommend|suggest|which crop|kaun si fasal|kaun sa fasal|konsi fasal|best fasal|acchi fasal|fasal suggest|fasal batao|kharif|rabi|december|november|january|february|odisha|odisa|orissa/;
   if (devanagariRecommend.test(text) || latinRecommend.test(lower)) return 'recommend';
@@ -247,16 +406,20 @@ function detectIntent(text) {
   // Devanagari patterns (speech-to-text in Hindi returns Unicode)
   const devanagariMandi   = /मंडी|भाव|दाम|बेचना|रेट|कीमत|मक्का|कपास|चना|सोयाबीन/;
   const devanagariWeather = /मौसम|बारिश|धूप|ठंड|गर्मी|तापमान|बादल|आंधी/;
-  const devanagariCrop    = /फसल|खेत|खेती|पत्ता|पत्ते|कीड़ा|कीड़े|खाद|बीज|पीले|दाग|सूखा|सिंचाई|फफूंद|राइस|गेहूं|धान|सरसों|मिट्टी|कपास|योजना|बीमा|डीएपी|पानी|कमी|स्वास्थ्य/;
+  const devanagariCrop    = /फसल|खेत|खेती|पत्ता|पत्ते|कीड़ा|कीड़े|खाद|बीज|पीले|दाग|सूखा|सिंचाई|फफूंद|राइस|गेहूं|धान|सरसों|मिट्टी|कपास|योजना|बीमा|डीएपी|पानी|कमी|स्वास्थ्य|कृषि विज्ञान केंद्र/;
 
   if (devanagariMandi.test(text))   return 'mandi';
   if (devanagariWeather.test(text)) return 'weather';
   if (devanagariCrop.test(text))    return 'crop';
 
   // Hinglish / Latin fallback
-  if (/mandi|bhaav|bhav|rate|price|bechna|daam/.test(lower)) return 'mandi';
+  // LANG-03: Added bechoon, bechu, kahan bech to mandi regex
+  // LANG-05: Added quintal/kuintal
+  if (/mandi|bhaav|bhav|rate|price|bechna|bechoon|bechu|kahan bech|daam|quintal|kuintal/.test(lower)) return 'mandi';
   if (/mausam|weather|barish|dhoop|thand|garmi|baarish/.test(lower)) return 'weather';
-  if (/fasal|khet|kheti|patta|patte|keeda|keede|khaad|beej|fertilizer|fungus|peele|daag|sookha|sinchai|mitti|soil|paani|pani|parikshan|bollworm|health|drip|sprinkler|trickle|phaphoond|fungal|drought/.test(lower)) return 'crop';
+  // LANG-01/LANG-03/LANG-10: Added crop, crops, samasya, takleef, bimari, ilaaj, ilaj, dawai, dawa, treatment, problem
+  // MKT-08: Added kvk to crop regex
+  if (/fasal|khet|kheti|patta|patte|keeda|keede|khaad|beej|fertilizer|fungus|peele|daag|sookha|sinchai|mitti|soil|paani|pani|parikshan|bollworm|health|drip|sprinkler|trickle|phaphoond|fungal|drought|crop|crops|samasya|takleef|bimari|ilaaj|ilaj|dawai|dawa|treatment|problem|kvk|krishi vigyan|ghulaniya|dab|kariya|ghun|storage|bhandaran|harvesting|kab kaaten|kahan milega|dukan|agri shop|chahiye/.test(lower)) return 'crop';
   return 'unknown';
 }
 

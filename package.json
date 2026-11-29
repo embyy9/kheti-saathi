@@ -1,0 +1,27 @@
+{
+  "name": "kheti-saathi",
+  "version": "1.0.0",
+  "description": "A voice-first farm advisory companion for smallholder farmers in rural India. Farmers speak naturally in **Hindi or Hinglish** and get instant, practical spoken advice on crop problems, local mandi prices, weather, and government schemes.",
+  "main": "playwright.config.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/embyy9/kheti-saathi.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/embyy9/kheti-saathi/issues"
+  },
+  "homepage": "https://github.com/embyy9/kheti-saathi#readme",
+  "dependencies": {
+    "playwright": "^1.65.1"
+  }
+}

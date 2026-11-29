@@ -650,3 +650,4 @@ test.describe('10. Flexible API Tests', () => {
     // Should contain some relevant response in either mode
     expect(json.reply.length).toBeGreaterThan(20);
   });
+});

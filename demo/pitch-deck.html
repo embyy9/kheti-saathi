@@ -496,12 +496,16 @@
 
   /* ── Print ──────────────────────────────────── */
   @media print {
-    body { background: white; }
+    body { background: white; margin: 0; padding: 0; }
     .slide {
       max-width: none;
       width: 100%;
+      height: 100vh;
+      aspect-ratio: unset;
       margin: 0;
       page-break-after: always;
+      break-after: page;
+      box-sizing: border-box;
     }
   }
 

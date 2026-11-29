@@ -1,12 +1,16 @@
 # Kheti Saathi — किसान मित्र
 
-A voice-first farm advisory and market-price companion for smallholder farmers in rural India. Farmers speak naturally in Hindi or Hinglish and get instant, practical spoken advice on crop problems, local mandi prices, and weather.
+A voice-first farm advisory companion for smallholder farmers in rural India. Farmers speak naturally in **Hindi or Hinglish** and get instant, practical spoken advice on crop problems, local mandi prices, weather, and government schemes.
+
+Built for **Scaler "Build for Bharat" Hackathon 2026** — Theme: Livelihoods and small business.
+
+---
 
 ## Quick Start
 
 ```bash
-# 1. Clone the repo
-git clone https://github.com/<your-username>/kheti-saathi
+# 1. Clone
+git clone https://github.com/embyy9/kheti-saathi
 cd kheti-saathi
 
 # 2. (Optional) Add your Anthropic API key for real AI responses
@@ -22,21 +26,40 @@ open http://localhost:3000
 
 The app works **without an API key** — it uses pre-written Hindi advisory responses in demo mode.
 
+---
+
 ## How to Use
 
-1. Open `http://localhost:3000` in **Chrome** (Chrome/Android Chrome required for Web Speech API)
-2. The app greets you in Hindi and starts listening
-3. Say "Kheti Saathi" or tap **🎙️ Naya Sawal** to ask a question
-4. Speak naturally — examples:
-   - *"Mere dhaan ke patte peele ho rahe hain"* (crop problem)
-   - *"Aaj Cuttack mandi mein dhan ka bhaav kya hai?"* (market price)
-   - *"Kal baarish hogi kya?"* (weather)
-5. App replies in Hindi with practical advice
+1. Open `http://localhost:3000` in **Chrome** on desktop or Android
+2. The app greets you in Hindi
+3. Tap **🎙 mic button** to speak, or type in the text box
+4. Try the quick-start chips: **Fasal ki Samasya · Mandi Bhaav · Kal ka Mausam**
 
-**Three big buttons:**
-- 🎙️ **Naya Sawal** — ask a new question
-- 🔁 **Phir se suno** — replay the last answer
-- 🛑 **Band karo** — stop
+**Example queries (voice or text):**
+
+| Query | What you get |
+|-------|-------------|
+| `Mere patte peele ho rahe hain` | Crop diagnosis — nitrogen/fungal advice |
+| `Aaj gehun ka bhaav kya hai` | Live-style mandi price (Azadpur ₹2340/qtl) |
+| `Kal mausam kaisa rahega` | 2-day weather forecast |
+| `PM-KISAN yojana kya hai` | ₹6000/year scheme details |
+| `Cotton bollworm ka ilaj` | Spinosad spray + sticky trap advice |
+| `KCC loan kaise milega` | Kisan Credit Card 4% loan guide |
+| `Drip irrigation ke baare mein batao` | State-wise subsidy info |
+| `दिसंबर में कौन सा फसल करना अच्छा रहेगा` | Rabi season crop guide (asks your state) |
+
+---
+
+## Features
+
+- **Voice-first**: Web Speech API (`hi-IN`) — works in Chrome/Android Chrome
+- **Bilingual**: Devanagari Hindi + Hinglish both understood
+- **Natural TTS**: Google हिन्दी neural voice priority chain; rate 0.82, pitch 0.95 for rural listener clarity
+- **15+ intents**: crop problems, mandi prices (gehun/dhaan/tamatar/sarso/pyaaz), weather, 4 government schemes, cotton bollworm, drip irrigation, water/drought, soil testing, KCC loan
+- **Mock mode**: runs fully offline — no API key needed
+- **Mobile-first**: 44px touch targets, farm-green design, bottom-sheet info modal
+
+---
 
 ## Tech Stack
 
@@ -48,13 +71,7 @@ The app works **without an API key** — it uses pre-written Hindi advisory resp
 | AI | Claude API (`claude-haiku-5-5`) with mock fallback |
 | Container | Docker Compose (single container) |
 
-## Environment Variables
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `ANTHROPIC_API_KEY` | No | Claude API key. App runs in demo mode without it |
-| `PORT` | No | Server port (default: 3000) |
-| `ANTHROPIC_BASE_URL` | No | Custom API proxy URL |
+---
 
 ## Browser Compatibility
 
@@ -66,7 +83,9 @@ The app works **without an API key** — it uses pre-written Hindi advisory resp
 | Safari | ❌ | ✅ |
 | Firefox | ❌ | ✅ |
 
-For Safari/Firefox users, the app shows a text input fallback automatically.
+Safari/Firefox users get a text input fallback automatically.
+
+---
 
 ## Project Structure
 
@@ -76,21 +95,33 @@ kheti-saathi/
 ├── Dockerfile
 ├── .env.example
 ├── server/
-│   ├── server.js      — Express server, /api/query endpoint
+│   ├── server.js      — Express server, /api/query + /api/health endpoints
 │   ├── ai.js          — Claude API integration + mock fallback
-│   ├── mock-data.js   — Hardcoded mandi prices, crop advice, weather
-│   ├── prompts.js     — System prompt (Hindi/Hinglish persona)
-│   └── package.json
+│   ├── mock-data.js   — Mandi prices, crop advice, weather, scheme responses
+│   └── prompts.js     — System prompt (Hindi/Hinglish persona)
 └── public/
     ├── index.html     — Single-page app
-    ├── style.css      — Mobile-first farm-green design
+    ├── style.css      — Mobile-first farm-green design system
     └── app.js         — Voice loop (Web Speech API state machine)
 ```
 
+---
+
+## Environment Variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `ANTHROPIC_API_KEY` | No | Claude API key. App runs in demo mode without it |
+| `PORT` | No | Server port (default: 3000) |
+
+---
+
 ## Demo
 
-[YouTube Demo Link]
+[YouTube Demo](https://youtube.com) — coming soon
 
-## Hackathon
+---
 
-Built for Scaler "Build for Bharat" Hackathon, Round 2 — Theme: Livelihoods and small business.
+## Acknowledgements
+
+Emergency farm helpline for farmers: **Kisan Call Center 1551** (free, 7am–10pm)

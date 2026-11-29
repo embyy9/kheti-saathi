@@ -16,10 +16,9 @@ let voicesReady = false;
 let typingRow   = null;
 let sessionIsVoice = false;    // FIX VOICE-06: track voice vs text session
 
-// Language state (FIX LANG-07)
-const LANG_CYCLE = ['hi-IN', 'mr-IN', 'pa-IN', 'bn-IN', 'or-IN'];
-const LANG_LABELS = { 'hi-IN': 'हिं', 'mr-IN': 'मर', 'pa-IN': 'ਪੰ', 'bn-IN': 'বাং', 'or-IN': 'ଓ' };
-let currentLang = localStorage.getItem('ks-lang') || 'hi-IN';
+// Speech recognition language. The advisory content (mock + Claude prompt)
+// is Hindi/Hinglish, so recognition is fixed to hi-IN.
+const RECOG_LANG = 'hi-IN';
 
 // DOM refs
 let chatArea, statusEl, liveTranscript, micBtn, micIcon, stopIcon, textInput, sendBtn;
@@ -46,15 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
     synth.onvoiceschanged = () => { voicesReady = true; };
   } else {
     voicesReady = true;
-  }
-
-  // FIX LANG-07: Wire up language pill
-  const langPill = document.querySelector('.lang-pill');
-  if (langPill) {
-    langPill.textContent = LANG_LABELS[currentLang] || 'हिं';
-    langPill.style.cursor = 'pointer';
-    langPill.title = 'Bhasha badlein — Click to change language';
-    langPill.addEventListener('click', cycleLang);
   }
 
   // FIX UX-14: Escape key closes info modal
@@ -106,22 +96,6 @@ function greet() {
   speakText(text, () => setStatus('Mic button dabao ya neeche type karein'));
 }
 
-// ── Language cycling (FIX LANG-07) ───────────────────────────────────────
-function cycleLang() {
-  const idx = LANG_CYCLE.indexOf(currentLang);
-  currentLang = LANG_CYCLE[(idx + 1) % LANG_CYCLE.length];
-  localStorage.setItem('ks-lang', currentLang);
-
-  const langPill = document.querySelector('.lang-pill');
-  if (langPill) langPill.textContent = LANG_LABELS[currentLang] || currentLang;
-
-  // Update live recog if active
-  if (recog) {
-    try { recog.abort(); } catch (_) {}
-  }
-  addBotBubble(`Bhasha badal gayi: ${LANG_LABELS[currentLang]}`, 'unknown');
-}
-
 // ── Mic button ────────────────────────────────────────────────────────────
 function onMicClick() {
   if (appState === 'LISTENING') {
@@ -148,7 +122,7 @@ function startListening() {
   if (recog) { try { recog.abort(); } catch (_) {} }
 
   recog = new SpeechRec();
-  recog.lang            = currentLang;   // FIX LANG-07: use selected language
+  recog.lang            = RECOG_LANG;
   recog.continuous      = false;
   recog.interimResults  = true;
   recog.maxAlternatives = 3;

@@ -1,7 +1,20 @@
-require('dotenv').config();
-const express = require('express');
 const path = require('path');
 const fs = require('fs');
+
+// Load .env explicitly so it works regardless of the process working dir.
+// Docker runs from /app (.env mounted there); local dev runs from server/
+// with .env one level up at the repo root. Try cwd first, then ../.env.
+const dotenv = require('dotenv');
+const rootEnv = path.join(__dirname, '..', '.env');
+if (fs.existsSync(path.join(process.cwd(), '.env'))) {
+  dotenv.config();
+} else if (fs.existsSync(rootEnv)) {
+  dotenv.config({ path: rootEnv });
+} else {
+  dotenv.config();
+}
+
+const express = require('express');
 const { queryAdvisor, hasApiKey } = require('./ai');
 
 const app = express();

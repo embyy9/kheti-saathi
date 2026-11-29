@@ -455,9 +455,13 @@ test.describe('6. Input Validation Tests', () => {
 });
 
 // ─── 7. MOCK MODE TESTS ───────────────────────────────────────────────────────
+// NOTE: These tests only pass when ANTHROPIC_API_KEY is NOT set (pure mock mode).
+// In AI mode (with an API key), skip these since the app behaves differently.
+const IS_MOCK_MODE = !process.env.ANTHROPIC_API_KEY;
 
 test.describe('7. Mock Mode Tests', () => {
   test.beforeEach(async ({ page }) => {
+    test.skip(!IS_MOCK_MODE, 'Skipping mock-mode tests in AI mode (API key is set)');
     await page.goto(BASE_URL);
   });
 
@@ -581,6 +585,7 @@ test.describe('8. Multi-Language Edge Cases', () => {
 
 test.describe('9. API Coverage Tests', () => {
   test('TC-059: Gehun mandi API returns a valid gehun price', async ({ page }) => {
+    test.skip(IS_MOCK_MODE === false, 'Mock-price test only valid in pure mock mode');
     await page.goto(BASE_URL);
     const response = await page.request.post(`${BASE_URL}/api/query`, {
       data: { text: 'gehun ka bhaav kya hai' },
@@ -592,6 +597,7 @@ test.describe('9. API Coverage Tests', () => {
   });
 
   test('TC-060: Sarso mandi API returns price 5400', async ({ page }) => {
+    test.skip(IS_MOCK_MODE === false, 'Mock-price test only valid in pure mock mode');
     await page.goto(BASE_URL);
     const response = await page.request.post(`${BASE_URL}/api/query`, {
       data: { text: 'sarso ka bhaav kya hai' },

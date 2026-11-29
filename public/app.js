@@ -92,8 +92,15 @@ function greet() {
     return;
   }
 
-  // Speak greeting, then wait for user (don't auto-start mic)
-  speakText(text, () => setStatus('Mic button dabao ya neeche type karein'));
+  // Skip TTS on subsequent visits (use localStorage to remember)
+  const hasVisited = localStorage.getItem('kheti_visited');
+  if (hasVisited) {
+    setStatus('Mic button dabao ya neeche type karein');
+  } else {
+    localStorage.setItem('kheti_visited', '1');
+    // Speak greeting only on first visit
+    speakText(text, () => setStatus('Mic button dabao ya neeche type karein'));
+  }
 }
 
 // ── Mic button ────────────────────────────────────────────────────────────

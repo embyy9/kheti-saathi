@@ -81,6 +81,7 @@ These examples describe the demo experience. Claude-generated wording may differ
 - **Demo topic coverage**: Crop problems, illustrative mandi prices, sample weather, government schemes, cotton bollworm, drip irrigation, water/drought, soil testing, and KCC loans
 - **Mock mode**: Pre-written responses without an AI API key; not a guarantee of offline speech recognition
 - **Optional AI mode**: Claude-generated responses with automatic demo fallback on API errors
+- **Conversation memory**: Sends up to six completed turns to the AI, within a 12,000-character history budget. Memory stays in the current tab and clears on reload; demo mode supports limited keyword-based follow-ups
 - **Mobile-first**: 44px touch targets, farm-green design, bottom-sheet info modal
 
 ---
@@ -92,11 +93,11 @@ These examples describe the demo experience. Claude-generated wording may differ
 | Mandi prices | Hardcoded example prices and trends in demo mode | Live feeds, timestamps, source attribution, and reliable local comparisons |
 | Weather | Randomly selected sample responses in demo mode | Location-based forecasts and weather-backed farm recommendations |
 | Crop advice | Pre-written guidance or LLM-generated answers | Validated diagnosis, sufficient farm context, and treatment safety checks |
-| Conversation | A chat interface with follow-up questions | Prior turns are not sent to Claude; answers do not reliably retain conversational context |
+| Conversation | Bounded tab-local history sent to the AI; limited demo follow-ups | Long-term memory across reloads, a persistent farm profile, and full conversational understanding in demo mode |
 | Personalization | Some keyword-based regional demo guidance | A persistent farm profile, crop-stage tracking, and reminders |
 | Schemes | General explanations | Current eligibility checks, verified deadlines, and application assistance |
 
-**AI-generated does not mean verified.** Claude mode currently receives the question and system prompt, without retrieved agricultural sources or live weather/market tools. It can generate unsupported prices, forecasts, or treatment recommendations. Some existing prompt examples encourage exact quantities and confident predictions without enough evidence; safer prompting and validation remain necessary.
+**AI-generated does not mean verified.** Claude mode receives the current question, recent conversation history, and system prompt, without retrieved agricultural sources or live weather/market tools. It can generate unsupported prices, forecasts, or treatment recommendations. Some existing prompt examples encourage exact quantities and confident predictions without enough evidence; safer prompting and validation remain necessary.
 
 Use this app as a demonstration and a starting point for questions. Confirm consequential advice with a local agricultural expert/KVK, official scheme information, and applicable product labels. Demo data must not be treated as current market or weather information.
 
@@ -180,7 +181,7 @@ kheti-saathi/
 
 [Download the pitch deck PDF](demo/pitch-deck.pdf) · [HTML source](demo/pitch-deck.html)
 
-The deck covers the problem and solution, target users and market size, technology dependencies and risks, and launch channels. Review its claims before submission: the current deck overstates offline support and contains unverified market/cost assumptions and planned capabilities described as implemented. The prototype limitations above are the source of truth for current functionality.
+The deck covers the problem and solution, target users and a clearly labelled potential-reach scenario, configurable AI and dependency fallbacks, and a phased launch plan. Current prototype capabilities are separated from finale plans; pilot sizes, distribution reach, and business models are assumptions to validate, not proven traction.
 
 ---
 

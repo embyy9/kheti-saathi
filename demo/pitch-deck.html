@@ -24,7 +24,7 @@
   html { font-size: 16px; }
 
   body {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: Arial, "Noto Sans Devanagari", sans-serif;
     background: var(--cream);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
@@ -293,7 +293,7 @@
 
   .flow-row {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: 1fr 0.2fr 1fr 0.2fr 1fr 0.2fr 1fr;
     align-items: center;
     flex: 1;
     gap: 0;
@@ -495,18 +495,22 @@
   .slide-num.dark { color: rgba(26,26,26,0.2); }
 
   /* ── Print ──────────────────────────────────── */
+  @page { size: 1280px 720px; margin: 0; }
+
   @media print {
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { background: white; margin: 0; padding: 0; }
     .slide {
       max-width: none;
       width: 100%;
-      height: 100vh;
+      height: 720px;
       aspect-ratio: unset;
       margin: 0;
       page-break-after: always;
       break-after: page;
       box-sizing: border-box;
     }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
   }
 
   @media screen {
@@ -521,7 +525,7 @@
 <div class="slide" id="s1">
   <p class="hindi">खेती साथी</p>
   <h1>Kheti Saathi</h1>
-  <p class="tagline">A voice-first farm advisory companion for smallholder farmers in rural India — speak Hindi, get instant help.</p>
+  <p class="tagline">Less typing. Clearer next steps.<br>A Hindi/Hinglish voice-first farm companion — working prototype today, trusted local assistance next.</p>
   <div class="meta-row">
     <span class="meta-item">Scaler Build for Bharat Hackathon 2026</span>
     <span class="dot">·</span>
@@ -535,29 +539,23 @@
 <div class="slide" id="s2">
   <div class="left">
     <span class="kicker">The Problem</span>
-    <h2>When crops fail, farmers have no one to call</h2>
+    <h2>A farm question should not become a search project</h2>
   </div>
   <div class="right">
     <div class="stat-block">
-      <div>
-        <span class="num">86</span><span class="num-unit">%</span>
-      </div>
-      <p class="num-label">of Indian farmers are smallholders with no expert on call</p>
+      <h3>Time-sensitive decisions</h3>
+      <p>Crop symptoms, selling choices, and scheme paperwork need understandable next steps—not a long list of search results.</p>
     </div>
     <div class="stat-block">
-      <div>
-        <span class="num">600M</span>
-      </div>
-      <p class="num-label">people depend on agriculture in India</p>
+      <h3>Information without context</h3>
+      <p>A useful answer depends on the crop, district, growth stage, and freshness of the information.</p>
     </div>
     <div class="stat-block">
-      <div>
-        <span class="num">1</span><span class="num-unit">extension worker</span>
-      </div>
-      <p class="num-label">per 800 farmers — far too few to reach everyone in time</p>
+      <h3>Interaction friction</h3>
+      <p>Typing, reading long replies, and composing prompts can add effort. Speaking in familiar language may reduce it.</p>
     </div>
     <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2%; line-height:1.6;">
-      Existing apps require literacy, good internet, and English. The farmers who need help most are left out entirely.
+      These are product hypotheses to validate with farmers—not claims that all farmers lack access to experts or existing tools.
     </p>
   </div>
   <span class="slide-num dark">02 / 12</span>
@@ -567,28 +565,28 @@
 <div class="slide" id="s3">
   <div class="top">
     <span class="kicker">The Solution</span>
-    <h2>Ask in Hindi. Get expert advice in seconds.</h2>
+    <h2>Speak a question. Hear a short, clear response.</h2>
   </div>
   <div class="cards">
     <div class="sol-card">
       <span class="sol-icon">🎙</span>
       <div>
         <h3>Voice-first</h3>
-        <p>Farmers speak naturally in Hindi or Hinglish. No typing, no menus — just ask.</p>
+        <p>Hindi/Hinglish input, a prominent mic, and task shortcuts. Text input remains available.</p>
       </div>
     </div>
     <div class="sol-card">
       <span class="sol-icon">🌾</span>
       <div>
-        <h3>Instant advisory</h3>
-        <p>Crop diagnosis, mandi prices, weather forecasts, and government scheme guidance in one place.</p>
+        <h3>Focused experience</h3>
+        <p>Crop, mandi, weather, and scheme questions in one place. The AI prompt targets brief, conversational replies.</p>
       </div>
     </div>
     <div class="sol-card">
       <span class="sol-icon">🌐</span>
       <div>
-        <h3>Works everywhere</h3>
-        <p>Demo mode runs fully offline — no API key needed. Any Android Chrome user can try it today.</p>
+        <h3>Key-free prototype</h3>
+        <p>Starts without secrets or an environment file. Demo prices and weather are illustrative, not live data.</p>
       </div>
     </div>
   </div>
@@ -600,7 +598,8 @@
   <div class="left">
     <span class="kicker">Who We Serve</span>
     <h2>The smallholder farmer of the Hindi belt</h2>
-    <p class="lead">86 million smallholder families farming 1–5 acres across UP, MP, Bihar, Rajasthan, Haryana — the backbone of Indian agriculture.</p>
+    <p class="lead">Initial segment: Hindi/Hinglish-speaking smallholders with Android access. Start with one district and one crop—not all of Indian agriculture.</p>
+    <p style="font-size:0.88rem; line-height:1.55;"><strong>Potential reach scenario:</strong> 100 partner clusters × 500 farmers = 50,000 potential users. This is a planning assumption, not a measured market size or signed distribution network.</p>
   </div>
   <div class="right">
     <div class="user-attr">
@@ -617,11 +616,11 @@
     </div>
     <div class="user-attr">
       <span class="attr-label">Pain point</span>
-      <span class="attr-value">No expert advice when crops fail or prices drop</span>
+      <span class="attr-value">Understanding the next step for a crop, market, or scheme question</span>
     </div>
     <div class="user-attr">
       <span class="attr-label">Secondary users</span>
-      <span class="attr-value">Agricultural extension officers, input dealers</span>
+      <span class="attr-value">FPO coordinators and agricultural extension workers</span>
     </div>
   </div>
   <span class="slide-num dark">04 / 12</span>
@@ -631,7 +630,7 @@
 <div class="slide" id="s5">
   <div class="top">
     <span class="kicker">How It Works</span>
-    <h2>The voice loop — from field to answer in &lt; 3 seconds</h2>
+    <h2>A working voice-and-text loop—not just a concept</h2>
   </div>
   <div class="flow-row">
     <div class="flow-step">
@@ -642,20 +641,20 @@
     <div class="flow-arrow">→</div>
     <div class="flow-step">
       <div class="flow-circle">🧠</div>
-      <h3>Intent detected</h3>
-      <p>Crop · Mandi · Weather · Scheme</p>
+      <h3>Question sent</h3>
+      <p>Text reaches the Express API</p>
     </div>
     <div class="flow-arrow">→</div>
     <div class="flow-step">
       <div class="flow-circle">⚡</div>
-      <h3>AI advisory</h3>
-      <p>Claude Haiku or offline mock</p>
+      <h3>Response generated</h3>
+      <p>Configured AI or pre-written demo</p>
     </div>
     <div class="flow-arrow">→</div>
     <div class="flow-step">
       <div class="flow-circle">🔊</div>
       <h3>Spoken reply</h3>
-      <p>Google हिन्दी neural TTS</p>
+      <p>Available browser Hindi voice</p>
     </div>
   </div>
   <span class="slide-num dark">05 / 12</span>
@@ -664,27 +663,27 @@
 <!-- ── Slide 6 — Tech Stack ──────────────────── -->
 <div class="slide" id="s6">
   <span class="kicker">Technology</span>
-  <h2>Built on open web standards — zero install required</h2>
+  <h2>Configurable AI. Familiar browser tools.</h2>
   <div class="tech-grid">
     <div class="tech-card">
       <span class="layer">Voice Input</span>
       <h3>Web Speech API</h3>
-      <p>Browser-native, no SDK, hi-IN locale. Works in Chrome on desktop and Android.</p>
+      <p>hi-IN recognition on supported browsers. May require internet; unsupported browsers use text input.</p>
     </div>
     <div class="tech-card">
       <span class="layer">Voice Output</span>
       <h3>Speech Synthesis API</h3>
-      <p>Google हिन्दी neural voice priority. Rate 0.82, pitch 0.95 for rural listener clarity.</p>
+      <p>Prefers an available Hindi voice. Quality varies by device; users can read the displayed reply.</p>
     </div>
     <div class="tech-card">
       <span class="layer">Backend</span>
       <h3>Node.js + Express</h3>
-      <p>Single container via Docker Compose. Runs on any cloud or local machine in one command.</p>
+      <p>Single Docker container, port 3000. Compose 2.24+ starts the demo without keys or a .env file.</p>
     </div>
     <div class="tech-card">
       <span class="layer">AI Layer</span>
-      <h3>Claude Haiku 5.5</h3>
-      <p>Fast, low-cost Hindi responses. Graceful offline fallback with pre-written mock advisory data.</p>
+      <h3>Configurable model</h3>
+      <p>ANTHROPIC_MODEL selects the model; default claude-haiku-4-5. ANTHROPIC_BASE_URL supports compatible endpoints. API errors fall back to demo responses.</p>
     </div>
   </div>
   <span class="slide-num">06 / 12</span>
@@ -693,39 +692,39 @@
 <!-- ── Slide 7 — Market & Go-to-Market ──────── -->
 <div class="slide" id="s7">
   <div class="left">
-    <span class="kicker">Market Opportunity</span>
-    <h2>A large, underserved market with growing smartphone penetration</h2>
+    <span class="kicker">Launch Plan · Proposed</span>
+    <h2>Earn trust in one crop community, then expand</h2>
     <div class="market-num">
-      <div><span class="num">86M</span></div>
-      <p class="num-label">smallholder farming families in India — primary target</p>
+      <div><span class="num">50</span></div>
+      <p class="num-label">farmer pilot target in one district, recruited through one local partner</p>
     </div>
     <div class="market-num">
-      <div><span class="num">1.2B</span></div>
-      <p class="num-label">mobile subscribers; rural smartphone growth 18% YoY</p>
+      <div><span class="num">500</span></div>
+      <p class="num-label">next-stage target, only after comprehension, safety, and repeat-use checks</p>
     </div>
   </div>
   <div class="right">
-    <span class="kicker">Go-to-Market</span>
+    <span class="kicker">First Users → Repeat Use → Growth</span>
     <div style="display:flex; flex-direction:column; gap:5%;">
       <div class="gtm-item">
         <span class="gtm-dot"></span>
         <div>
-          <h3 style="font-size:clamp(0.82rem,1.3vw,1rem); margin-bottom:3px;">WhatsApp share link</h3>
-          <p>Farmers share "Kheti Saathi" with neighbors — no app store needed, URL is enough.</p>
+          <h3 style="font-size:clamp(0.82rem,1.3vw,1rem); margin-bottom:3px;">Recruit through an FPO or extension worker</h3>
+          <p>Run assisted demos with 50 farmers. Observe questions, device constraints, and misunderstood answers. No partners are signed yet.</p>
         </div>
       </div>
       <div class="gtm-item">
         <span class="gtm-dot"></span>
         <div>
-          <h3 style="font-size:clamp(0.82rem,1.3vw,1rem); margin-bottom:3px;">State agri department tie-ups</h3>
-          <p>Distribute through state Kisan portals and extension officer training programs.</p>
+          <h3 style="font-size:clamp(0.82rem,1.3vw,1rem); margin-bottom:3px;">Share a link in existing WhatsApp groups</h3>
+          <p>Use trusted introductions rather than paid acquisition. Check whether farmers return and complete their task.</p>
         </div>
       </div>
       <div class="gtm-item">
         <span class="gtm-dot"></span>
         <div>
-          <h3 style="font-size:clamp(0.82rem,1.3vw,1rem); margin-bottom:3px;">Agri-input dealer network</h3>
-          <p>Seed and fertilizer dealers demo the app to buyers — natural distribution at the last mile.</p>
+          <h3 style="font-size:clamp(0.82rem,1.3vw,1rem); margin-bottom:3px;">Expand district by district</h3>
+          <p>Add local data and crop coverage after expert review. Scale through additional FPOs only when pilot evidence supports it.</p>
         </div>
       </div>
     </div>
@@ -735,12 +734,13 @@
 
 <!-- ── Slide 8 — CTA ─────────────────────────── -->
 <div class="slide" id="s8">
-  <span class="kicker" style="color:rgba(255,255,255,0.4);">Open Source · MIT License</span>
-  <h2>Built in a weekend.<br>Ready for every farmer's field.</h2>
-  <p class="sub">Try it now — no account, no API key, no install. Any Chrome browser, one URL.</p>
+  <span class="kicker" style="color:rgba(255,255,255,0.4);">Round 2 Prototype → Finale Plan</span>
+  <h2>From answering questions<br>to supporting decisions.</h2>
+  <p class="sub">Next: consent-based farm context, sourced local prices and forecasts, safer clarifying questions, and human escalation. None of these are claimed as complete today.</p>
   <div class="links">
     <span class="link-pill"><strong>GitHub</strong> &nbsp;github.com/embyy9/kheti-saathi</span>
     <span class="link-pill"><strong>Run locally</strong> &nbsp;docker compose up</span>
+    <span class="link-pill"><strong>Demo video</strong> &nbsp;youtube.com/shorts/fqEiDJA3bc8</span>
   </div>
   <p class="hackathon-note">Scaler Build for Bharat Hackathon 2026 · Submission Nov 30, 2026</p>
   <span class="slide-num">08 / 12</span>
@@ -750,30 +750,30 @@
 <div class="slide" id="s9">
   <div style="display:grid; grid-template-columns:1fr 1fr; height:100%;">
     <div style="background:var(--green-dark); display:flex; flex-direction:column; justify-content:flex-end; padding:8%;">
-      <span class="kicker" style="color:rgba(255,255,255,0.45);">Appendix A</span>
-      <h2 style="color:var(--white); margin-top:3%;">Risks &amp; Mitigations</h2>
-      <p style="color:rgba(255,255,255,0.55); margin-top:3%; font-size:clamp(0.82rem,1.3vw,1rem); line-height:1.6;">We've thought through the hard parts. Each risk has a concrete fallback built into the prototype.</p>
+      <span class="kicker" style="color:rgba(255,255,255,0.45);">Dependencies &amp; Resilience</span>
+      <h2 style="color:var(--white); margin-top:3%;">What if tools fail or costs rise?</h2>
+      <p style="color:rgba(255,255,255,0.55); margin-top:3%; font-size:clamp(0.82rem,1.3vw,1rem); line-height:1.6;">Current fallbacks keep the demo usable. Production resilience and advice safety remain finale work.</p>
     </div>
     <div style="display:flex; flex-direction:column; justify-content:center; padding:8%; gap:5%;">
       <div style="display:flex; flex-direction:column; gap:4px; padding-bottom:4%; border-bottom:1px solid var(--rule);">
         <span style="font-size:clamp(0.68rem,1vw,0.8rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Risk 1</span>
-        <strong style="font-size:clamp(0.9rem,1.4vw,1.1rem); color:var(--green-dark);">Speech recognition fails in noisy fields</strong>
-        <p>Farmers work near machinery, wind, and animals. <strong>Mitigation:</strong> textarea fallback always visible; mic retries with "Thoda clear bolna" prompt; offline mock doesn't depend on STT at all.</p>
+        <strong style="font-size:clamp(0.9rem,1.4vw,1.1rem); color:var(--green-dark);">Voice tools or connectivity fail</strong>
+        <p><strong>Today:</strong> text input and visible replies remain available. Browser recognition may require internet; key-free demo mode does not guarantee offline voice.</p>
       </div>
       <div style="display:flex; flex-direction:column; gap:4px; padding-bottom:4%; border-bottom:1px solid var(--rule);">
         <span style="font-size:clamp(0.68rem,1vw,0.8rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Risk 2</span>
-        <strong style="font-size:clamp(0.9rem,1.4vw,1.1rem); color:var(--green-dark);">API cost at scale</strong>
-        <p>Claude Haiku 5.5 costs ~$0.0003 per query. 1M queries/month = ~$300. <strong>Mitigation:</strong> intent-based routing — only complex crop diagnoses hit the LLM; mandi prices and weather use pre-fetched data.</p>
+        <strong style="font-size:clamp(0.9rem,1.4vw,1.1rem); color:var(--green-dark);">AI service outage or higher prices</strong>
+        <p><strong>Today:</strong> configurable compatible model/endpoint; errors return demo responses. <strong>Planned:</strong> usage caps, measured token costs, and caching. Demo fallback is not equivalent to live advice.</p>
       </div>
       <div style="display:flex; flex-direction:column; gap:4px; padding-bottom:4%; border-bottom:1px solid var(--rule);">
         <span style="font-size:clamp(0.68rem,1vw,0.8rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Risk 3</span>
-        <strong style="font-size:clamp(0.9rem,1.4vw,1.1rem); color:var(--green-dark);">Chrome-only Web Speech API</strong>
-        <p>Firefox and Safari don't support SpeechRecognition. <strong>Mitigation:</strong> 97% of rural Android users use Chrome; iOS Safari fallback gracefully degrades to text-only mode.</p>
+        <strong style="font-size:clamp(0.9rem,1.4vw,1.1rem); color:var(--green-dark);">Market or forecast data is unavailable</strong>
+        <p><strong>Today:</strong> no live data integrations. <strong>Planned:</strong> source timestamps and explicit stale/unavailable states—not invented current prices or forecasts.</p>
       </div>
       <div style="display:flex; flex-direction:column; gap:4px;">
         <span style="font-size:clamp(0.68rem,1vw,0.8rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Risk 4</span>
-        <strong style="font-size:clamp(0.9rem,1.4vw,1.1rem); color:var(--green-dark);">LLM gives wrong agronomic advice</strong>
-        <p><strong>Mitigation:</strong> system prompt instructs Claude to recommend consulting a local KVK (Krishi Vigyan Kendra) for critical decisions; app never replaces expert; it surfaces and routes.</p>
+        <strong style="font-size:clamp(0.9rem,1.4vw,1.1rem); color:var(--green-dark);">Incorrect treatment recommendations</strong>
+        <p><strong>Current gap:</strong> advice is not agronomically validated. <strong>Planned:</strong> diagnostic questions, expert-reviewed guidance, and KVK escalation before consequential actions.</p>
       </div>
     </div>
   </div>
@@ -793,13 +793,13 @@
       <div style="display:flex; flex-direction:column; gap:7px; font-size:clamp(0.75rem,1.1vw,0.88rem); color:var(--text-mid); flex:1;">
         <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--green-dark); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> Web Speech API (hi-IN) → SpeechRecognition result</div>
         <div style="margin-left:14px; color:var(--green-light); font-size:0.9rem; line-height:1;">↓</div>
-        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--green-dark); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> POST /api/query → { text, lang }</div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--green-dark); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> POST /api/query → { text }</div>
         <div style="margin-left:14px; color:var(--green-light); font-size:0.9rem; line-height:1;">↓</div>
-        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--amber); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Express</span> detectIntent() → "crop" | "mandi" | "weather" | "scheme"</div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--amber); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Express</span> Validate input → queryAdvisor(text)</div>
         <div style="margin-left:14px; color:var(--green-light); font-size:0.9rem; line-height:1;">↓</div>
-        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--amber); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">ai.js</span> ANTHROPIC_API_KEY → Claude Haiku 5.5 or getMockResponse()</div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--amber); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">ai.js</span> Configured model if key set; demo if absent/error</div>
         <div style="margin-left:14px; color:var(--green-light); font-size:0.9rem; line-height:1;">↓</div>
-        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--green-dark); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> SpeechSynthesis → Google हिन्दी neural TTS → loop</div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--green-dark); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> Reply + intent + mock flag → text and speech</div>
       </div>
     </div>
     <!-- Right: State machine + static note -->
@@ -817,7 +817,7 @@
         </div>
       </div>
       <div style="background:var(--cream-dark); border-radius:12px; padding:4% 5%; font-size:clamp(0.72rem,1vw,0.82rem); color:var(--text-mid); line-height:1.5; flex-shrink:0;">
-        <strong style="color:var(--green-dark);">Static fallback:</strong> docs/index.html (~80KB) inlines all mock data. No server — full voice loop via GitHub Pages.
+        <strong style="color:var(--green-dark);">Current boundaries:</strong> AI receives up to six recent turns from this tab. No persistent farm profile or live data tools. Model changes must retain the Anthropic API contract; other providers need an adapter.
       </div>
     </div>
   </div>
@@ -826,42 +826,23 @@
 <!-- ── Slide 11 — Competitive Landscape ──────── -->
 <div class="slide" id="s11" style="background:var(--cream); padding:6% 8%; gap:4%;">
   <div>
-    <span class="kicker">Appendix C</span>
-    <h2 style="margin-top:1%;">Why existing tools don't serve this farmer</h2>
+    <span class="kicker">Differentiation</span>
+    <h2 style="margin-top:1%;">Why not just use ChatGPT?</h2>
   </div>
-  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:3%;">
-    <!-- Table header -->
-    <div style="display:grid; grid-template-columns:1.6fr repeat(5,1fr); gap:0; border-bottom:2px solid var(--green-dark); padding-bottom:2%;">
-      <span style="font-size:clamp(0.68rem,1vw,0.82rem); font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em;"></span>
-      <span style="font-size:clamp(0.68rem,1vw,0.82rem); font-weight:700; color:var(--text-muted); text-align:center;">Voice-first</span>
-      <span style="font-size:clamp(0.68rem,1vw,0.82rem); font-weight:700; color:var(--text-muted); text-align:center;">No install</span>
-      <span style="font-size:clamp(0.68rem,1vw,0.82rem); font-weight:700; color:var(--text-muted); text-align:center;">Hindi NLU</span>
-      <span style="font-size:clamp(0.68rem,1vw,0.82rem); font-weight:700; color:var(--text-muted); text-align:center;">Offline mode</span>
-      <span style="font-size:clamp(0.68rem,1vw,0.82rem); font-weight:700; color:var(--text-muted); text-align:center;">Free</span>
+  <p class="lead">Farmers can. Hindi, voice, and agricultural explanations are not unique to Kheti Saathi. Our opportunity is a focused workflow—not a more powerful model.</p>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:4%; flex:1; align-items:start;">
+    <div class="sol-card">
+      <h3>Today: less interaction friction</h3>
+      <p>No app-level account, clear farming shortcuts, a prominent mic, and brief conversational responses.</p>
+      <p>These choices may help, but are easy to copy. We have not yet demonstrated superiority over ChatGPT with farmers.</p>
     </div>
-    <!-- Rows -->
-    <div style="display:grid; grid-template-columns:1.6fr repeat(5,1fr); gap:0; padding:2% 0; border-bottom:1px solid var(--rule);">
-      <strong style="font-size:clamp(0.82rem,1.3vw,1rem); color:var(--green-dark);">Kheti Saathi ✦</strong>
-      <span style="text-align:center; color:var(--green-light); font-size:1.1rem;">✓</span><span style="text-align:center; color:var(--green-light); font-size:1.1rem;">✓</span><span style="text-align:center; color:var(--green-light); font-size:1.1rem;">✓</span><span style="text-align:center; color:var(--green-light); font-size:1.1rem;">✓</span><span style="text-align:center; color:var(--green-light); font-size:1.1rem;">✓</span>
+    <div class="sol-card">
+      <h3>Next: local, trusted, actionable</h3>
+      <p>Consent-based farm context, sourced local information, task checklists, and expert escalation.</p>
+      <p>Defensibility would come from reliable integrations, trusted distribution, and validated outcomes—not a Hindi prompt.</p>
     </div>
-    <div style="display:grid; grid-template-columns:1.6fr repeat(5,1fr); gap:0; padding:2% 0; border-bottom:1px solid var(--rule);">
-      <span style="font-size:clamp(0.82rem,1.3vw,1rem); color:var(--text-mid);">Kisan Suvidha (Govt)</span>
-      <span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--green-light);">✓</span>
-    </div>
-    <div style="display:grid; grid-template-columns:1.6fr repeat(5,1fr); gap:0; padding:2% 0; border-bottom:1px solid var(--rule);">
-      <span style="font-size:clamp(0.82rem,1.3vw,1rem); color:var(--text-mid);">Fasal (AgriTech)</span>
-      <span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--green-light);">✓</span><span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--text-muted);">✗</span>
-    </div>
-    <div style="display:grid; grid-template-columns:1.6fr repeat(5,1fr); gap:0; padding:2% 0; border-bottom:1px solid var(--rule);">
-      <span style="font-size:clamp(0.82rem,1.3vw,1rem); color:var(--text-mid);">DeHaat</span>
-      <span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--green-light);">✓</span><span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--text-muted);">✗</span>
-    </div>
-    <div style="display:grid; grid-template-columns:1.6fr repeat(5,1fr); gap:0; padding:2% 0;">
-      <span style="font-size:clamp(0.82rem,1.3vw,1rem); color:var(--text-mid);">Generic ChatGPT / Gemini</span>
-      <span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--green-light);">✓</span><span style="text-align:center; color:var(--text-muted);">✗</span><span style="text-align:center; color:var(--text-muted);">✗</span>
-    </div>
-    <p style="font-size:clamp(0.72rem,1vw,0.85rem); color:var(--text-muted); margin-top:1%;">No existing tool combines voice-first interaction, zero-install, Hindi NLU, and an offline fallback in one open-source package for Indian farmers.</p>
   </div>
+  <p style="font-size:0.85rem; line-height:1.5;"><strong>Proof plan:</strong> compare the same farmer tasks with ChatGPT. Measure comprehension, correct task completion, repeat use, and expert-reviewed safety.</p>
   <span class="slide-num dark">11 / 12</span>
 </div>
 
@@ -893,30 +874,30 @@
     </div>
     <!-- Bottom: title + ₹0 stat -->
     <div>
-      <span class="kicker" style="color:rgba(255,255,255,0.45);">Appendix D</span>
-      <h2 style="color:var(--white); margin-top:3%;">Revenue Model</h2>
-      <p style="color:rgba(255,255,255,0.55); margin-top:3%; font-size:clamp(0.78rem,1.2vw,0.95rem); line-height:1.5;">Free for farmers always. Revenue from the ecosystem that benefits when farmers thrive.</p>
+      <span class="kicker" style="color:rgba(255,255,255,0.45);">Sustainability &amp; Validation</span>
+      <h2 style="color:var(--white); margin-top:3%;">Evidence before scale</h2>
+      <p style="color:rgba(255,255,255,0.55); margin-top:3%; font-size:clamp(0.78rem,1.2vw,0.95rem); line-height:1.5;">Keep the pilot accessible. Test partner-funded delivery only after demonstrating useful, safe outcomes.</p>
       <div style="margin-top:5%; padding-top:5%; border-top:1px solid rgba(255,255,255,0.14);">
         <div style="font-size:clamp(2rem,4vw,3rem); font-weight:800; color:var(--white); line-height:1;">₹0</div>
-        <p style="color:rgba(255,255,255,0.45); font-size:clamp(0.68rem,0.95vw,0.8rem); margin-top:4px;">cost to the farmer — always free</p>
+        <p style="color:rgba(255,255,255,0.45); font-size:clamp(0.68rem,0.95vw,0.8rem); margin-top:4px;">app fee for the prototype; connectivity costs may apply</p>
       </div>
     </div>
   </div>
   <div style="display:flex; flex-direction:column; justify-content:center; padding:7% 8%; gap:4%;">
     <div style="display:flex; flex-direction:column; gap:3px; padding-bottom:4%; border-bottom:1px solid var(--rule);">
-      <span style="font-size:clamp(0.62rem,0.9vw,0.75rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Stream 1 — B2B SaaS</span>
-      <strong style="font-size:clamp(0.85rem,1.3vw,1rem); color:var(--green-dark);">Agri-input dealers &amp; FPOs</strong>
-      <p style="font-size:clamp(0.78rem,1.1vw,0.88rem); line-height:1.55;">₹499/month per dealer for a white-labelled "ask our agronomist" widget. Target: 50,000 input dealers in India.</p>
+      <span style="font-size:clamp(0.62rem,0.9vw,0.75rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Business Hypothesis</span>
+      <strong style="font-size:clamp(0.85rem,1.3vw,1rem); color:var(--green-dark);">Partner-funded farmer support</strong>
+      <p style="font-size:clamp(0.78rem,1.1vw,0.88rem); line-height:1.55;">Explore FPO or extension-program subscriptions for local support workflows. Pricing and willingness to pay are unvalidated; no revenue or contracts claimed.</p>
     </div>
     <div style="display:flex; flex-direction:column; gap:3px; padding-bottom:4%; border-bottom:1px solid var(--rule);">
-      <span style="font-size:clamp(0.62rem,0.9vw,0.75rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Stream 2 — Govt Partnership</span>
-      <strong style="font-size:clamp(0.85rem,1.3vw,1rem); color:var(--green-dark);">State agri departments</strong>
-      <p style="font-size:clamp(0.78rem,1.1vw,0.88rem); line-height:1.55;">License Kheti Saathi as the voice layer for existing Kisan helplines and digital extension programs. Per-state contract, 3-year terms.</p>
+      <span style="font-size:clamp(0.62rem,0.9vw,0.75rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Cost Discipline</span>
+      <strong style="font-size:clamp(0.85rem,1.3vw,1rem); color:var(--green-dark);">Measure cost per useful completed task</strong>
+      <p style="font-size:clamp(0.78rem,1.1vw,0.88rem); line-height:1.55;">Costs include AI tokens, hosting, data, and expert review. Today every key-enabled query calls the model. Planned caps and caching must preserve safety and data freshness.</p>
     </div>
     <div style="display:flex; flex-direction:column; gap:3px;">
-      <span style="font-size:clamp(0.62rem,0.9vw,0.75rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Stream 3 — Data Intelligence</span>
-      <strong style="font-size:clamp(0.85rem,1.3vw,1rem); color:var(--green-dark);">Anonymised crop signal data</strong>
-      <p style="font-size:clamp(0.78rem,1.1vw,0.88rem); line-height:1.55;">Aggregate query patterns sold as intelligence feeds to commodity traders and insurers. Privacy-first — no PII ever leaves the device.</p>
+      <span style="font-size:clamp(0.62rem,0.9vw,0.75rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Pilot Evidence &amp; Trust</span>
+      <strong style="font-size:clamp(0.85rem,1.3vw,1rem); color:var(--green-dark);">Validate usefulness and protect farm context</strong>
+      <p style="font-size:clamp(0.78rem,1.1vw,0.88rem); line-height:1.55;">Measure comprehension, task completion, repeat use, and unsafe answers with consent. Questions reach the server and, in AI mode, the configured service; do not enter sensitive personal data.</p>
     </div>
   </div>
   <span class="slide-num dark">12 / 12</span>

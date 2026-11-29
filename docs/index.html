@@ -1305,9 +1305,28 @@ function detectIntent(text) {
   return 'unknown';
 }
 
-function getMockResponse(text) {
+function getMockResponse(text, history = []) {
   text = text.normalize('NFC');
   text = text.replace(/[०-९]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x0966 + 48));
+
+  const previous = [...history].reverse().find(message =>
+    message.role === 'user' && !['unknown', 'greeting'].includes(detectIntent(message.content))
+  );
+  const currentIntent = detectIntent(text);
+  const followUp = /\b(aur|iska|uska|wahi|what about|and|its)\b|और|इसका|उसका|वही/i.test(text);
+  if (previous) {
+    const previousIntent = detectIntent(previous.content);
+    if (previousIntent === 'mandi' && followUp && ['unknown', 'mandi'].includes(currentIntent)) {
+      const namesNewCrop = Object.keys(MANDI_PRICES).some(crop => new RegExp(String.raw`\b${crop}\b`, 'i').test(text));
+      text = namesNewCrop ? `${text} mandi bhaav` : `${text} ${previous.content}`;
+    } else if (currentIntent === 'unknown' && (followUp || /^(haan|han|nahi|nahin|yes|no|ha|\d+\s*(din|days)|हाँ|हां|नहीं)(?:\s|[?.!]|$)/i.test(text))) {
+      return {
+        reply: `Pehle aapne "${previous.content.slice(0, 160)}" bataya tha; ab "${text}" kaha. Demo mein is follow-up ka pakka jawab nahi de sakta. Apni fasal ya sawaal ki thodi aur detail bataiye.`,
+        intent: previousIntent,
+        mock: true
+      };
+    }
+  }
 
   const lower = text.toLowerCase();
   const intent = detectIntent(text);
@@ -1473,6 +1492,7 @@ let recog       = null;
 let lastReply   = '';
 let lastIntent  = 'unknown';
 let lastQuery   = '';
+let conversationHistory = [];
 let voicesReady = false;
 let typingRow   = null;
 let sessionIsVoice = false;
@@ -1726,7 +1746,8 @@ window.toggleSampleReplies = function() {
 };
 
 async function processQuery(text) {
-  if (!text.trim()) return;
+  if (!text.trim() || appState === 'PROCESSING') return;
+  text = text.trim();
 
   lastQuery = text;
 
@@ -1739,7 +1760,15 @@ async function processQuery(text) {
   typingRow = addTypingIndicator();
 
   // Static version: call getMockResponse directly — no network fetch
-  const data = getMockResponse(text);
+  const data = getMockResponse(text, conversationHistory);
+  conversationHistory.push(
+    { role: 'user', content: text },
+    { role: 'assistant', content: data.reply.trim().slice(0, 2000) }
+  );
+  while (conversationHistory.length > 12 ||
+    conversationHistory.reduce((total, message) => total + message.content.length, 0) > 12000) {
+    conversationHistory.splice(0, 2);
+  }
 
   removeTypingIndicator();
   lastReply  = data.reply;

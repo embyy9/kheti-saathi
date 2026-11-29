@@ -12,6 +12,10 @@ let recog       = null;
 let lastReply   = '';
 let lastIntent  = 'unknown';
 let lastQuery   = '';          // FIX UX-10: store for retry button
+// Tab-local memory: completed turns only, never greetings or network errors.
+let conversationHistory = [];
+const MAX_HISTORY_MESSAGES = 12;
+const MAX_HISTORY_CHARACTERS = 12000;
 let voicesReady = false;
 let typingRow   = null;
 let sessionIsVoice = false;    // FIX VOICE-06: track voice vs text session
@@ -236,6 +240,7 @@ function normalizeASR(text) {
 
 // ── Text input ────────────────────────────────────────────────────────────
 function onSendClick() {
+  if (appState === 'PROCESSING') return;
   const text = textInput.value.trim();
   if (!text) return;
   textInput.value = '';
@@ -258,6 +263,7 @@ function autoResizeTextarea() {
 
 // Chip shortcuts
 window.submitChip = function(text) {
+  if (appState === 'PROCESSING') return;
   textInput.value = text;
   sessionIsVoice = false; // FIX VOICE-06: chip = text session
   processQuery(text);
@@ -284,7 +290,8 @@ window.toggleSampleReplies = function() {
 
 // ── Core query flow ───────────────────────────────────────────────────────
 async function processQuery(text) {
-  if (!text.trim()) return;
+  if (!text.trim() || appState === 'PROCESSING') return;
+  text = text.trim();
 
   lastQuery = text;   // FIX UX-10: store for retry button
 
@@ -303,13 +310,24 @@ async function processQuery(text) {
     const res = await fetch('/api/query', {
       method:  'POST',
       headers: { 'Content-Type': 'application/json' },
-      // FIX TXT-12: Send context for conversation memory
-      body:    JSON.stringify({ text, context: { lastReply, lastIntent } }),
+      body:    JSON.stringify({ text, history: conversationHistory }),
       signal:  AbortSignal.timeout(15000),
     });
 
     if (!res.ok) throw new Error('server');
     const data = await res.json();
+    if (typeof data.reply !== 'string' || !data.reply.trim() || data.intent === 'error') {
+      throw new Error('invalid reply');
+    }
+
+    conversationHistory.push(
+      { role: 'user', content: text },
+      { role: 'assistant', content: data.reply.trim().slice(0, 2000) }
+    );
+    while (conversationHistory.length > MAX_HISTORY_MESSAGES ||
+      conversationHistory.reduce((total, message) => total + message.content.length, 0) > MAX_HISTORY_CHARACTERS) {
+      conversationHistory.splice(0, 2);
+    }
 
     removeTypingIndicator();
     lastReply  = data.reply;

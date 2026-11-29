@@ -5,6 +5,7 @@ const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests',
+  testMatch: '**/*.spec.js', // Node integration tests run separately via npm test.
   timeout: 30000,          // 30 s per test
   retries: 1,              // one automatic retry on flakiness
   workers: 1,              // run tests sequentially — single server instance

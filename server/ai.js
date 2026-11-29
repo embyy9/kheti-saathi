@@ -15,9 +15,9 @@ if (hasApiKey) {
   client = new Anthropic(clientOpts);
 }
 
-async function queryAdvisor(text) {
+async function queryAdvisor(text, history = []) {
   if (!hasApiKey) {
-    return getMockResponse(text);
+    return getMockResponse(text, history);
   }
 
   try {
@@ -28,14 +28,24 @@ async function queryAdvisor(text) {
       model,
       max_tokens: 512,
       system: SYSTEM_PROMPT,
-      messages: [{ role: 'user', content: text }],
+      messages: [...history, { role: 'user', content: text }],
     });
-    const reply = response.content[0].text;
-    const intent = detectIntent(text);
+    const reply = response.content
+      .filter(block => block.type === 'text')
+      .map(block => block.text)
+      .join('\n');
+    if (!reply.trim()) throw new Error('AI returned an empty reply');
+    let intent = detectIntent(text);
+    if (intent === 'unknown') {
+      const previous = [...history].reverse().find(message =>
+        message.role === 'user' && !['unknown', 'greeting'].includes(detectIntent(message.content))
+      );
+      if (previous) intent = detectIntent(previous.content);
+    }
     return { reply, intent, mock: false };
   } catch (err) {
     console.error('Claude API error, falling back to mock:', err.message);
-    return getMockResponse(text);
+    return getMockResponse(text, history);
   }
 }
 

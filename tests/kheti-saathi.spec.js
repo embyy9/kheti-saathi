@@ -1,3 +1,113 @@
+const { test, expect } = require('@playwright/test');
+
+// ─── Conversation memory regressions (local response stubs, no AI key) ──────
+test.describe('11. Conversation Memory', () => {
+  async function replyTo(page, text, expected) {
+    await sendTextMessage(page, text);
+    await expect(page.locator('.bot-bubble').last()).toContainText(expected);
+  }
+
+  test('completed turns reach the next request without the greeting', async ({ page }) => {
+    const requests = [];
+    await page.route('**/api/query', async route => {
+      requests.push(route.request().postDataJSON());
+      await route.fulfill({ json: { reply: `Jawab ${requests.length}`, intent: 'crop', mock: false } });
+    });
+    await page.goto(BASE_URL);
+    await replyTo(page, 'Main Odisha mein dhaan ugata hoon', 'Jawab 1');
+    await replyTo(page, '3 din se', 'Jawab 2');
+    await replyTo(page, 'Haan', 'Jawab 3');
+    expect(requests[0].history).toEqual([]);
+    expect(requests[2].history).toEqual([
+      { role: 'user', content: 'Main Odisha mein dhaan ugata hoon' },
+      { role: 'assistant', content: 'Jawab 1' },
+      { role: 'user', content: '3 din se' },
+      { role: 'assistant', content: 'Jawab 2' }
+    ]);
+    expect(requests[2].text).toBe('Haan');
+  });
+
+  test('history retains only the latest six complete turns', async ({ page }) => {
+    const requests = [];
+    await page.route('**/api/query', async route => {
+      requests.push(route.request().postDataJSON());
+      await route.fulfill({ json: { reply: `Jawab ${requests.length}`, intent: 'crop' } });
+    });
+    await page.goto(BASE_URL);
+    for (let i = 0; i < 8; i++) await replyTo(page, `Sawaal ${i}`, `Jawab ${i + 1}`);
+    expect(requests[7].history).toHaveLength(12);
+    expect(requests[7].history[0]).toEqual({ role: 'user', content: 'Sawaal 1' });
+    expect(requests[7].history.at(-1)).toEqual({ role: 'assistant', content: 'Jawab 7' });
+  });
+
+  test('long replies are capped and history stays within the character budget', async ({ page }) => {
+    const requests = [];
+    await page.route('**/api/query', async route => {
+      requests.push(route.request().postDataJSON());
+      await route.fulfill({ json: { reply: `Jawab ${requests.length} ` + 'x'.repeat(3000), intent: 'crop' } });
+    });
+    await page.goto(BASE_URL);
+    for (let i = 0; i < 8; i++) await replyTo(page, `Sawaal ${i} ` + 'y'.repeat(350), `Jawab ${i + 1}`);
+    for (const { history } of requests) {
+      expect(history.length % 2).toBe(0);
+      expect(history.length).toBeLessThanOrEqual(12);
+      expect(history.reduce((total, message) => total + message.content.length, 0)).toBeLessThanOrEqual(12000);
+      for (const message of history.filter(message => message.role === 'assistant')) {
+        expect(message.content.length).toBeLessThanOrEqual(2000);
+      }
+    }
+  });
+
+  test('failed attempts and retry bubbles do not enter conversation history', async ({ page }) => {
+    const requests = [];
+    await page.route('**/api/query', async route => {
+      requests.push(route.request().postDataJSON());
+      if (requests.length === 2) {
+        await route.abort('failed');
+      } else {
+        await route.fulfill({ json: { reply: `Jawab ${requests.length}`, intent: 'crop' } });
+      }
+    });
+    await page.goto(BASE_URL);
+    await replyTo(page, 'Gehun ke patte peele hain', 'Jawab 1');
+    await sendTextMessage(page, '3 din se');
+    await expect(page.locator('.retry-btn')).toBeVisible();
+    await page.locator('.retry-btn').click();
+    await expect(page.locator('.bot-bubble').last()).toContainText('Jawab 3');
+    expect(requests[2].history).toEqual(requests[1].history);
+    expect(requests[2].history).toHaveLength(2);
+    await replyTo(page, 'Haan', 'Jawab 4');
+    expect(requests[3].history).toHaveLength(4);
+    expect(requests[3].history.filter(message => message.content === '3 din se')).toHaveLength(1);
+  });
+
+  test('new tabs and page reloads start with empty history', async ({ page, context }) => {
+    const requests = [];
+    await context.route('**/api/query', async route => {
+      requests.push(route.request().postDataJSON());
+      await route.fulfill({ json: { reply: `Jawab ${requests.length}`, intent: 'crop' } });
+    });
+    await page.goto(BASE_URL);
+    await replyTo(page, 'Meri fasal gehun hai', 'Jawab 1');
+    const other = await context.newPage();
+    await other.goto(BASE_URL);
+    await replyTo(other, 'Namaste', 'Jawab 2');
+    expect(requests[1].history).toEqual([]);
+    await page.reload();
+    await replyTo(page, 'Namaste', 'Jawab 3');
+    expect(requests[2].history).toEqual([]);
+    await other.close();
+  });
+
+  test('static demo retains context for a different crop follow-up', async ({ page }) => {
+    const { pathToFileURL } = require('node:url');
+    const path = require('node:path');
+    await page.goto(pathToFileURL(path.resolve(__dirname, '../docs/index.html')).href);
+    await replyTo(page, 'Gehun ka bhaav kya hai', 'Gehun');
+    await replyTo(page, 'Aur tamatar?', 'Tamatar');
+    await expect(page.locator('.bot-bubble').last()).not.toContainText('Gehun');
+  });
+});
 /**
  * Kheti Saathi — Comprehensive Playwright Test Suite
  *
@@ -11,8 +121,6 @@
  * Voice (Web Speech API) tests are skipped — they require real mic
  * permissions and cannot be reliably automated in headless mode.
  */
-
-const { test, expect } = require('@playwright/test');
 
 const BASE_URL = 'http://localhost:3000';
 

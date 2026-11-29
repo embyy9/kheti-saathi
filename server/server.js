@@ -16,6 +16,7 @@ if (fs.existsSync(path.join(process.cwd(), '.env'))) {
 
 const express = require('express');
 const { queryAdvisor, hasApiKey } = require('./ai');
+const { validateHistory } = require('./conversation');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -27,16 +28,26 @@ const PUBLIC_DIR = fs.existsSync(path.join(__dirname, 'public'))
   ? path.join(__dirname, 'public')
   : path.join(__dirname, '..', 'public');
 
-app.use(express.json());
+app.use(express.json({ limit: '64kb' }));
 app.use(express.static(PUBLIC_DIR));
 
 app.post('/api/query', async (req, res) => {
-  const text = (req.body.text || '').trim();
+  if (typeof req.body?.text !== 'string') {
+    return res.status(400).json({ error: 'text must be a string' });
+  }
+  const text = req.body.text.trim();
   if (!text) return res.status(400).json({ error: 'text required' });
   if (text.length > 500) return res.status(400).json({ error: 'too long' });
 
+  let history;
   try {
-    const result = await queryAdvisor(text);
+    history = validateHistory(req.body.history);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+
+  try {
+    const result = await queryAdvisor(text, history);
     res.json(result);
   } catch (err) {
     console.error('Query handler error:', err);
@@ -60,7 +71,11 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  const mode = hasApiKey ? 'Claude AI mode' : 'Mock mode (no API key)';
-  console.log(`Kheti Saathi backend running on port ${PORT} — ${mode}`);
-});
+if (require.main === module) {
+  app.listen(PORT, '0.0.0.0', () => {
+    const mode = hasApiKey ? 'Claude AI mode' : 'Mock mode (no API key)';
+    console.log(`Kheti Saathi backend running on port ${PORT} — ${mode}`);
+  });
+}
+
+module.exports = { app };

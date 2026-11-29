@@ -425,11 +425,33 @@ function detectIntent(text) {
   return 'unknown';
 }
 
-function getMockResponse(text) {
+function getMockResponse(text, history = []) {
   // LANG-01: NFC normalization also done here for consistency
   text = text.normalize('NFC');
   // LANG-05: Devanagari numeral normalization
   text = text.replace(/[०-९]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x0966 + 48));
+
+  // Resolve simple demo follow-ups; do not pretend to diagnose from short answers.
+  const previous = [...history].reverse().find(message =>
+    message.role === 'user' && !['unknown', 'greeting'].includes(detectIntent(message.content))
+  );
+  const currentIntent = detectIntent(text);
+  const followUp = /\b(aur|iska|uska|wahi|what about|and|its)\b|और|इसका|उसका|वही/i.test(text);
+  if (previous) {
+    const previousIntent = detectIntent(previous.content);
+    if (previousIntent === 'mandi' && followUp && ['unknown', 'mandi'].includes(currentIntent)) {
+      const namesNewCrop = Object.keys(MANDI_PRICES).some(crop =>
+        new RegExp(String.raw`\b${crop}\b`, 'i').test(text)
+      );
+      text = namesNewCrop ? `${text} mandi bhaav` : `${text} ${previous.content}`;
+    } else if (currentIntent === 'unknown' && (followUp || /^(haan|han|nahi|nahin|yes|no|ha|\d+\s*(din|days)|हाँ|हां|नहीं)(?:\s|[?.!]|$)/i.test(text))) {
+      return {
+        reply: `Pehle aapne "${previous.content.slice(0, 160)}" bataya tha; ab "${text}" kaha. Demo mein is follow-up ka pakka jawab nahi de sakta. Apni fasal ya sawaal ki thodi aur detail bataiye.`,
+        intent: previousIntent,
+        mock: true
+      };
+    }
+  }
 
   const lower = text.toLowerCase();
   const intent = detectIntent(text);

@@ -195,20 +195,43 @@ const CROP_PROBLEMS = [
       "Patte peele kyun hain — pehle poochhte hain: paani zyada diya kya? Agar nahi, toh nitrogen ki kami ho sakti hai. Urea 5 kilo per bigha jad ke paas daalo. Daag bhi hain toh Mancozeb 2 gram per liter spray karo. Teen din mein sudhaar na aye toh nazdiki Krishi Kendra ya government lab mein mitti test karwaao — 100 se 200 rupye mein hota hai. Ya Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
     ]
   },
-  // TXT-02: Imidacloprid removed, safer neem oil recommendation; TXT-07/MKT-01: 1551 added; TXT-11: reply array
-  {
-    keywords: ["keeda", "keede", "keet", "insect", "sundi", "illees", "bug", "samasya", "takleef", "bimari", "ilaaj", "ilaj", "dawai", "dawa", "treatment", "problem", "कीड़ा", "कीड़े", "कीट"],
-    reply: [
-      "Saphed makkhi ho toh neem oil 5 ml per liter — zyada safe hai. Ya koi bhi systemic keetnashak lo dukan se, dukandar ko batao kaun sa keeda dikhaa. Spray subah ya shaam karo, dhoop mein nahi. Aphid ho toh bhi neem oil kaam karta hai. Kisan Call Center 1551 pe poochh sakte ho — free salah milti hai. Aur kuch?",
-      "Keeda kaisa dikhta hai — ek baar bata do, pakka salah de sakta hoon. Neem oil 5 ml per liter sabse pehle try karo — safe aur sasta hai. Spray subah 6 ya shaam 6 baje karo. Ya Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
-    ]
-  },
   // TXT-07/MKT-01: 1551 added; TXT-11: reply array; MKT-04: wheat rust keywords added
   {
     keywords: ["fungus", "phaphoond", "rust", "jang", "blight", "sadna", "daag", "dhabbe", "dab", "kariya", "gehun jang", "peel ki bimari", "wheat rust", "gehun rust", "gehun ka dab", "फफूंद", "दाग", "धब्बे", "दाब", "करिया"],
     reply: [
       "Phaphoond ya jang lag gayi — Mancozeb 2 gram per liter spray karo. 10 din baad dobara karo. Naali saaf rakho, khet mein paani mat rukte do. Gehun mein agar 20% patte par daag hain toh turant spray zaroori hai — Tebuconazole 250 EC ya Propiconazole 25 EC 1 ml per liter, 7 din baad dobara. Agle season mein beej ko bawai se pehle fungicide se treat karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch?",
       "Gehun mein dab ya kariya lag gayi hai — yeh yellow/brown/black rust hai. Tebuconazole 250 EC ya Propiconazole 25 EC 1 ml per liter spray karo. 7 din ka interval rakho. Agar 20% se zyada patta prabhavit ho toh emergency spray karo. Rust wali fasal mandi mein quality deduction pe bik sakti hai — dhyan rakho. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
+  },
+  // MKT-02: Cotton pests — BEFORE generic keeda entry to ensure specific match first
+  // TXT-04: Spinosad explained; TXT-07/MKT-01: 1551 added; TXT-11: reply array
+  {
+    keywords: ["bollworm", "kapas keeda", "boll", "ghulaniya", "pink bollworm", "gulabi", "kapas ka keeda", "anda deta", "गुलाबी इल्ली"],
+    reply: [
+      "Cotton bollworm — Spinosad keetnashak (dukan par maanglo) 0.3 ml per liter spray karo, subah ya shaam. Yellow sticky traps lagao, 5 per acre. Bt cotton variety lagaate raho toh 80% attack kam hota hai. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?",
+      "Kapas mein ghulaniya keeda (pink bollworm/gulabi illi) lag gayi — yeh Pectinophora gossypiella hai, Maharashtra mein Bt resistance ki wajah se bahut nuksan karta hai. Bt cotton rotation karo, Emamectin Benzoate 5 SG 0.4 gram per liter spray karo. Yellow traps lagao. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
+  },
+  // MKT-02: Cotton whitefly — BEFORE generic keeda
+  {
+    keywords: ["safed makhi cotton", "kapas safed", "cotton whitefly", "kapas mein safed", "कपास सफेद", "cotton virus"],
+    reply: [
+      "Cotton mein safed makhi (whitefly) se CLCuV virus ho sakta hai — patta muda-teda hoga. Neem oil 5 ml per liter pehle try karo. Zyada attack mein Spiromesifen ya Pyriproxyfen dukan se lo — dukandar ko batao safed makhi cotton mein hai. Prabhavit paudhon ko nikal do. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
+  },
+  // MKT-02: Soybean aphid — BEFORE generic keeda
+  {
+    keywords: ["soybean keeda", "soybean mein chota keeda", "msp soybean", "सोयाबीन कीड़ा", "soybean aphid", "soybean insect"],
+    reply: [
+      "Soybean mein chote keede (aphid) hain toh neem oil 5 ml per liter spray karo. Zyada attack ho toh Dimethoate ya Thiamethoxam dukan se lo — dukandar ko keeda bataao. Spray subah ya shaam karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    ]
+  },
+  // TXT-02: Generic insects — after specific pest entries; imidacloprid removed; TXT-07/MKT-01: 1551 added; TXT-11: reply array
+  {
+    keywords: ["keeda", "keede", "keet", "insect", "sundi", "illees", "bug", "samasya", "takleef", "bimari", "ilaaj", "ilaj", "dawai", "dawa", "treatment", "problem", "कीड़ा", "कीड़े", "कीट"],
+    reply: [
+      "Saphed makkhi ho toh neem oil 5 ml per liter — zyada safe hai. Ya koi bhi systemic keetnashak lo dukan se, dukandar ko batao kaun sa keeda dikhaa. Spray subah ya shaam karo, dhoop mein nahi. Aphid ho toh bhi neem oil kaam karta hai. Kisan Call Center 1551 pe poochh sakte ho — free salah milti hai. Aur kuch?",
+      "Keeda kaisa dikhta hai — ek baar bata do, pakka salah de sakta hoon. Neem oil 5 ml per liter sabse pehle try karo — safe aur sasta hai. Spray subah 6 ya shaam 6 baje karo. Ya Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
     ]
   },
   // TXT-07/MKT-01: 1551 added; TXT-11: reply array
@@ -225,28 +248,6 @@ const CROP_PROBLEMS = [
     reply: [
       "Urea nitrogen ke liye, DAP phosphorus + nitrogen ke liye, Potash potassium ke liye. Gehun: bawai par DAP 50 kg, Urea teen baar mein. Pehle nazdiki Krishi Kendra ya government lab mein mitti test karwaao — 100 se 200 rupye mein hota hai, tab sahi dose pata chalega. Kisan Call Center 1551 pe call karo — free hain. Aur kuch?",
       "Mitti test ke bina khaad waste hota hai — nazdiki Krishi Vigyan Kendra (KVK) ya government lab mein test karwaao. DAP phosphorus deta hai, Urea nitrogen, Potash potassium. 1551 pe call karo, free mein expert batayenge. Aur kuch poochna hai?"
-    ]
-  },
-  // MKT-02: Pink bollworm and cotton pests; TXT-04: Spinosad explained; TXT-07/MKT-01: 1551 added; TXT-11: reply array
-  {
-    keywords: ["bollworm", "kapas keeda", "boll", "ghulaniya", "pink bollworm", "gulabi", "kapas ka keeda", "anda deta", "कपास", "कीट", "गुलाबी इल्ली"],
-    reply: [
-      "Cotton bollworm — Spinosad keetnashak (dukan par maanglo) 0.3 ml per liter spray karo, subah ya shaam. Yellow sticky traps lagao, 5 per acre. Bt cotton variety lagaate raho toh 80% attack kam hota hai. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?",
-      "Kapas mein ghulaniya keeda (pink bollworm/gulabi illi) lag gayi — yeh Pectinophora gossypiella hai, Maharashtra mein Bt resistance ki wajah se bahut nuksan karta hai. Bt cotton rotation karo, Emamectin Benzoate 5 SG 0.4 gram per liter spray karo. Yellow traps lagao. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
-    ]
-  },
-  // MKT-02: Soybean aphid new entry; TXT-07/MKT-01: 1551 added
-  {
-    keywords: ["soybean keeda", "soybean mein chota keeda", "msp soybean", "सोयाबीन कीड़ा", "soybean aphid", "soybean insect"],
-    reply: [
-      "Soybean mein chote keede (aphid) hain toh neem oil 5 ml per liter spray karo. Zyada attack ho toh Dimethoate ya Thiamethoxam dukan se lo — dukandar ko keeda bataao. Spray subah ya shaam karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
-    ]
-  },
-  // MKT-02: Cotton whitefly new entry; TXT-07/MKT-01: 1551 added
-  {
-    keywords: ["safed makhi cotton", "kapas safed", "cotton whitefly", "kapas mein safed", "कपास सफेद", "cotton virus"],
-    reply: [
-      "Cotton mein safed makhi (whitefly) se CLCuV virus ho sakta hai — patta muda-teda hoga. Neem oil 5 ml per liter pehle try karo. Zyada attack mein Spiromesifen ya Pyriproxyfen dukan se lo — dukandar ko batao safed makhi cotton mein hai. Prabhavit paudhon ko nikal do. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
     ]
   },
   // TXT-04: FYM/vermi compost fixed; TXT-05: KVK expanded; TXT-07/MKT-01: 1551 added; TXT-11: reply array
@@ -351,29 +352,29 @@ const GOVERNMENT_SCHEME_RESPONSES = [
     keywords: ["pm-kisan", "pmkisan", "pm kisan", "6000"],
     reply: "PM-KISAN: saal mein 6000 rupye, teen kisht mein seedha bank mein. pmkisan.gov.in pe naam check karo. Register nahi ho toh jan seva kendra (CSC) ya naazdiki bank jaao, Aadhaar aur khet ka kagaz leke. Kisan Call Center 1551 ya nazdiki bank se bhi pooch sakte ho. Aur kuch poochna hai?"
   },
+  // MKT-03: e-NAM added — before PMFBY to avoid broad keyword collision
+  {
+    keywords: ["enam", "e-nam", "e nam", "online mandi", "दूसरे राज्य बेचना", "1551", "kisan call center"],
+    reply: "e-NAM — online mandi platform jahan aap doosre state mein bhi fasal bech sakte ho. Register karne ke liye apni naazdiki mandi secretary se milo ya enam.gov.in dekho. Aadhaar aur bank account chahiye. Kisan Call Center 1551 pe call karo — free hai, Hindi mein baat karo, woh nearest e-NAM mandi bhi batayenge. Aur kuch poochna hai?"
+  },
+  // MKT-03: Soil Health Card — before PMFBY to avoid broad keyword collision
+  {
+    keywords: ["soil health card", "mitti card", "swasthya card", "मिट्टी कार्ड", "shc", "mitti ka swasthya card", "soil health"],
+    reply: "Mitti ka Swasthya Card (Soil Health Card) — sarkar ne 23 crore se zyada cards baante hain. Iske liye soilhealth.dac.gov.in ya nazdiki Krishi Kendra mein jaao. Card mein aapki mitti ka NPK level, pH, aur recommended khaad sab likha hota hai — free mein milta hai. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+  },
+  // MKT-03: PMKSY — before PMFBY
+  {
+    keywords: ["pmksy", "krishi sinchai", "drip subsidy", "sinchai yojana", "pm krishi sinchai"],
+    reply: "PM Krishi Sinchai Yojana (PMKSY) — drip aur sprinkler irrigation par subsidy milti hai. Maharashtra mein 90%, UP-MP-Rajasthan mein 50-80%. Nazdiki bank ya jan seva kendra (CSC) mein jaao ya state horticulture department se apply karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+  },
   {
     // MKT-10: Expanded with form-filling, documents, deadline
-    keywords: ["pmfby", "fasal bima", "bima", "insurance", "crop insurance", "form", "apply kaise", "kaise milega", "deadline", "last date"],
+    keywords: ["pmfby", "fasal bima", "bima", "insurance", "crop insurance", "pmfby form", "bima apply", "bima kaise", "bima deadline", "bima last date", "fasal bima form"],
     reply: "PMFBY — Pradhan Mantri Fasal Bima Yojana. Baarish, keeda ya aandhi se fasal kharab ho toh muaavza milta hai. Premium bahut kam — Rabi ke liye 1.5%, Kharif ke liye 2%. Documents chahiye: Aadhaar, khet ka patta, bank passbook, bawai proof. Last date: Rabi ke liye usually December 31, Kharif ke liye July end. Naazdiki bank ya jan seva kendra (CSC) mein jaao. Kisan Call Center 1551 pe call karke bhi pooch sakte ho — free hain. Aur kuch?"
   },
   {
     keywords: ["kcc", "kisan credit", "loan", "udhar"],
     reply: "KCC — Kisan Credit Card. 3 lakh tak loan sirf 4% interest par. SBI, PNB, ya cooperative bank mein apply karo. Documents: Aadhaar, khet ka patta, photo. 7-14 din mein card milta hai. Kisan Call Center 1551 ya nazdiki bank se bhi pooch sakte ho. Aur kuch poochna hai?"
-  },
-  // MKT-03: e-NAM added
-  {
-    keywords: ["enam", "e-nam", "e nam", "online mandi", "दूसरे राज्य बेचना", "1551", "kisan call center"],
-    reply: "e-NAM — online mandi platform jahan aap doosre state mein bhi fasal bech sakte ho. Register karne ke liye apni naazdiki mandi secretary se milo ya enam.gov.in dekho. Aadhaar aur bank account chahiye. Kisan Call Center 1551 pe call karo — free hai, Hindi mein baat karo, woh nearest e-NAM mandi bhi batayenge. Aur kuch poochna hai?"
-  },
-  // MKT-03: Soil Health Card added
-  {
-    keywords: ["soil health card", "mitti card", "swasthya card", "मिट्टी कार्ड", "shc", "mitti ka swasthya card", "soil health"],
-    reply: "Mitti ka Swasthya Card (Soil Health Card) — sarkar ne 23 crore se zyada cards baante hain. Iske liye soilhealth.dac.gov.in ya nazdiki Krishi Kendra mein jaao. Card mein aapki mitti ka NPK level, pH, aur recommended khaad sab likha hota hai — free mein milta hai. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
-  },
-  // MKT-03: PMKSY added
-  {
-    keywords: ["pmksy", "krishi sinchai", "drip subsidy", "sinchai yojana", "pm krishi sinchai"],
-    reply: "PM Krishi Sinchai Yojana (PMKSY) — drip aur sprinkler irrigation par subsidy milti hai. Maharashtra mein 90%, UP-MP-Rajasthan mein 50-80%. Nazdiki bank ya jan seva kendra (CSC) mein jaao ya state horticulture department se apply karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
   },
 ];
 
@@ -386,7 +387,8 @@ function detectIntent(text) {
   const lower = text.toLowerCase();
 
   // LANG-09: Extended greeting detection (Ram Ram, Jai Ramji, Bhojpuri, Punjabi, etc.)
-  const greetingPattern = /^\s*(namaste|namaskar|hello|hi|helo|sat sri akal|jai kisan|hanji|haan bolo|bolo bhai|kheti saathi|ram ram|ramram|jai ramji|pairi pauna|suprabhat|kaise ho|kai ho|haan ji|arey|bolo)\s*[!?.]*\s*$/i;
+  // Pattern allows optional trailing words like "bhai", "ji", "dost" after the greeting word
+  const greetingPattern = /^\s*(namaste|namaskar|hello|hi|helo|sat sri akal|jai kisan|hanji|haan bolo|bolo bhai|kheti saathi|ram ram|ramram|jai ramji|pairi pauna|suprabhat|kaise ho|kai ho|haan ji|arey|bolo)(\s+(bhai|ji|dost|sir|madam|bhaiya|anna|da|saar))?\s*[!?.]*\s*$/i;
   if (greetingPattern.test(lower)) return 'greeting';
 
   // Government scheme detection — MKT-03: added enam, soil health card, pmksy, 1551
@@ -395,8 +397,9 @@ function detectIntent(text) {
   if (schemePattern.test(lower) || schemeDevanagari.test(text)) return 'scheme';
 
   // Crop recommendation queries must be checked BEFORE generic mandi/crop patterns
-  const devanagariRecommend = /कौन सी फसल|कौन सा फसल|रिकमेंडेशन|सुझाव|कौन सा लगाएं|दिसंबर|नवंबर|जनवरी|फरवरी|खरीफ|रबी|उड़ीसा|ओडिशा/;
-  const latinRecommend = /recommend|suggest|which crop|kaun si fasal|kaun sa fasal|konsi fasal|best fasal|acchi fasal|fasal suggest|fasal batao|kharif|rabi|december|november|january|february|odisha|odisa|orissa/;
+  // Added ugao/ugaoon/ugayen/ugaen variants for queries like "UP mein kya ugaoon"
+  const devanagariRecommend = /कौन सी फसल|कौन सा फसल|रिकमेंडेशन|सुझाव|कौन सा लगाएं|दिसंबर|नवंबर|जनवरी|फरवरी|खरीफ|रबी|उड़ीसा|ओडिशा|क्या उगाएं|क्या लगाएं/;
+  const latinRecommend = /recommend|suggest|which crop|kaun si fasal|kaun sa fasal|konsi fasal|best fasal|acchi fasal|fasal suggest|fasal batao|kharif|rabi|december|november|january|february|odisha|odisa|orissa|ugao|ugaoon|ugaen|ugayen|ugao|lagaoon|lagaen|lagayen|kya boun|kya boon|kya ugaun/;
   if (devanagariRecommend.test(text) || latinRecommend.test(lower)) return 'recommend';
 
   // Seasonal query detection (kharif / rabi / zaid)
@@ -424,6 +427,11 @@ function detectIntent(text) {
 }
 
 function getMockResponse(text) {
+  // LANG-01: NFC normalization also done here for consistency
+  text = text.normalize('NFC');
+  // LANG-05: Devanagari numeral normalization
+  text = text.replace(/[०-९]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x0966 + 48));
+
   const lower = text.toLowerCase();
   const intent = detectIntent(text);
 
@@ -439,20 +447,36 @@ function getMockResponse(text) {
       }
     }
     return {
-      reply: "Teen badi yojanaein hain: PM-KISAN (6000 rupye saal mein), PMFBY fasal bima, aur KCC 4% loan. Kaunsi ke baare mein jaanna hai? Aur kuch poochna hai?",
+      reply: "Teen badi yojanaein hain: PM-KISAN (6000 rupye saal mein), PMFBY fasal bima, aur KCC 4% loan. Kaunsi ke baare mein jaanna hai? Kisan Call Center 1551 ya nazdiki bank se bhi pooch sakte ho. Aur kuch poochna hai?",
       intent: 'scheme',
       mock: true
     };
   }
 
   if (intent === 'recommend') {
+    // MKT-07: Wire REGIONAL_CROP_ADVICE into recommend path
+    const region = getRegionFromText(text);
+    if (region) {
+      const regionData = REGIONAL_CROP_ADVICE[region];
+      // Try to find a specific CROP_RECOMMENDATIONS match first
+      for (const rec of CROP_RECOMMENDATIONS) {
+        if (rec.keywords.some(k => lower.includes(k.toLowerCase()) || text.includes(k))) {
+          return { reply: rec.reply, intent: 'crop', mock: true };
+        }
+      }
+      return {
+        reply: `${regionData.tip} Main crops: ${regionData.mainCrops.join(', ')}. Specific mahina batao toh aur sahi salah deta hoon. Kisan Call Center 1551 — free hain. Aur kuch poochna hai?`,
+        intent: 'crop',
+        mock: true
+      };
+    }
     for (const rec of CROP_RECOMMENDATIONS) {
       if (rec.keywords.some(k => lower.includes(k.toLowerCase()) || text.includes(k))) {
         return { reply: rec.reply, intent: 'crop', mock: true };
       }
     }
     return {
-      reply: "Fasal ki recommendation ke liye batao: aapka state kya hai, kaunsa mahina hai, aur khet mein paani ki suvidhaa hai? Jaise — 'Odisha mein December mein kya ugayen' — toh seedha sahi salah de sakta hoon. Aur kuch poochna hai?",
+      reply: "Fasal ki recommendation ke liye batao: aapka state kya hai, kaunsa mahina hai, aur khet mein paani ki suvidhaa hai? Jaise — 'Odisha mein December mein kya ugayen' — toh seedha sahi salah de sakta hoon. Kisan Call Center 1551 — free hain. Aur kuch poochna hai?",
       intent: 'crop',
       mock: true
     };
@@ -461,17 +485,17 @@ function getMockResponse(text) {
   if (intent === 'season') {
     // Identify which season is being asked about
     if (/kharif|खरीफ/i.test(text)) {
-      return { reply: SEASONAL_TIPS.kharif + " Aur kuch poochna hai?", intent: 'season', mock: true };
+      return { reply: SEASONAL_TIPS.kharif + " Kisan Call Center 1551 — free hain. Aur kuch poochna hai?", intent: 'season', mock: true };
     }
     if (/zaid/i.test(text)) {
-      return { reply: SEASONAL_TIPS.zaid + " Aur kuch poochna hai?", intent: 'season', mock: true };
+      return { reply: SEASONAL_TIPS.zaid + " Kisan Call Center 1551 — free hain. Aur kuch poochna hai?", intent: 'season', mock: true };
     }
     // rabi, bawai, buvai, when to sow, season generic
     if (/rabi|रबी/i.test(text)) {
-      return { reply: SEASONAL_TIPS.rabi + " Aur kuch poochna hai?", intent: 'season', mock: true };
+      return { reply: SEASONAL_TIPS.rabi + " Kisan Call Center 1551 — free hain. Aur kuch poochna hai?", intent: 'season', mock: true };
     }
     return {
-      reply: `Teen mukhy mausam hain:\n• Kharif: ${SEASONAL_TIPS.kharif}\n• Rabi: ${SEASONAL_TIPS.rabi}\n• Zaid: ${SEASONAL_TIPS.zaid}\nAur kuch poochna hai?`,
+      reply: `Teen mukhy mausam hain:\n• Kharif: ${SEASONAL_TIPS.kharif}\n• Rabi: ${SEASONAL_TIPS.rabi}\n• Zaid: ${SEASONAL_TIPS.zaid}\nKisan Call Center 1551 — free hain. Aur kuch poochna hai?`,
       intent: 'season',
       mock: true
     };
@@ -479,19 +503,23 @@ function getMockResponse(text) {
 
   if (intent === 'mandi') {
     // Normalize common spelling variants
+    // LANG-02: gahu→gehun for Marathi; LANG-08: makkai→makka for Punjabi/Bhojpuri
     let normalized = lower
-      .replace(/\bdhan\b/, 'dhaan')
-      .replace(/\bchaawal\b/, 'chawal')
-      .replace(/\bgehu\b/, 'gehun');
+      .replace(/\bdhan\b/g, 'dhaan')
+      .replace(/\bchaawal\b/g, 'chawal')
+      .replace(/\bgehu\b/g, 'gehun')
+      .replace(/\bgahu\b/g, 'gehun')
+      .replace(/\bmakkai\b/g, 'makka');
 
-    // Map Devanagari crop names to latin keys
+    // Map Devanagari crop names to latin keys — LANG-02: added गहू for Marathi
     const devnagariToCrop = {
-      'गेहूं': 'gehun', 'धान': 'dhaan', 'टमाटर': 'tamatar',
+      'गेहूं': 'gehun', 'गहू': 'gehun', 'धान': 'dhaan', 'टमाटर': 'tamatar',
       'प्याज': 'pyaaz', 'आलू': 'aalu', 'सरसों': 'sarso',
       'गन्ना': 'ganna', 'मक्का': 'makka', 'कपास': 'kapas',
       'चना': 'chana', 'सोयाबीन': 'soybean', 'मिर्च': 'mirchi',
       'बाजरा': 'bajra', 'ज्वार': 'jowar', 'गुड़': 'gur',
-      'चावल': 'chawal',
+      'चावल': 'chawal', 'मूंगफली': 'moongfali', 'हल्दी': 'haldi',
+      'मसूर': 'masoor', 'अरहर': 'arhar',
     };
 
     // Build lookup text: normalized latin + resolved devanagari crops
@@ -503,20 +531,48 @@ function getMockResponse(text) {
 
     for (const [crop, entries] of Object.entries(MANDI_PRICES)) {
       if (lookupText.includes(crop)) {
-        const top = entries[0];
-        // MSP reference values (2024-25 season)
-        const MSP = { gehun: 2275, wheat: 2275, dhaan: 2300, rice: 2300, chawal: 2300, sarso: 5650, mustard: 5650, chana: 5440, gram: 5440, makka: 2225, maize: 2225, bajra: 2625, jowar: 3371 };
+        // MKT-11: Updated MSP table with cotton, soybean, groundnut
+        const MSP = {
+          gehun: 2275, wheat: 2275, dhaan: 2300, rice: 2300, chawal: 2300,
+          sarso: 5650, mustard: 5650, chana: 5440, gram: 5440,
+          makka: 2225, makkai: 2225, maize: 2225, bajra: 2625, jowar: 3371,
+          kapas: 7121, cotton: 7121, narma: 7121,
+          soybean: 4892,
+          moongfali: 6783, mungfali: 6783, groundnut: 6783,
+        };
         const msp = MSP[crop];
-        const mspNote = msp ? ` Sarkari MSP ${msp} hai — mandi rate ${top.price >= msp ? 'theek hai' : 'MSP se kum hai, dhyan rakho'}.` : '';
+
+        // MKT-13: Show top 2 entries when price spread > 100 and multiple mandis exist
+        if (entries.length >= 2) {
+          const prices = entries.map(e => e.price);
+          const maxPrice = Math.max(...prices);
+          const minPrice = Math.min(...prices);
+          const spread = maxPrice - minPrice;
+
+          if (spread > 100) {
+            const best = entries.find(e => e.price === maxPrice);
+            const second = entries.find(e => e.price !== maxPrice) || entries[1];
+            const mspNote = msp ? (best.price >= msp ? '' : ` DHYAN DO: MSP ${msp} hai lekin mandi rate kum hai — 1800-270-0224 pe call karo ya district collector se miliye.`) : '';
+            return {
+              reply: `${crop.charAt(0).toUpperCase() + crop.slice(1)}: ${best.market} mein ${best.price} rupye (best), ${second.market} mein ${second.price} rupye. ${best.market} mein aaj zyada mil raha hai — agar paas mein hai toh consider karo. Seedha agent se confirm karo.${mspNote} Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?`,
+              intent: 'mandi',
+              mock: true
+            };
+          }
+        }
+
+        const top = entries[0];
+        const mspNote = msp ? ` Sarkari MSP ${msp} hai — mandi rate ${top.price >= msp ? 'theek hai' : `MSP se kum hai, dhyan rakho — 1800-270-0224 pe call karo`}.` : '';
         return {
-          reply: `${crop.charAt(0).toUpperCase() + crop.slice(1)} ka aaj ${top.market} mein bhaav ${top.price} rupye per ${top.unit} hai. Trend ${top.trend} chal raha hai.${mspNote} Seedha agent se confirm zaroor karo. Aur kuch poochna hai?`,
+          reply: `${crop.charAt(0).toUpperCase() + crop.slice(1)} ka aaj ${top.market} mein bhaav ${top.price} rupye per ${top.unit} hai. Trend ${top.trend} chal raha hai.${mspNote} Seedha agent se confirm zaroor karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?`,
           intent: 'mandi',
           mock: true
         };
       }
     }
+    // MKT-11: Generic mandi fallback with MSP awareness line
     return {
-      reply: "Mandi bhaav ke liye: Azadpur Delhi mandi sabse badi hai. Gehun 2340, tamatar 1800, aalu 1350 rupye per quintal chal raha hai aaj. Seedha apni local mandi se confirm zaroor karo. Aur kuch poochna hai?",
+      reply: "Mandi bhaav ke liye: Azadpur Delhi mandi sabse badi hai. Gehun 2340 (MSP 2275), tamatar 1800, aalu 1350 rupye per quintal chal raha hai aaj. Fasal ka naam batao toh seedha sahi rate dunga. MSP se kum rate mila toh 1800-270-0224 pe call karo. Kisan Call Center 1551 — free hain. Aur kuch poochna hai?",
       intent: 'mandi',
       mock: true
     };
@@ -530,14 +586,17 @@ function getMockResponse(text) {
   if (intent === 'crop') {
     for (const problem of CROP_PROBLEMS) {
       if (problem.keywords.some(k => lower.includes(k))) {
-        return { reply: problem.reply, intent: 'crop', mock: true };
+        // TXT-11: Support reply arrays — pick randomly
+        const replySource = Array.isArray(problem.reply) ? problem.reply : [problem.reply];
+        const reply = replySource[Math.floor(Math.random() * replySource.length)];
+        return { reply, intent: 'crop', mock: true };
       }
     }
-    return { reply: "Fasal ki samasya samajh aa gayi. Thoda aur detail batao — patte ka rang kya hai, keede dikh rahe hain, ya paani ki kami lag rahi hai? Jitna describe karoge, utni achhi salah de sakta hoon. Aur kuch poochna hai?", intent: 'crop', mock: true };
+    return { reply: "Fasal ki samasya samajh aa gayi. Thoda aur detail batao — patte ka rang kya hai, keede dikh rahe hain, ya paani ki kami lag rahi hai? Jitna describe karoge, utni achhi salah de sakta hoon. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?", intent: 'crop', mock: true };
   }
 
   const r = GENERAL_FALLBACK[Math.floor(Math.random() * GENERAL_FALLBACK.length)];
   return { reply: r, intent: 'unknown', mock: true };
 }
 
-module.exports = { getMockResponse, detectIntent, GREETINGS, GOVERNMENT_SCHEME_RESPONSES, REGIONAL_CROP_ADVICE, SEASONAL_TIPS };
+module.exports = { getMockResponse, detectIntent, getRegionFromText, GREETINGS, GOVERNMENT_SCHEME_RESPONSES, REGIONAL_CROP_ADVICE, SEASONAL_TIPS };

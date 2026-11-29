@@ -5,13 +5,17 @@ const MANDI_PRICES = {
   ],
   gehun: [
     { market: "Azadpur Mandi, Delhi", price: 2340, unit: "quintal", trend: "stable" },
+    { market: "Indore Mandi, MP",     price: 2380, unit: "quintal", trend: "stable" },
+    { market: "Ludhiana Mandi, Punjab", price: 2420, unit: "quintal", trend: "badhta" },
   ],
   rice: [
     { market: "Azadpur Mandi, Delhi", price: 3200, unit: "quintal", trend: "stable" },
   ],
   dhaan: [
-    { market: "Cuttack Mandi, Odisha", price: 2075, unit: "quintal", trend: "stable" },
-    { market: "Azadpur Mandi, Delhi",  price: 3200, unit: "quintal", trend: "badhta" },
+    { market: "Cuttack Mandi, Odisha",    price: 2075, unit: "quintal", trend: "stable" },
+    { market: "Azadpur Mandi, Delhi",     price: 3200, unit: "quintal", trend: "badhta" },
+    { market: "Thanjavur Mandi, TN",      price: 2050, unit: "quintal", trend: "stable" },
+    { market: "Patna Mandi, Bihar",       price: 2100, unit: "quintal", trend: "badhta" },
   ],
   chawal: [
     { market: "Cuttack Mandi, Odisha", price: 2075, unit: "quintal", trend: "stable" },
@@ -19,12 +23,16 @@ const MANDI_PRICES = {
   tamatar: [
     { market: "Azadpur Mandi, Delhi", price: 1800, unit: "quintal", trend: "badhta" },
     { market: "Koyambedu, Chennai",   price: 2100, unit: "quintal", trend: "badhta" },
+    { market: "Nashik APMC",          price: 1650, unit: "quintal", trend: "girta" },
+    { market: "Kolkata Mandi",        price: 2200, unit: "quintal", trend: "stable" },
   ],
   tomato: [
     { market: "Azadpur Mandi, Delhi", price: 1800, unit: "quintal", trend: "badhta" },
   ],
   pyaaz: [
-    { market: "Lasalgaon APMC", price: 2600, unit: "quintal", trend: "girta" },
+    { market: "Lasalgaon APMC",        price: 2600, unit: "quintal", trend: "girta" },
+    { market: "Pune APMC",             price: 2800, unit: "quintal", trend: "stable" },
+    { market: "Azadpur Mandi, Delhi",  price: 3100, unit: "quintal", trend: "badhta" },
   ],
   onion: [
     { market: "Lasalgaon APMC", price: 2600, unit: "quintal", trend: "girta" },
@@ -45,47 +53,210 @@ const MANDI_PRICES = {
   ganna: [
     { market: "UP State Rate", price: 370, unit: "quintal", trend: "stable" },
   ],
+  makka: [
+    { market: "Davangere Mandi, Karnataka", price: 1950, unit: "quintal", trend: "stable" },
+  ],
+  maize: [
+    { market: "Davangere Mandi, Karnataka", price: 1950, unit: "quintal", trend: "stable" },
+  ],
+  kapas: [
+    { market: "Akola APMC, Maharashtra", price: 6800, unit: "quintal", trend: "badhta" },
+  ],
+  cotton: [
+    { market: "Akola APMC, Maharashtra", price: 6800, unit: "quintal", trend: "badhta" },
+  ],
+  narma: [
+    { market: "Akola APMC, Maharashtra", price: 6800, unit: "quintal", trend: "badhta" },
+  ],
+  chana: [
+    { market: "Bikaner Mandi, Rajasthan", price: 5200, unit: "quintal", trend: "stable" },
+  ],
+  gram: [
+    { market: "Bikaner Mandi, Rajasthan", price: 5200, unit: "quintal", trend: "stable" },
+  ],
+  soybean: [
+    { market: "Indore Mandi, MP", price: 4500, unit: "quintal", trend: "girta" },
+  ],
+  bajra: [
+    { market: "Jaipur Mandi, Rajasthan", price: 2100, unit: "quintal", trend: "stable" },
+  ],
+  jowar: [
+    { market: "Latur APMC, Maharashtra", price: 2800, unit: "quintal", trend: "stable" },
+  ],
+  gur: [
+    { market: "Muzaffarnagar Mandi, UP", price: 3800, unit: "quintal", trend: "stable" },
+  ],
+  jaggery: [
+    { market: "Muzaffarnagar Mandi, UP", price: 3800, unit: "quintal", trend: "stable" },
+  ],
+  mirchi: [
+    { market: "Guntur Mandi, AP", price: 8500, unit: "quintal", trend: "badhta" },
+  ],
+};
+
+const REGIONAL_CROP_ADVICE = {
+  north: { // UP, Bihar, Haryana, Punjab
+    mainCrops: ["gehun", "dhaan", "ganna", "sarso"],
+    tip: "Rabi mein gehun, kharif mein dhaan — North India ka main pattern hai."
+  },
+  west: { // Maharashtra, Gujarat, Rajasthan
+    mainCrops: ["cotton", "soybean", "bajra", "chana"],
+    tip: "Cotton aur soybean Maharashtra mein, bajra Rajasthan mein zyada hota hai."
+  },
+  south: { // AP, Telangana, Karnataka, TN
+    mainCrops: ["dhaan", "cotton", "maize", "mirchi"],
+    tip: "Guntur ki mirchi, Thanjavur ka dhaan — South India ke premium crops."
+  },
+  east: { // Bengal, Odisha, Jharkhand
+    mainCrops: ["dhaan", "jute", "maize"],
+    tip: "East India mein dhaan sabse zyada — Cuttack aur Durgapur main mandis."
+  }
+};
+
+const SEASONAL_TIPS = {
+  kharif: "June-July mein bawai: dhaan, cotton, bajra, maize. Barish ke baad khet taiyaar karo.",
+  rabi: "October-November mein bawai: gehun, sarso, chana, masoor. Timing bahut zaroori hai.",
+  zaid: "February-March: watermelon, cucumber, vegetables. Short season — jaldi lagao."
 };
 
 const CROP_PROBLEMS = [
   {
-    keywords: ["peele", "yellow", "pile", "patta"],
-    reply: "Samajh gaya — patte peele hone ke do main kaaran hain. Pehla: nitrogen ki kami. Urea 10 kilo per bigha daalo seedhe jad ke paas. Doosra: agar daag bhi hain toh fungal infection hai — Mancozeb 2 gram per liter paani mein ghol ke spray karo. Agar 3 din mein fark na aye toh krishi kendra se mitti test karwaao. Aur kuch poochna hai?"
+    keywords: ["peele", "yellow", "pile", "patta", "पीले", "पत्ता", "पत्ते"],
+    reply: "Patte peele hain — seedha Urea 10 kilo per bigha daalo jad ke paas. Daag bhi hain toh Mancozeb 2 gram per liter spray karo. Teen din mein fark na aye toh KVK se mitti test karwaao. Aur kuch poochna hai?"
   },
   {
-    keywords: ["keeda", "keet", "insect", "sundi", "illees", "bug"],
-    reply: "Keede ki samasya mein pehle keede ki pehchaan zaroori hai. Agar saphed makkhee hai — imidacloprid spray karo. Agar green aphid hai — neem oil 5 ml per liter paani mein ghol ke dalo. Spray hamesha subah ya shaam ko karo, dhoop mein nahi. Kya aap bata sakte ho keeda kaise dikhta hai? Aur kuch poochna hai?"
+    keywords: ["keeda", "keede", "keet", "insect", "sundi", "illees", "bug", "कीड़ा", "कीड़े", "कीट"],
+    reply: "Saphed makkhi ho toh imidacloprid spray karo. Aphid ho toh neem oil 5 ml per liter daalo. Spray subah ya shaam karo, dhoop mein nahi. Keeda kaisa dikhta hai — ek baar bata do, pakka salah de sakta hoon. Aur kuch?"
   },
   {
-    keywords: ["fungus", "phaphoond", "rust", "jang", "blight", "sadna", "daag", "dhabbe"],
-    reply: "Phaphoond ki beemari lagti hai. Mancozeb 2 gram per liter paani mein ghol kar spray karo. 10 se 15 din mein dobaara spray karo. Khet mein zyada naam rakhne se bachao — naali saaf rakho. Agle season mein beej ko bawai se pehle fungicide se upchar karo. Aur kuch poochna hai?"
+    keywords: ["fungus", "phaphoond", "rust", "jang", "blight", "sadna", "daag", "dhabbe", "फफूंद", "दाग", "धब्बे"],
+    reply: "Phaphoond lag gayi — Mancozeb 2 gram per liter spray karo. 10 din baad dobara karo. Naali saaf rakho, khet mein paani mat rukte do. Agle season mein beej ko bawai se pehle fungicide se treat karo. Aur kuch?"
   },
   {
-    keywords: ["paani", "sookha", "sinchai", "seenchna", "drought"],
-    reply: "Sinchai ke liye subah 6 baje aur sham 6 baje ka waqt sabse achha hai, dopahar mein nahi. Agar bore pump hai toh drip irrigation laga lo — 40% paani bachta hai. Fasal ke hisaab se: gehun ko 4-6 baar, tamatar ko regular chhota paani, aur dhaan ko zyada paani chahiye. Aapki fasal kya hai? Aur kuch poochna hai?"
+    keywords: ["paani", "sookha", "sinchai", "seenchna", "drought", "पानी", "सूखा", "सिंचाई"],
+    reply: "Sinchai subah 6 ya shaam 6 baje karo — dopahar mein nahi. Drip laga lo toh 40% paani bachega. Gehun: 4-6 baar, tamatar: chhota-chhota roz. Aapki fasal kya hai? Aur kuch poochna hai?"
   },
   {
-    keywords: ["khaad", "fertilizer", "urea", "dap", "potash"],
-    reply: "Khaad ke baare mein: Urea nitrogen ke liye, DAP phosphorus aur nitrogen dono ke liye, Potash potassium ke liye. Gehun ke liye: bawai par DAP 50 kilo, Urea teen baar mein dena — bawai, kushi, aur baali aate waqt. Organic khaad ke liye vermi compost bahut acha hai — 2 ton per acre. Mitti parikshan zaroor karwayen pehle. Aur kuch poochna hai?"
+    keywords: ["khaad", "fertilizer", "urea", "dap", "potash", "खाद", "उर्वरक", "यूरिया"],
+    reply: "Urea nitrogen ke liye, DAP phosphorus + nitrogen ke liye, Potash potassium ke liye. Gehun: bawai par DAP 50 kg, Urea teen baar mein. Pehle mitti test karwaao — tab sahi dose pata chalega. Aur kuch?"
+  },
+  {
+    keywords: ["bollworm", "kapas keeda", "boll", "कपास", "कीट"],
+    reply: "Cotton bollworm — Spinosad 45 SC 0.3 ml per liter spray karo, subah ya shaam. Yellow sticky traps lagao, 5 per acre. Bt cotton variety lagaate raho toh 80% attack kam hota hai. Aur kuch poochna hai?"
+  },
+  {
+    keywords: ["mitti", "soil", "pH", "NPK", "mitti parikshan", "मिट्टी", "soil test"],
+    reply: "Mitti test karo — 100 se 200 rupye mein KVK ya government lab mein hota hai. pH 6.5 se 7.5 ke beech rakhna. FYM ya vermi compost daalo, crop rotation karo. Bina test khaad waste hota hai. Aur kuch?"
+  },
+  {
+    keywords: ["PM-KISAN", "PMKISAN", "yojana", "subsidy", "bima", "fasal bima", "insurance", "KCC", "kisan credit", "सरकारी", "योजना"],
+    reply: "Teen badi yojanaein: PM-KISAN (6000 rupye saal mein, pmkisan.gov.in), PMFBY fasal bima, KCC pe 3 lakh tak loan 4% par. Documents: Aadhaar, khet ka kagaz, bank passbook — naazdiki bank ya CSC le jaao. Aur kuch?"
+  },
+  {
+    keywords: ["drip", "sprinkler", "trickle", "drip irrigation", "ड्रिप", "बूंद"],
+    reply: "Drip lagao — 40 se 70% paani bachta hai. Maharashtra mein 90% subsidy milti hai! UP, MP, Rajasthan mein 50-80%. Tomato, cotton, anar ke liye best hai. NABARD ya state horticulture dept se apply karo. Aur kuch?"
   },
 ];
 
 const WEATHER_RESPONSES = [
-  "Agle 2 din ke liye: aaj dhoop rahegi, temperature 28-34 degree. Kal se barish ki sambhawna 60% hai. Spray ya bawai ka kaam aaj subah tak nipta lo. Barish se pehle khet ki naali saaf karo taaki paani ruk na jaaye. Aur kuch poochna hai?",
-  "Is hafte mausam saaf rahega — minimum 22, maximum 36 degree. Khushk mausam mein sinchai ka dhyaan rakhna. Teez dhoop mein dopahar 11 se 3 baje kam kaam karo. Aur kuch poochna hai?",
-  "Agle 3 din: pehle do din saaf, teesre din aandhi-barish ki sambhawna hai. Dhaan ya gehun ki fasal ko support do, girne ka darr hai. Harvesting ho sakti hai toh do din mein karo. Aur kuch poochna hai?",
+  "Agle 2 din: aaj dhoop, kal se baarish. Spray ya bawai ka kaam aaj nipta lo. Naali saaf karo. Zyada jaankari ke liye Kisan Call Center 1551 pe call karo. Aur kuch poochna hai?",
+  "Is hafte saaf mausam — 22 se 36 degree. Khushk hai toh sinchai karo subah ya shaam. Dopahar 11 se 3 baje khet mein kam karo. Aur kuch?",
+  "Teen din: do din saaf, teesre din aandhi-baarish aa sakti hai. Fasal ko bamboo se sahara do. Harvesting nikalni ho toh do din mein nipta lo. Aur kuch poochna hai?",
+  "Aaj badal chhaye hain, baarish ho sakti hai shaam tak. Khule mein rakha anaaj ya khad cover kar lo. Spray plan ho toh kal kar lena. Aur kuch?",
+];
+
+const CROP_RECOMMENDATIONS = [
+  {
+    // Odisha/East India specifically mentioned — give regional detail
+    keywords: ["odisha", "odisa", "orissa", "उड़ीसा", "ओडिशा", "cuttack", "bhubaneswar", "puri"],
+    reply: "Odisha ke liye: December-January mein rabi season — gehun, chana, sarso, masoor. Kharif mein dhaan main crop hai (Cuttack mandi rate ~2075/quintal). Mitti zyaadatar clayey — masoor aur chana best fit hain. Koi specific mahine ya fasal ke baare mein jaanna hai? Aur kuch?"
+  },
+  {
+    // December/rabi season without region — ask which state
+    keywords: ["december", "disember", "disanbar", "daisanbar", "दिसंबर", "january", "जनवरी", "february", "फरवरी"],
+    reply: "December mein rabi season chal raha hai — gehun, chana, sarso, masoor. Lekin sahi salah ke liye aapka state bataao: UP/Punjab mein gehun best hai, Rajasthan mein sarso, Maharashtra mein chana, Odisha mein masoor aur gehun. Aapka khet kahan hai? Aur kuch poochna hai?"
+  },
+  {
+    // Rabi/winter season (generic, no month)
+    keywords: ["rabi", "november", "navanbar", "winter", "sardi", "नवंबर", "रबी", "सर्दी"],
+    reply: "Rabi season (October-March) mein: gehun, sarso, chana, masoor, jau. October-November mein bawai karni chahiye. Gehun ke liye 4-6 bar sinchai zaroori hai. Aapka state kya hai — uspe depend karta hai kaunsa variety best rahega. Aur kuch poochna hai?"
+  },
+  {
+    // Kharif/summer season
+    keywords: ["kharif", "june", "july", "august", "barsat", "barsaat", "जून", "जुलाई", "खरीफ", "बारसात"],
+    reply: "Kharif season mein (June-September): dhaan, cotton, bajra, maize, moong, udad. Barish pe depend karta hai — agar bore pump hai toh cotton ya soybean try karo. Aapki mitti kaisi hai, sandy ya clay? Aur kuch poochna hai?"
+  },
+  {
+    // General crop recommendation / suggestion
+    keywords: ["recommend", "suggestion", "batao kaun sa", "kaun si fasal", "konsi fasal", "which crop", "कौन सी फसल", "कौन सा फसल", "रिकमेंडेशन", "सुझाव", "कौन सा लगाएं", "fasal suggest", "fasal batao", "best fasal", "acchi fasal"],
+    reply: "Acchi fasal ke liye teen cheez zaroori hain: mausam, mitti, aur paani. Seedha batao — aapka state kya hai aur abhi kaunsa mahina hai? Jaise December mein UP mein gehun, Rajasthan mein sarso, Odisha mein chana. Aur kuch poochna hai?"
+  },
 ];
 
 const GENERAL_FALLBACK = [
-  "Main samajh nahi paya bhai. Kya aap fasal ki samasya, mandi bhaav, ya mausam ke baare mein poochh rahe ho? Phir se bolo.",
-  "Thoda clear bolo. Fasal ki baat hai, ya mandi ka bhaav chahiye, ya mausam ka haal?",
+  "Samjha nahi bilkul. Yeh try karo: 'gehun ka bhaav batao', 'patte peele kyun', ya 'kal barish hogi kya'. Kuch bhi boliye!",
+  "Thoda clear bolo bhai. Fasal ki takleef hai, mandi rate chahiye, ya mausam poochhna hai?",
+  "Arey, main seedha samjhta hoon — boliye: 'tamatar ka bhaav', 'keede lag gaye', ya 'baarish kab hogi'. Phir se try karo!",
+  "Haan bolo! Teen kaam aata hoon — mandi bhaav, mausam, aur fasal ki samasya. Kya jaanna hai?",
+];
+
+const GREETINGS = [
+  "Namaste! Main Kheti Saathi hoon. Mandi bhaav, mausam, ya fasal ki samasya — teeno mein kaam aata hoon. Bolo, kya jaanna hai?",
+  "Jai Kisan! Kheti Saathi mein aapka swagat hai. Gehun ka bhaav, keede ki dawai, ya baarish ka haal — kuch bhi poochho!",
+  "Haan bhaiya, boliye! Mandi rate, khet ki takleef, ya mausam — seedha kaam ki baat karo, main hoon na.",
+];
+
+const GOVERNMENT_SCHEME_RESPONSES = [
+  {
+    keywords: ["pm-kisan", "pmkisan", "pm kisan", "6000"],
+    reply: "PM-KISAN: saal mein 6000 rupye, teen kisht mein seedha bank mein. pmkisan.gov.in pe naam check karo. Register nahi ho toh CSC ya naazdiki bank jaao, Aadhaar aur khet ka kagaz leke. Aur kuch poochna hai?"
+  },
+  {
+    keywords: ["pmfby", "fasal bima", "bima", "insurance", "crop insurance"],
+    reply: "PMFBY — Pradhan Mantri Fasal Bima Yojana. Baarish, keeda ya aandhi se fasal kharab ho toh muaavza milta hai. Premium bahut kam hai — Rabi ke liye 1.5%, Kharif ke liye 2%. Bank ya CSC se bawai ke waqt karwaao. Aur kuch?"
+  },
+  {
+    keywords: ["kcc", "kisan credit", "loan", "udhar"],
+    reply: "KCC — Kisan Credit Card. 3 lakh tak loan sirf 4% interest par. SBI, PNB, ya cooperative bank mein apply karo. Documents: Aadhaar, khet ka patta, photo. 7-14 din mein card milta hai. Aur kuch poochna hai?"
+  },
 ];
 
 function detectIntent(text) {
   const lower = text.toLowerCase();
+
+  // Greeting detection
+  const greetingPattern = /^\s*(namaste|namaskar|hello|hi|helo|sat sri akal|jai kisan|hanji|haan bolo|bolo bhai|kheti saathi)\s*[!?.]*\s*$/i;
+  if (greetingPattern.test(lower)) return 'greeting';
+
+  // Government scheme detection
+  const schemePattern = /pm.?kisan|pmkisan|pmfby|fasal bima|kisan credit|kcc|sarkari yojana|subsidy|6000 rupye|crop insurance/i;
+  const schemeDevanagari = /पीएम किसान|फसल बीमा|किसान क्रेडिट|सरकारी योजना/;
+  if (schemePattern.test(lower) || schemeDevanagari.test(text)) return 'scheme';
+
+  // Crop recommendation queries must be checked BEFORE generic mandi/crop patterns
+  // because they often contain words like "फसल" or "fasal" that would otherwise
+  // route to the generic crop-problem fallback
+  const devanagariRecommend = /कौन सी फसल|कौन सा फसल|रिकमेंडेशन|सुझाव|कौन सा लगाएं|दिसंबर|नवंबर|जनवरी|फरवरी|खरीफ|रबी|उड़ीसा|ओडिशा/;
+  const latinRecommend = /recommend|suggest|which crop|kaun si fasal|kaun sa fasal|konsi fasal|best fasal|acchi fasal|fasal suggest|fasal batao|kharif|rabi|december|november|january|february|odisha|odisa|orissa/;
+  if (devanagariRecommend.test(text) || latinRecommend.test(lower)) return 'recommend';
+
+  // Seasonal query detection (kharif / rabi / zaid)
+  const seasonPattern = /kharif|rabi|zaid|season|bawai|buvai|when to sow|कब बोएं|खरीफ|रबी/i;
+  if (seasonPattern.test(text)) return 'season';
+
+  // Devanagari patterns (speech-to-text in Hindi returns Unicode)
+  const devanagariMandi   = /मंडी|भाव|दाम|बेचना|रेट|कीमत|मक्का|कपास|चना|सोयाबीन/;
+  const devanagariWeather = /मौसम|बारिश|धूप|ठंड|गर्मी|तापमान|बादल|आंधी/;
+  const devanagariCrop    = /फसल|खेत|खेती|पत्ता|पत्ते|कीड़ा|कीड़े|खाद|बीज|पीले|दाग|सूखा|सिंचाई|फफूंद|राइस|गेहूं|धान|सरसों|मिट्टी|कपास|योजना|बीमा|डीएपी|पानी|कमी|स्वास्थ्य/;
+
+  if (devanagariMandi.test(text))   return 'mandi';
+  if (devanagariWeather.test(text)) return 'weather';
+  if (devanagariCrop.test(text))    return 'crop';
+
+  // Hinglish / Latin fallback
   if (/mandi|bhaav|bhav|rate|price|bechna|daam/.test(lower)) return 'mandi';
   if (/mausam|weather|barish|dhoop|thand|garmi|baarish/.test(lower)) return 'weather';
-  if (/fasal|khet|kheti|patta|patte|keeda|khaad|beej|fertilizer|fungus|peele|daag|sookha|sinchai/.test(lower)) return 'crop';
+  if (/fasal|khet|kheti|patta|patte|keeda|keede|khaad|beej|fertilizer|fungus|peele|daag|sookha|sinchai|mitti|soil|paani|pani|parikshan|bollworm|health|drip|sprinkler|trickle|phaphoond|fungal|drought/.test(lower)) return 'crop';
   return 'unknown';
 }
 
@@ -93,17 +264,89 @@ function getMockResponse(text) {
   const lower = text.toLowerCase();
   const intent = detectIntent(text);
 
+  if (intent === 'greeting') {
+    const r = GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
+    return { reply: r, intent: 'greeting', mock: true };
+  }
+
+  if (intent === 'scheme') {
+    for (const scheme of GOVERNMENT_SCHEME_RESPONSES) {
+      if (scheme.keywords.some(k => lower.includes(k))) {
+        return { reply: scheme.reply, intent: 'scheme', mock: true };
+      }
+    }
+    return {
+      reply: "Teen badi yojanaein hain: PM-KISAN (6000 rupye saal mein), PMFBY fasal bima, aur KCC 4% loan. Kaunsi ke baare mein jaanna hai? Aur kuch poochna hai?",
+      intent: 'scheme',
+      mock: true
+    };
+  }
+
+  if (intent === 'recommend') {
+    for (const rec of CROP_RECOMMENDATIONS) {
+      if (rec.keywords.some(k => lower.includes(k.toLowerCase()) || text.includes(k))) {
+        return { reply: rec.reply, intent: 'crop', mock: true };
+      }
+    }
+    return {
+      reply: "Fasal ki recommendation ke liye batao: aapka state kya hai, kaunsa mahina hai, aur khet mein paani ki suvidhaa hai? Jaise — 'Odisha mein December mein kya ugayen' — toh seedha sahi salah de sakta hoon. Aur kuch poochna hai?",
+      intent: 'crop',
+      mock: true
+    };
+  }
+
+  if (intent === 'season') {
+    // Identify which season is being asked about
+    if (/kharif|खरीफ/i.test(text)) {
+      return { reply: SEASONAL_TIPS.kharif + " Aur kuch poochna hai?", intent: 'season', mock: true };
+    }
+    if (/zaid/i.test(text)) {
+      return { reply: SEASONAL_TIPS.zaid + " Aur kuch poochna hai?", intent: 'season', mock: true };
+    }
+    // rabi, bawai, buvai, when to sow, season generic
+    if (/rabi|रबी/i.test(text)) {
+      return { reply: SEASONAL_TIPS.rabi + " Aur kuch poochna hai?", intent: 'season', mock: true };
+    }
+    return {
+      reply: `Teen mukhy mausam hain:\n• Kharif: ${SEASONAL_TIPS.kharif}\n• Rabi: ${SEASONAL_TIPS.rabi}\n• Zaid: ${SEASONAL_TIPS.zaid}\nAur kuch poochna hai?`,
+      intent: 'season',
+      mock: true
+    };
+  }
+
   if (intent === 'mandi') {
     // Normalize common spelling variants
-    const normalized = lower
+    let normalized = lower
       .replace(/\bdhan\b/, 'dhaan')
       .replace(/\bchaawal\b/, 'chawal')
       .replace(/\bgehu\b/, 'gehun');
+
+    // Map Devanagari crop names to latin keys
+    const devnagariToCrop = {
+      'गेहूं': 'gehun', 'धान': 'dhaan', 'टमाटर': 'tamatar',
+      'प्याज': 'pyaaz', 'आलू': 'aalu', 'सरसों': 'sarso',
+      'गन्ना': 'ganna', 'मक्का': 'makka', 'कपास': 'kapas',
+      'चना': 'chana', 'सोयाबीन': 'soybean', 'मिर्च': 'mirchi',
+      'बाजरा': 'bajra', 'ज्वार': 'jowar', 'गुड़': 'gur',
+      'चावल': 'chawal',
+    };
+
+    // Build lookup text: normalized latin + resolved devanagari crops
+    let lookupText = normalized;
+    for (const [deva, latin] of Object.entries(devnagariToCrop)) {
+      if (text.includes(deva)) normalized = normalized.replace(deva, latin);
+    }
+    lookupText = normalized;
+
     for (const [crop, entries] of Object.entries(MANDI_PRICES)) {
-      if (normalized.includes(crop)) {
+      if (lookupText.includes(crop)) {
         const top = entries[0];
+        // MSP reference values (2024-25 season)
+        const MSP = { gehun: 2275, wheat: 2275, dhaan: 2300, rice: 2300, chawal: 2300, sarso: 5650, mustard: 5650, chana: 5440, gram: 5440, makka: 2225, maize: 2225, bajra: 2625, jowar: 3371 };
+        const msp = MSP[crop];
+        const mspNote = msp ? ` Sarkari MSP ${msp} hai — mandi rate ${top.price >= msp ? 'theek hai' : 'MSP se kum hai, dhyan rakho'}.` : '';
         return {
-          reply: `${crop} ka aaj ${top.market} mein bhaav ${top.price} rupye per ${top.unit} hai. Trend ${top.trend} chal raha hai. Seedha mandi agent se confirm karo. Aur kuch poochna hai?`,
+          reply: `${crop.charAt(0).toUpperCase() + crop.slice(1)} ka aaj ${top.market} mein bhaav ${top.price} rupye per ${top.unit} hai. Trend ${top.trend} chal raha hai.${mspNote} Seedha agent se confirm zaroor karo. Aur kuch poochna hai?`,
           intent: 'mandi',
           mock: true
         };
@@ -127,11 +370,11 @@ function getMockResponse(text) {
         return { reply: problem.reply, intent: 'crop', mock: true };
       }
     }
-    return { reply: CROP_PROBLEMS[0].reply, intent: 'crop', mock: true };
+    return { reply: "Fasal ki samasya samajh aa gayi. Thoda aur detail batao — patte ka rang kya hai, keede dikh rahe hain, ya paani ki kami lag rahi hai? Jitna describe karoge, utni achhi salah de sakta hoon. Aur kuch poochna hai?", intent: 'crop', mock: true };
   }
 
   const r = GENERAL_FALLBACK[Math.floor(Math.random() * GENERAL_FALLBACK.length)];
   return { reply: r, intent: 'unknown', mock: true };
 }
 
-module.exports = { getMockResponse, detectIntent };
+module.exports = { getMockResponse, detectIntent, GREETINGS, GOVERNMENT_SCHEME_RESPONSES, REGIONAL_CROP_ADVICE, SEASONAL_TIPS };

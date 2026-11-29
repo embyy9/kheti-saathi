@@ -777,43 +777,43 @@
 </div>
 
 <!-- ── Slide 10 — Technical Architecture ─────── -->
-<div class="slide" id="s10" style="background:var(--cream); padding:6% 8%; gap:4%;">
+<div class="slide" id="s10" style="background:var(--cream); padding:5% 7% 5% 7%; display:flex; flex-direction:column; gap:3%;">
   <div>
     <span class="kicker">Appendix B</span>
-    <h2 style="margin-top:1%;">Technical Architecture</h2>
+    <h2 style="margin-top:0.5%; font-size:clamp(1.4rem,2.5vw,2.2rem);">Technical Architecture</h2>
   </div>
-  <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:4%; flex:1; align-items:stretch;">
+  <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:3%; flex:1; min-height:0;">
     <!-- Left: Request flow -->
-    <div style="background:var(--white); border:1px solid var(--rule); border-radius:14px; padding:5% 6%;">
-      <p style="font-size:clamp(0.72rem,1vw,0.85rem); font-weight:600; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4%;">Request flow</p>
-      <div style="display:flex; flex-direction:column; gap:12px; font-size:clamp(0.82rem,1.2vw,0.98rem); color:var(--text-mid);">
-        <div style="display:flex; align-items:center; gap:12px;"><span style="background:var(--green-dark); color:white; border-radius:6px; padding:3px 12px; font-size:0.75rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> Web Speech API (hi-IN) → SpeechRecognition result</div>
-        <div style="margin-left:16px; color:var(--green-light); font-size:1.1rem; line-height:1;">↓</div>
-        <div style="display:flex; align-items:center; gap:12px;"><span style="background:var(--green-dark); color:white; border-radius:6px; padding:3px 12px; font-size:0.75rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> POST /api/query → { text, lang }</div>
-        <div style="margin-left:16px; color:var(--green-light); font-size:1.1rem; line-height:1;">↓</div>
-        <div style="display:flex; align-items:center; gap:12px;"><span style="background:var(--amber); color:white; border-radius:6px; padding:3px 12px; font-size:0.75rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Express</span> detectIntent() → "crop" | "mandi" | "weather" | "scheme"</div>
-        <div style="margin-left:16px; color:var(--green-light); font-size:1.1rem; line-height:1;">↓</div>
-        <div style="display:flex; align-items:center; gap:12px;"><span style="background:var(--amber); color:white; border-radius:6px; padding:3px 12px; font-size:0.75rem; font-weight:600; white-space:nowrap; flex-shrink:0;">ai.js</span> ANTHROPIC_API_KEY set? → Claude Haiku 5.5 : getMockResponse()</div>
-        <div style="margin-left:16px; color:var(--green-light); font-size:1.1rem; line-height:1;">↓</div>
-        <div style="display:flex; align-items:center; gap:12px;"><span style="background:var(--green-dark); color:white; border-radius:6px; padding:3px 12px; font-size:0.75rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> SpeechSynthesis → Google हिन्दी neural TTS → loop</div>
+    <div style="background:var(--white); border:1px solid var(--rule); border-radius:14px; padding:4% 5%; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
+      <p style="font-size:0.72rem; font-weight:600; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:3%; flex-shrink:0;">Request flow</p>
+      <div style="display:flex; flex-direction:column; gap:7px; font-size:clamp(0.75rem,1.1vw,0.88rem); color:var(--text-mid); flex:1;">
+        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--green-dark); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> Web Speech API (hi-IN) → SpeechRecognition result</div>
+        <div style="margin-left:14px; color:var(--green-light); font-size:0.9rem; line-height:1;">↓</div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--green-dark); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> POST /api/query → { text, lang }</div>
+        <div style="margin-left:14px; color:var(--green-light); font-size:0.9rem; line-height:1;">↓</div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--amber); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Express</span> detectIntent() → "crop" | "mandi" | "weather" | "scheme"</div>
+        <div style="margin-left:14px; color:var(--green-light); font-size:0.9rem; line-height:1;">↓</div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--amber); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">ai.js</span> ANTHROPIC_API_KEY → Claude Haiku 5.5 or getMockResponse()</div>
+        <div style="margin-left:14px; color:var(--green-light); font-size:0.9rem; line-height:1;">↓</div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--green-dark); color:white; border-radius:5px; padding:2px 10px; font-size:0.68rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> SpeechSynthesis → Google हिन्दी neural TTS → loop</div>
       </div>
     </div>
     <!-- Right: State machine + static note -->
-    <div style="display:flex; flex-direction:column; gap:4%;">
-      <div style="background:var(--white); border:1px solid var(--rule); border-radius:14px; padding:5% 6%; flex:1;">
-        <p style="font-size:clamp(0.72rem,1vw,0.85rem); font-weight:600; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4%;">Voice state machine</p>
-        <div style="font-size:clamp(0.82rem,1.2vw,0.98rem); color:var(--text-mid); line-height:2.2;">
-          <div><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:1px 8px; font-weight:600; color:var(--green-dark);">IDLE</span> → tap mic</div>
-          <div style="margin-left:8px; color:var(--green-light);">↓</div>
-          <div><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:1px 8px; font-weight:600; color:var(--green-dark);">LISTENING</span> → speech ends</div>
-          <div style="margin-left:8px; color:var(--green-light);">↓</div>
-          <div><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:1px 8px; font-weight:600; color:var(--green-dark);">PROCESSING</span> → reply arrives</div>
-          <div style="margin-left:8px; color:var(--green-light);">↓</div>
-          <div><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:1px 8px; font-weight:600; color:var(--green-dark);">SPEAKING</span> → TTS ends → IDLE</div>
+    <div style="display:flex; flex-direction:column; gap:3%; min-height:0;">
+      <div style="background:var(--white); border:1px solid var(--rule); border-radius:14px; padding:4% 5%; flex:1; overflow:hidden;">
+        <p style="font-size:0.72rem; font-weight:600; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4%;">Voice state machine</p>
+        <div style="font-size:clamp(0.75rem,1.1vw,0.88rem); color:var(--text-mid); line-height:1; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px;"><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:3px 9px; font-weight:700; font-size:0.72rem; color:var(--green-dark); white-space:nowrap;">IDLE</span><span style="color:var(--text-muted);">→ tap mic</span></div>
+          <div style="margin-left:8px; color:var(--green-light); font-size:0.85rem;">↓</div>
+          <div style="display:flex; align-items:center; gap:8px;"><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:3px 9px; font-weight:700; font-size:0.72rem; color:var(--green-dark); white-space:nowrap;">LISTENING</span><span style="color:var(--text-muted);">→ speech ends</span></div>
+          <div style="margin-left:8px; color:var(--green-light); font-size:0.85rem;">↓</div>
+          <div style="display:flex; align-items:center; gap:8px;"><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:3px 9px; font-weight:700; font-size:0.72rem; color:var(--green-dark); white-space:nowrap;">PROCESSING</span><span style="color:var(--text-muted);">→ reply arrives</span></div>
+          <div style="margin-left:8px; color:var(--green-light); font-size:0.85rem;">↓</div>
+          <div style="display:flex; align-items:center; gap:8px;"><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:3px 9px; font-weight:700; font-size:0.72rem; color:var(--green-dark); white-space:nowrap;">SPEAKING</span><span style="color:var(--text-muted);">→ TTS ends → IDLE</span></div>
         </div>
       </div>
-      <div style="background:var(--cream-dark); border-radius:12px; padding:5% 6%; font-size:clamp(0.78rem,1.1vw,0.9rem); color:var(--text-mid); line-height:1.6;">
-        <strong style="color:var(--green-dark);">Static fallback:</strong> docs/index.html (~80KB) inlines all mock data. No server needed — full voice loop runs in-browser via GitHub Pages.
+      <div style="background:var(--cream-dark); border-radius:12px; padding:4% 5%; font-size:clamp(0.72rem,1vw,0.82rem); color:var(--text-mid); line-height:1.5; flex-shrink:0;">
+        <strong style="color:var(--green-dark);">Static fallback:</strong> docs/index.html (~80KB) inlines all mock data. No server — full voice loop via GitHub Pages.
       </div>
     </div>
   </div>

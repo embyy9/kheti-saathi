@@ -776,63 +776,49 @@
   <span class="slide-num">09 / 12</span>
 </div>
 
-<!-- ── Slide 10 — Architecture Deep Dive ─────── -->
+<!-- ── Slide 10 — Technical Architecture ─────── -->
 <div class="slide" id="s10" style="background:var(--cream); padding:6% 8%; gap:4%;">
   <div>
     <span class="kicker">Appendix B</span>
     <h2 style="margin-top:1%;">Technical Architecture</h2>
   </div>
-  <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:4%; flex:1; align-items:start;">
-    <div style="display:flex; flex-direction:column; gap:3%;">
-      <!-- Architecture flow -->
-      <div style="background:var(--white); border:1px solid var(--rule); border-radius:14px; padding:5% 6%;">
-        <p style="font-size:clamp(0.72rem,1vw,0.85rem); font-weight:600; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:3%;">Request flow</p>
-        <div style="display:flex; flex-direction:column; gap:8px; font-size:clamp(0.78rem,1.2vw,0.95rem); color:var(--text-mid);">
-          <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--green-dark); color:white; border-radius:6px; padding:2px 10px; font-size:0.72rem; font-weight:600; white-space:nowrap;">Browser</span> Web Speech API (hi-IN) → SpeechRecognition result</div>
-          <div style="margin-left:16px; color:var(--green-light); font-size:1rem;">↓</div>
-          <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--green-dark); color:white; border-radius:6px; padding:2px 10px; font-size:0.72rem; font-weight:600; white-space:nowrap;">Browser</span> POST /api/query → { text, lang }</div>
-          <div style="margin-left:16px; color:var(--green-light); font-size:1rem;">↓</div>
-          <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--amber); color:white; border-radius:6px; padding:2px 10px; font-size:0.72rem; font-weight:600; white-space:nowrap;">Express</span> detectIntent() → "crop" | "mandi" | "weather" | "scheme"</div>
-          <div style="margin-left:16px; color:var(--green-light); font-size:1rem;">↓</div>
-          <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--amber); color:white; border-radius:6px; padding:2px 10px; font-size:0.72rem; font-weight:600; white-space:nowrap;">ai.js</span> ANTHROPIC_API_KEY set? → Claude Haiku 5.5 : getMockResponse()</div>
-          <div style="margin-left:16px; color:var(--green-light); font-size:1rem;">↓</div>
-          <div style="display:flex; align-items:center; gap:10px;"><span style="background:var(--green-dark); color:white; border-radius:6px; padding:2px 10px; font-size:0.72rem; font-weight:600; white-space:nowrap;">Browser</span> SpeechSynthesis → Google हिन्दी neural TTS → loop</div>
-        </div>
-      </div>
-      <!-- Static fallback note -->
-      <div style="background:var(--cream-dark); border-radius:12px; padding:4% 5%; font-size:clamp(0.78rem,1.1vw,0.9rem); color:var(--text-mid); line-height:1.6;">
-        <strong style="color:var(--green-dark);">GitHub Pages static mode:</strong> docs/index.html inlines all mock data + app logic (~80KB). No server. getMockResponse() runs directly in-browser. Full voice loop preserved.
+  <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:4%; flex:1; align-items:stretch;">
+    <!-- Left: Request flow -->
+    <div style="background:var(--white); border:1px solid var(--rule); border-radius:14px; padding:5% 6%;">
+      <p style="font-size:clamp(0.72rem,1vw,0.85rem); font-weight:600; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4%;">Request flow</p>
+      <div style="display:flex; flex-direction:column; gap:12px; font-size:clamp(0.82rem,1.2vw,0.98rem); color:var(--text-mid);">
+        <div style="display:flex; align-items:center; gap:12px;"><span style="background:var(--green-dark); color:white; border-radius:6px; padding:3px 12px; font-size:0.75rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> Web Speech API (hi-IN) → SpeechRecognition result</div>
+        <div style="margin-left:16px; color:var(--green-light); font-size:1.1rem; line-height:1;">↓</div>
+        <div style="display:flex; align-items:center; gap:12px;"><span style="background:var(--green-dark); color:white; border-radius:6px; padding:3px 12px; font-size:0.75rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> POST /api/query → { text, lang }</div>
+        <div style="margin-left:16px; color:var(--green-light); font-size:1.1rem; line-height:1;">↓</div>
+        <div style="display:flex; align-items:center; gap:12px;"><span style="background:var(--amber); color:white; border-radius:6px; padding:3px 12px; font-size:0.75rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Express</span> detectIntent() → "crop" | "mandi" | "weather" | "scheme"</div>
+        <div style="margin-left:16px; color:var(--green-light); font-size:1.1rem; line-height:1;">↓</div>
+        <div style="display:flex; align-items:center; gap:12px;"><span style="background:var(--amber); color:white; border-radius:6px; padding:3px 12px; font-size:0.75rem; font-weight:600; white-space:nowrap; flex-shrink:0;">ai.js</span> ANTHROPIC_API_KEY set? → Claude Haiku 5.5 : getMockResponse()</div>
+        <div style="margin-left:16px; color:var(--green-light); font-size:1.1rem; line-height:1;">↓</div>
+        <div style="display:flex; align-items:center; gap:12px;"><span style="background:var(--green-dark); color:white; border-radius:6px; padding:3px 12px; font-size:0.75rem; font-weight:600; white-space:nowrap; flex-shrink:0;">Browser</span> SpeechSynthesis → Google हिन्दी neural TTS → loop</div>
       </div>
     </div>
-    <div style="display:flex; flex-direction:column; gap:3%;">
-      <div style="background:var(--white); border:1px solid var(--rule); border-radius:14px; padding:5% 6%;">
-        <p style="font-size:clamp(0.72rem,1vw,0.85rem); font-weight:600; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:3%;">File map</p>
-        <div style="font-family:monospace; font-size:clamp(0.68rem,1vw,0.82rem); color:var(--text-mid); line-height:1.8;">
-          <div>server/</div>
-          <div>&nbsp;&nbsp;ai.js &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← Claude + fallback</div>
-          <div>&nbsp;&nbsp;mock-data.js &nbsp;← 600 lines, 30+ crops</div>
-          <div>&nbsp;&nbsp;index.js &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← Express /api/query</div>
-          <div>public/</div>
-          <div>&nbsp;&nbsp;app.js &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← state machine + voice</div>
-          <div>&nbsp;&nbsp;style.css &nbsp;&nbsp;&nbsp;&nbsp;← 772 lines, mobile-first</div>
-          <div>docs/</div>
-          <div>&nbsp;&nbsp;index.html &nbsp;&nbsp;← GitHub Pages, all-in-one</div>
+    <!-- Right: State machine + static note -->
+    <div style="display:flex; flex-direction:column; gap:4%;">
+      <div style="background:var(--white); border:1px solid var(--rule); border-radius:14px; padding:5% 6%; flex:1;">
+        <p style="font-size:clamp(0.72rem,1vw,0.85rem); font-weight:600; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4%;">Voice state machine</p>
+        <div style="font-size:clamp(0.82rem,1.2vw,0.98rem); color:var(--text-mid); line-height:2.2;">
+          <div><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:1px 8px; font-weight:600; color:var(--green-dark);">IDLE</span> → tap mic</div>
+          <div style="margin-left:8px; color:var(--green-light);">↓</div>
+          <div><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:1px 8px; font-weight:600; color:var(--green-dark);">LISTENING</span> → speech ends</div>
+          <div style="margin-left:8px; color:var(--green-light);">↓</div>
+          <div><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:1px 8px; font-weight:600; color:var(--green-dark);">PROCESSING</span> → reply arrives</div>
+          <div style="margin-left:8px; color:var(--green-light);">↓</div>
+          <div><span style="display:inline-block; background:var(--cream-dark); border-radius:5px; padding:1px 8px; font-weight:600; color:var(--green-dark);">SPEAKING</span> → TTS ends → IDLE</div>
         </div>
       </div>
-      <div style="background:var(--white); border:1px solid var(--rule); border-radius:14px; padding:5% 6%;">
-        <p style="font-size:clamp(0.72rem,1vw,0.85rem); font-weight:600; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:3%;">State machine</p>
-        <div style="font-size:clamp(0.78rem,1.1vw,0.9rem); color:var(--text-mid); line-height:1.9;">
-          <div><strong style="color:var(--green-dark);">IDLE</strong> → tap mic → <strong style="color:var(--green-dark);">LISTENING</strong></div>
-          <div><strong style="color:var(--green-dark);">LISTENING</strong> → speech end → <strong style="color:var(--green-dark);">PROCESSING</strong></div>
-          <div><strong style="color:var(--green-dark);">PROCESSING</strong> → reply → <strong style="color:var(--green-dark);">SPEAKING</strong></div>
-          <div><strong style="color:var(--green-dark);">SPEAKING</strong> → TTS end → <strong style="color:var(--green-dark);">IDLE</strong> / loop</div>
-        </div>
+      <div style="background:var(--cream-dark); border-radius:12px; padding:5% 6%; font-size:clamp(0.78rem,1.1vw,0.9rem); color:var(--text-mid); line-height:1.6;">
+        <strong style="color:var(--green-dark);">Static fallback:</strong> docs/index.html (~80KB) inlines all mock data. No server needed — full voice loop runs in-browser via GitHub Pages.
       </div>
     </div>
   </div>
   <span class="slide-num dark">10 / 12</span>
 </div>
-
 <!-- ── Slide 11 — Competitive Landscape ──────── -->
 <div class="slide" id="s11" style="background:var(--cream); padding:6% 8%; gap:4%;">
   <div>
@@ -877,35 +863,59 @@
 
 <!-- ── Slide 12 — Revenue Model ───────────────── -->
 <div class="slide" id="s12" style="background:var(--cream); display:grid; grid-template-columns:1fr 1fr; padding:0;">
-  <div style="background:var(--green-dark); display:flex; flex-direction:column; justify-content:flex-end; padding:8%;">
-    <span class="kicker" style="color:rgba(255,255,255,0.45);">Appendix D</span>
-    <h2 style="color:var(--white); margin-top:3%;">Revenue Model</h2>
-    <p style="color:rgba(255,255,255,0.55); margin-top:3%; font-size:clamp(0.82rem,1.3vw,1rem); line-height:1.6;">Free for farmers always. Revenue from the ecosystem that benefits when farmers thrive.</p>
-    <div style="margin-top:7%; padding-top:5%; border-top:1px solid rgba(255,255,255,0.14);">
-      <div><span class="num" style="font-size:clamp(2rem,4vw,3rem);">₹0</span></div>
-      <p style="color:rgba(255,255,255,0.45); font-size:clamp(0.72rem,1vw,0.85rem); margin-top:4px;">cost to the farmer — always free, always will be</p>
+  <div style="background:var(--green-dark); display:flex; flex-direction:column; justify-content:space-between; padding:8%;">
+    <!-- Top decorative area -->
+    <div style="display:flex; flex-direction:column; gap:5%;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:5%;">
+        <div style="background:rgba(255,255,255,0.07); border-radius:12px; padding:6% 7%; text-align:center;">
+          <div style="font-size:clamp(1.6rem,3vw,2.4rem); line-height:1;">🌾</div>
+          <p style="color:rgba(255,255,255,0.5); font-size:clamp(0.62rem,0.9vw,0.75rem); margin-top:6%;">Farmers</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.07); border-radius:12px; padding:6% 7%; text-align:center;">
+          <div style="font-size:clamp(1.6rem,3vw,2.4rem); line-height:1;">🏪</div>
+          <p style="color:rgba(255,255,255,0.5); font-size:clamp(0.62rem,0.9vw,0.75rem); margin-top:6%;">Dealers</p>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:5%;">
+        <div style="background:rgba(255,255,255,0.07); border-radius:12px; padding:6% 7%; text-align:center;">
+          <div style="font-size:clamp(1.6rem,3vw,2.4rem); line-height:1;">🏛️</div>
+          <p style="color:rgba(255,255,255,0.5); font-size:clamp(0.62rem,0.9vw,0.75rem); margin-top:6%;">Govt</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.07); border-radius:12px; padding:6% 7%; text-align:center;">
+          <div style="font-size:clamp(1.6rem,3vw,2.4rem); line-height:1;">📊</div>
+          <p style="color:rgba(255,255,255,0.5); font-size:clamp(0.62rem,0.9vw,0.75rem); margin-top:6%;">Data</p>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom: title + ₹0 stat -->
+    <div>
+      <span class="kicker" style="color:rgba(255,255,255,0.45);">Appendix D</span>
+      <h2 style="color:var(--white); margin-top:3%;">Revenue Model</h2>
+      <p style="color:rgba(255,255,255,0.55); margin-top:3%; font-size:clamp(0.78rem,1.2vw,0.95rem); line-height:1.5;">Free for farmers always. Revenue from the ecosystem that benefits when farmers thrive.</p>
+      <div style="margin-top:5%; padding-top:5%; border-top:1px solid rgba(255,255,255,0.14);">
+        <div style="font-size:clamp(2rem,4vw,3rem); font-weight:800; color:var(--white); line-height:1;">₹0</div>
+        <p style="color:rgba(255,255,255,0.45); font-size:clamp(0.68rem,0.95vw,0.8rem); margin-top:4px;">cost to the farmer — always free</p>
+      </div>
     </div>
   </div>
-  <div style="display:flex; flex-direction:column; justify-content:center; padding:8%; gap:5%;">
-    <div style="display:flex; flex-direction:column; gap:4px; padding-bottom:5%; border-bottom:1px solid var(--rule);">
-      <span style="font-size:clamp(0.68rem,1vw,0.8rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Stream 1 — B2B SaaS</span>
-      <strong style="font-size:clamp(0.9rem,1.4vw,1.1rem); color:var(--green-dark);">Agri-input dealers &amp; FPOs</strong>
-      <p>₹499/month per dealer for white-labelled "ask our agronomist" widget embedded in their existing farmer engagement flow. Target: 50,000 input dealers in India.</p>
+  <div style="display:flex; flex-direction:column; justify-content:center; padding:7% 8%; gap:4%;">
+    <div style="display:flex; flex-direction:column; gap:3px; padding-bottom:4%; border-bottom:1px solid var(--rule);">
+      <span style="font-size:clamp(0.62rem,0.9vw,0.75rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Stream 1 — B2B SaaS</span>
+      <strong style="font-size:clamp(0.85rem,1.3vw,1rem); color:var(--green-dark);">Agri-input dealers &amp; FPOs</strong>
+      <p style="font-size:clamp(0.78rem,1.1vw,0.88rem); line-height:1.55;">₹499/month per dealer for a white-labelled "ask our agronomist" widget. Target: 50,000 input dealers in India.</p>
     </div>
-    <div style="display:flex; flex-direction:column; gap:4px; padding-bottom:5%; border-bottom:1px solid var(--rule);">
-      <span style="font-size:clamp(0.68rem,1vw,0.8rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Stream 2 — Govt Partnership</span>
-      <strong style="font-size:clamp(0.9rem,1.4vw,1.1rem); color:var(--green-dark);">State agri departments</strong>
-      <p>License Kheti Saathi as the voice layer for existing state Kisan helplines and digital extension programs. Per-state contract, 3-year terms.</p>
+    <div style="display:flex; flex-direction:column; gap:3px; padding-bottom:4%; border-bottom:1px solid var(--rule);">
+      <span style="font-size:clamp(0.62rem,0.9vw,0.75rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Stream 2 — Govt Partnership</span>
+      <strong style="font-size:clamp(0.85rem,1.3vw,1rem); color:var(--green-dark);">State agri departments</strong>
+      <p style="font-size:clamp(0.78rem,1.1vw,0.88rem); line-height:1.55;">License Kheti Saathi as the voice layer for existing Kisan helplines and digital extension programs. Per-state contract, 3-year terms.</p>
     </div>
-    <div style="display:flex; flex-direction:column; gap:4px;">
-      <span style="font-size:clamp(0.68rem,1vw,0.8rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Stream 3 — Data Intelligence</span>
-      <strong style="font-size:clamp(0.9rem,1.4vw,1.1rem); color:var(--green-dark);">Anonymised crop signal data</strong>
-      <p>Aggregate, anonymised query patterns (crop stress signals, price sensitivity, regional disease spread) sold as intelligence feeds to commodity traders, insurance companies, and seed/fertilizer manufacturers. Privacy-first; no PII ever leaves the device.</p>
+    <div style="display:flex; flex-direction:column; gap:3px;">
+      <span style="font-size:clamp(0.62rem,0.9vw,0.75rem); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">Stream 3 — Data Intelligence</span>
+      <strong style="font-size:clamp(0.85rem,1.3vw,1rem); color:var(--green-dark);">Anonymised crop signal data</strong>
+      <p style="font-size:clamp(0.78rem,1.1vw,0.88rem); line-height:1.55;">Aggregate query patterns sold as intelligence feeds to commodity traders and insurers. Privacy-first — no PII ever leaves the device.</p>
     </div>
   </div>
   <span class="slide-num dark">12 / 12</span>
-
 </div>
-
 </body>
 </html>

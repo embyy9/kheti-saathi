@@ -27,6 +27,7 @@ const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = fs.existsSync(path.join(__dirname, 'public'))
   ? path.join(__dirname, 'public')
   : path.join(__dirname, '..', 'public');
+const { respectfulReply } = require(path.join(PUBLIC_DIR, 'speech.js'));
 
 app.use(express.json({ limit: '64kb' }));
 app.use(express.static(PUBLIC_DIR));
@@ -48,7 +49,7 @@ app.post('/api/query', async (req, res) => {
 
   try {
     const result = await queryAdvisor(text, history);
-    res.json(result);
+    res.json({ ...result, reply: respectfulReply(result.reply) });
   } catch (err) {
     console.error('Query handler error:', err);
     res.json({

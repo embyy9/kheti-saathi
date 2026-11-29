@@ -770,7 +770,7 @@ main#chat-area::-webkit-scrollbar { display: none; }
       <div class="brand-logo">🌱</div>
       <div class="brand-text">
         <span class="brand-name">खेती साथी</span>
-        <span class="brand-sub">आपका खेती सहायक · बोलो या लिखो</span>
+        <span class="brand-sub">आपका खेती सहायक · बोलिए या लिखिए</span>
       </div>
     </div>
     <div class="header-actions">
@@ -791,7 +791,7 @@ main#chat-area::-webkit-scrollbar { display: none; }
       <!-- Hero -->
       <section class="hero">
         <p class="hero-label">खेत से मंडी तक · हमेशा आपके साथ</p>
-        <h1 class="hero-heading">नमस्ते, किसान भाई!</h1>
+        <h1 class="hero-heading">नमस्ते! आपका स्वागत है।</h1>
         <p class="hero-sub">आज क्या जानना चाहते हो?</p>
       </section>
 
@@ -816,7 +816,7 @@ main#chat-area::-webkit-scrollbar { display: none; }
         <main id="chat-area" aria-live="polite" aria-label="Chat conversation">
           <div class="welcome-hint" id="welcome-hint">
             <div class="welcome-hint-avatar">🌾</div>
-            <div class="welcome-hint-bubble">नमस्ते! माइक दबाओ या लिखो।</div>
+            <div class="welcome-hint-bubble">नमस्ते! माइक दबाइए या लिखिए।</div>
           </div>
         </main>
       </div>
@@ -835,7 +835,7 @@ main#chat-area::-webkit-scrollbar { display: none; }
           id="text-input"
           class="main-textarea"
           rows="3"
-          placeholder="यहाँ लिखो या माइक बटन दबाओ..."
+          placeholder="यहाँ लिखिए या माइक बटन दबाइए..."
           autocomplete="off"
           spellcheck="false"
           inputmode="text"
@@ -924,7 +924,20 @@ main#chat-area::-webkit-scrollbar { display: none; }
     </div>
   </div>
 
+  <script src="../public/speech.js"></script>
   <script>
+const synth = window.speechSynthesis;
+const speaker = KhetiSpeech.createSpeaker(synth, SpeechSynthesisUtterance, {
+  onStart: () => { setState('SPEAKING'); setStatus('Jawab sunaiye...'); },
+  onEnd: () => setState('IDLE'),
+  onError: error => {
+    setState('IDLE');
+    setStatus(error === 'hindi-voice-unavailable'
+      ? 'Hindi voice nahi mili. Chrome mein kholiye ya device settings mein Hindi voice install karein.'
+      : 'Awaaz poori nahi ho paayi — kripya upar jawab padhein.');
+  }
+});
+
 // ── Mock data (inlined from server/mock-data.js) ──────────────────────────
 const MANDI_PRICES = {
   wheat: [
@@ -1179,7 +1192,7 @@ const CROP_PROBLEMS = [
     keywords: ["drip", "sprinkler", "trickle", "drip irrigation", "sinchai yojana", "ड्रिप", "बूंद"],
     reply: [
       "Drip lagao — 40 se 70% paani bachta hai. Maharashtra mein 90% subsidy milti hai! UP, MP, Rajasthan mein 50-80%. Tomato, cotton, anar ke liye best hai. Sarkar ki horticulture yojana ya bank (NABARD ke zariye) se subsidy milti hai — nazdiki bank mein poochho. Kisan Call Center 1551 pe call karo — free hain. Aur kuch?",
-      "Drip irrigation ke liye PM Krishi Sinchai Yojana (PMKSY) ke tahat subsidy milti hai. Maharashtra 90%, UP-MP-Rajasthan 50-80%. Nazdiki bank ya jan seva kendra (CSC) mein jaao. Kisan Call Center 1551 pe poochho — free hain. Aur kuch poochna hai?"
+      "Drip irrigation ke liye PM Krishi Sinchai Yojana (PMKSY) ke tahat subsidy milti hai. Maharashtra 90%, UP-MP-Rajasthan 50-80%. Nazdiki bank ya jan seva kendra (CSC) mein jaao. Kisan Call Center 1551 pe poochho — free hain. Aur kuch poochna है?"
     ]
   },
   {
@@ -1197,7 +1210,7 @@ const CROP_PROBLEMS = [
   {
     keywords: ["store karna", "ghun", "storage", "anaaj mein keeda", "bhandaran", "भंडारण", "घुन", "gehun mein ghun", "storage mein keeda", "anaaj store", "kab bechna chahiye"],
     reply: [
-      "Anaaj mein ghun (weevil) lage hain toh: Aluminium Phosphide tablet istemal karo — 2 tablet per tonne, store band karo 7 din. Gehun 12% se kum moisture par rakhna — zyada moisture mein fungi lagti hai. Dhoop mein sookha ke phir store karo. Jaldi bechna ho ya wait karna — mandi ke trend dekho. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+      "Anaaj mein ghun (weevil) lage hain toh: Aluminium Phosphide tablet istemal karo — 2 tablet per tonne, store band karo 7 din. Gehun 12% se kum moisture par rakhna — zyada moisture mein fungi lagti hai. Dhoop mein sookha ke phir store karo. Jaldi bechna ho ya wait karna — mandi ke trend dekho. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna है?"
     ]
   },
 ];
@@ -1205,7 +1218,7 @@ const CROP_PROBLEMS = [
 const WEATHER_RESPONSES = [
   "Agle 2 din: aaj dhoop, kal se baarish. Spray ya bawai ka kaam aaj nipta lo. Naali saaf karo. Zyada jaankari ke liye Kisan Call Center 1551 pe call karo. Aur kuch poochna hai?",
   "Is hafte saaf mausam — 22 se 36 degree. Khushk hai toh sinchai karo subah ya shaam. Dopahar 11 se 3 baje khet mein kam karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch?",
-  "Teen din: do din saaf, teesre din aandhi-baarish aa sakti hai. Fasal ko bamboo se sahara do. Harvesting nikalni ho toh do din mein nipta lo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?",
+  "Teen din: do din saaf, teesre din aandhi-baarish aa sakti hai. Fasal ko bamboo se sahara do. Harvesting nikalni ho toh do din mein nipta lo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna है?",
   "Aaj badal chhaye hain, baarish ho sakti hai shaam tak. Khule mein rakha anaaj ya khad cover kar lo. Spray plan ho toh kal kar lena. Kisan Call Center 1551 pe call karo — free hain. Aur kuch?",
 ];
 
@@ -1220,15 +1233,15 @@ const CROP_RECOMMENDATIONS = [
   },
   {
     keywords: ["rabi", "november", "navanbar", "winter", "sardi", "नवंबर", "रबी", "सर्दी"],
-    reply: "Rabi season (October-March) mein: gehun, sarso, chana, masoor, jau. October-November mein bawai karni chahiye. Gehun ke liye 4-6 bar sinchai zaroori hai. Aapka state kya hai — uspe depend karta hai kaunsa variety best rahega. Kisan Call Center 1551 — free hain. Aur kuch poochna hai?"
+    reply: "Rabi season (October-March) mein: gehun, sarso, chana, masoor, jau. October-November mein bawai karni chahiye. Gehun ke liye 4-6 bar sinchai zaroori hai. Aapka state kya hai — uspe depend karta hai kaunsa variety best rahega. Kisan Call Center 1551 — free hain. Aur kuch poochna है?"
   },
   {
     keywords: ["kharif", "june", "july", "august", "barsat", "barsaat", "जून", "जुलाई", "खरीफ", "बारसात"],
-    reply: "Kharif season mein (June-September): dhaan, cotton, bajra, maize, moong, udad. Barish pe depend karta hai — agar bore pump hai toh cotton ya soybean try karo. Aapki mitti kaisi hai, sandy ya clay? Kisan Call Center 1551 — free hain. Aur kuch poochna hai?"
+    reply: "Kharif season mein (June-September): dhaan, cotton, bajra, maize, moong, udad. Barish pe depend karta hai — agar bore pump hai toh cotton ya soybean try karo. Aapki mitti kaisi hai, sandy ya clay? Kisan Call Center 1551 — free hain. Aur kuch poochna है?"
   },
   {
     keywords: ["recommend", "suggestion", "batao kaun sa", "kaun si fasal", "konsi fasal", "which crop", "कौन सी फसल", "कौन सा फसल", "रिकमेंडेशन", "सुझाव", "कौन सा लगाएं", "fasal suggest", "fasal batao", "best fasal", "acchi fasal"],
-    reply: "Acchi fasal ke liye teen cheez zaroori hain: mausam, mitti, aur paani. Seedha batao — aapka state kya hai aur abhi kaunsa mahina hai? Jaise December mein UP mein gehun, Rajasthan mein sarso, Odisha mein dhaan. Kisan Call Center 1551 — free hain. Aur kuch poochna hai?"
+    reply: "Acchi fasal ke liye teen cheez zaroori hain: mausam, mitti, aur paani. Seedha batao — aapka state kya hai aur abhi kaunsa mahina hai? Jaise December mein UP mein gehun, Rajasthan mein sarso, Odisha mein dhaan. Kisan Call Center 1551 — free hain. Aur kuch poochna है?"
   },
 ];
 
@@ -1248,19 +1261,19 @@ const GREETINGS = [
 const GOVERNMENT_SCHEME_RESPONSES = [
   {
     keywords: ["pm-kisan", "pmkisan", "pm kisan", "6000"],
-    reply: "PM-KISAN: saal mein 6000 rupye, teen kisht mein seedha bank mein. pmkisan.gov.in pe naam check karo. Register nahi ho toh jan seva kendra (CSC) ya naazdiki bank jaao, Aadhaar aur khet ka kagaz leke. Kisan Call Center 1551 ya nazdiki bank se bhi pooch sakte ho. Aur kuch poochna hai?"
+    reply: "PM-KISAN: saal mein 6000 rupye, teen kisht mein seedha bank mein. pmkisan.gov.in pe naam check karo. Register nahi ho toh jan seva kendra (CSC) ya naazdiki bank jaao, Aadhaar aur khet ka kagaz leke. Kisan Call Center 1551 ya nazdiki bank se bhi pooch sakte ho. Aur kuch poochna है?"
   },
   {
     keywords: ["enam", "e-nam", "e nam", "online mandi", "दूसरे राज्य बेचना", "1551", "kisan call center"],
-    reply: "e-NAM — online mandi platform jahan aap doosre state mein bhi fasal bech sakte ho. Register karne ke liye apni naazdiki mandi secretary se milo ya enam.gov.in dekho. Aadhaar aur bank account chahiye. Kisan Call Center 1551 pe call karo — free hai, Hindi mein baat karo, woh nearest e-NAM mandi bhi batayenge. Aur kuch poochna hai?"
+    reply: "e-NAM — online mandi platform jahan aap doosre state mein bhi fasal bech sakte ho. Register karne ke liye apni naazdiki mandi secretary se milo ya enam.gov.in dekho. Aadhaar aur bank account chahiye. Kisan Call Center 1551 pe call karo — free hai, Hindi mein baat karo, woh nearest e-NAM mandi bhi batayenge. Aur kuch poochna है?"
   },
   {
     keywords: ["soil health card", "mitti card", "swasthya card", "मिट्टी कार्ड", "shc", "mitti ka swasthya card", "soil health"],
-    reply: "Mitti ka Swasthya Card (Soil Health Card) — sarkar ne 23 crore se zyada cards baante hain. Iske liye soilhealth.dac.gov.in ya nazdiki Krishi Kendra mein jaao. Card mein aapki mitti ka NPK level, pH, aur recommended khaad sab likha hota hai — free mein milta hai. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    reply: "Mitti ka Swasthya Card (Soil Health Card) — sarkar ne 23 crore se zyada cards baante hain. Iske liye soilhealth.dac.gov.in ya nazdiki Krishi Kendra mein jaao. Card mein aapki mitti ka NPK level, pH, aur recommended khaad sab likha hota hai — free mein milta hai. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna है?"
   },
   {
     keywords: ["pmksy", "krishi sinchai", "drip subsidy", "sinchai yojana", "pm krishi sinchai"],
-    reply: "PM Krishi Sinchai Yojana (PMKSY) — drip aur sprinkler irrigation par subsidy milti hai. Maharashtra mein 90%, UP-MP-Rajasthan mein 50-80%. Nazdiki bank ya jan seva kendra (CSC) mein jaao ya state horticulture department se apply karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna hai?"
+    reply: "PM Krishi Sinchai Yojana (PMKSY) — drip aur sprinkler irrigation par subsidy milti hai. Maharashtra mein 90%, UP-MP-Rajasthan mein 50-80%. Nazdiki bank ya jan seva kendra (CSC) mein jaao ya state horticulture department se apply karo. Kisan Call Center 1551 pe call karo — free hain. Aur kuch poochna है?"
   },
   {
     keywords: ["pmfby", "fasal bima", "bima", "insurance", "crop insurance", "pmfby form", "bima apply", "bima kaise", "bima deadline", "bima last date", "fasal bima form"],
@@ -1268,7 +1281,7 @@ const GOVERNMENT_SCHEME_RESPONSES = [
   },
   {
     keywords: ["kcc", "kisan credit", "loan", "udhar"],
-    reply: "KCC — Kisan Credit Card. 3 lakh tak loan sirf 4% interest par. SBI, PNB, ya cooperative bank mein apply karo. Documents: Aadhaar, khet ka patta, photo. 7-14 din mein card milta hai. Kisan Call Center 1551 ya nazdiki bank se bhi pooch sakte ho. Aur kuch poochna hai?"
+    reply: "KCC — Kisan Credit Card. 3 lakh tak loan sirf 4% interest par. SBI, PNB, ya cooperative bank mein apply karo. Documents: Aadhaar, khet ka patta, photo. 7-14 din mein card milta hai. Kisan Call Center 1551 ya nazdiki bank se bhi pooch sakte ho. Aur kuch poochna है?"
   },
 ];
 
@@ -1384,7 +1397,7 @@ function getMockResponse(text, history = []) {
       return { reply: SEASONAL_TIPS.zaid + " Kisan Call Center 1551 — free hain. Aur kuch poochna hai?", intent: 'season', mock: true };
     }
     if (/rabi|रबी/i.test(text)) {
-      return { reply: SEASONAL_TIPS.rabi + " Kisan Call Center 1551 — free hain. Aur kuch poochna hai?", intent: 'season', mock: true };
+      return { reply: SEASONAL_TIPS.rabi + " Kisan Call Center 1551 — free hain. Aur kuch poochna है?", intent: 'season', mock: true };
     }
     return {
       reply: `Teen mukhy mausam hain:\n• Kharif: ${SEASONAL_TIPS.kharif}\n• Rabi: ${SEASONAL_TIPS.rabi}\n• Zaid: ${SEASONAL_TIPS.zaid}\nKisan Call Center 1551 — free hain. Aur kuch poochna hai?`,
@@ -1485,7 +1498,6 @@ function getMockResponse(text, history = []) {
 
 // ── App logic (inlined from public/app.js, modified for static/GitHub Pages) ──
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-const synth = window.speechSynthesis;
 
 let appState    = 'IDLE';
 let recog       = null;
@@ -1518,13 +1530,6 @@ document.addEventListener('DOMContentLoaded', () => {
   textInput.addEventListener('keydown', onTextKeydown);
   textInput.addEventListener('input', autoResizeTextarea);
 
-  synth.getVoices();
-  if (synth.onvoiceschanged !== undefined) {
-    synth.onvoiceschanged = () => { voicesReady = true; };
-  } else {
-    voicesReady = true;
-  }
-
   const langPill = document.querySelector('.lang-pill');
   if (langPill) {
     langPill.textContent = LANG_LABELS[currentLang] || 'हिं';
@@ -1546,7 +1551,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function greet() {
-  const text = 'Namaste! Main Kheti Saathi hoon — aapka kisan dost. Fasal ki samasya, mandi bhaav, ya mausam — kuch bhi poochho!';
+  const text = 'नमस्ते! मैं खेती साथी हूँ। फसल, मंडी भाव या मौसम के बारे में अपना सवाल बताइए।';
   addBotBubble(text, 'unknown');
 
   if (!SpeechRec) {
@@ -1586,7 +1591,7 @@ function onMicClick() {
     return;
   }
   if (appState === 'SPEAKING') {
-    synth.cancel();
+    speaker.cancel();
     setState('IDLE');
   }
   if (appState === 'PROCESSING') return;
@@ -1751,7 +1756,7 @@ async function processQuery(text) {
 
   lastQuery = text;
 
-  if (appState === 'SPEAKING') synth.cancel();
+  if (appState === 'SPEAKING') speaker.cancel();
   setState('PROCESSING');
   setStatus('Jawab dhundh raha hoon...');
   setLiveTranscript('');
@@ -1761,6 +1766,7 @@ async function processQuery(text) {
 
   // Static version: call getMockResponse directly — no network fetch
   const data = getMockResponse(text, conversationHistory);
+  data.reply = KhetiSpeech.respectfulReply(data.reply);
   conversationHistory.push(
     { role: 'user', content: text },
     { role: 'assistant', content: data.reply.trim().slice(0, 2000) }
@@ -1778,6 +1784,7 @@ async function processQuery(text) {
   speakText(data.reply, () => {
     if (sessionIsVoice) {
       setTimeout(() => {
+        if (!sessionIsVoice || appState !== 'IDLE') return;
         setStatus('Phir se boliye...');
         startListening();
       }, 600);
@@ -1787,296 +1794,87 @@ async function processQuery(text) {
     }
   });
 }
-
-function hindiNumToWords(n) {
-  if (isNaN(n)) return String(n);
-  n = Math.round(n);
-  const ones = [
-    '', 'ek', 'do', 'teen', 'chaar', 'paanch', 'chhah', 'saat', 'aath', 'nau', 'das',
-    'gyarah', 'barah', 'terah', 'chaudah', 'pandrah', 'solah', 'satrah', 'atharah', 'unees', 'bees'
-  ];
-  if (n === 0) return 'shunya';
-  if (n <= 20) return ones[n];
-  if (n < 100) {
-    const tens = ['', '', 'bees', 'tees', 'chaalees', 'pachaas', 'saath', 'sattar', 'assee', 'nabbe'];
-    return tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : '');
-  }
-  if (n < 1000) {
-    const h = ones[Math.floor(n / 100)] + ' sau';
-    return h + (n % 100 ? ' ' + hindiNumToWords(n % 100) : '');
-  }
-  if (n < 100000) {
-    const th = hindiNumToWords(Math.floor(n / 1000)) + ' hazaar';
-    return th + (n % 1000 ? ' ' + hindiNumToWords(n % 1000) : '');
-  }
-  const l = hindiNumToWords(Math.floor(n / 100000)) + ' lakh';
-  return l + (n % 100000 ? ' ' + hindiNumToWords(n % 100000) : '');
-}
-
-const CROP_TTS_MAP = {
-  'cotton':  'kapas',
-  'maize':   'makka',
-  'wheat':   'gehun',
-  'rice':    'chawal',
-  'tomato':  'tamatar',
-  'potato':  'aalu',
-  'onion':   'pyaaz',
-  'mustard': 'sarso',
-  'soybean': 'soyabean',
-  'jaggery': 'gur',
-  'gram':    'chana',
-};
-
-function preprocessForTTS(text) {
-  return text
-    .replace(/\b(\d+)\b/g, (_, n) => hindiNumToWords(parseInt(n, 10)))
-    .replace(/₹/g, 'rupye')
-    .replace(/per quintal/gi, 'per kuintal')
-    .replace(/([0-9]+)-([0-9]+)/g, '$1 se $2')
-    .replace(/\bPMFBY\b/g, 'pradhan mantri fasal bima yojana')
-    .replace(/\bPM-?KISAN\b/gi, 'pradhan mantri kisan')
-    .replace(/\bKCC\b/g, 'kisan credit card')
-    .replace(/\bDAP\b/g, 'dee-ei-pee')
-    .replace(/\bNPK\b/g, 'en-pee-kay')
-    .replace(/\bMSP\b/g, 'minimum support price')
-    .replace(/\bKVK\b/g, 'krishi vigyan kendra')
-    .replace(/\bCSC\b/g, 'common service centre')
-    .replace(/\b(cotton|maize|wheat|rice|tomato|potato|onion|mustard|soybean|jaggery|gram)\b/gi,
-      (_, w) => CROP_TTS_MAP[w.toLowerCase()] || w)
-    .replace(/•/g, ' ')
-    .replace(/—/g, ', ')
-    .replace(/\*/g, '')
-    .replace(/\n+/g, '. ')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-}
-
-function pickHindiVoice() {
-  const voices = synth.getVoices();
-  return (
-    voices.find(v => v.name === 'Google हिन्दी') ||
-    voices.find(v => v.name.includes('Google') && v.lang === 'hi-IN') ||
-    voices.find(v => v.name.includes('Lekha')) ||
-    voices.find(v => v.name.includes('Hemant')) ||
-    voices.find(v => v.lang === 'hi-IN' && v.localService) ||
-    voices.find(v => v.lang === 'hi-IN') ||
-    voices.find(v => v.lang.startsWith('hi')) ||
-    voices.find(v => v.lang === 'en-IN')
-  );
-}
-
-function speakText(text, onDone) {
-  setState('SPEAKING');
-  setStatus('Bol raha hoon...');
-  synth.cancel();
-
-  const ttsText = preprocessForTTS(text);
-
-  const u = new SpeechSynthesisUtterance(ttsText);
-  u.lang  = 'hi-IN';
-  u.rate  = 0.82;
-  u.pitch = 0.95;
-
-  let keepAliveInterval = null;
-  let safetyTimeout     = null;
-
-  u.onstart = () => {
-    keepAliveInterval = setInterval(() => {
-      if (synth.speaking) {
-        synth.pause();
-        setTimeout(() => { if (synth.speaking || synth.paused) synth.resume(); }, 50);
-      }
-    }, 10000);
-    const maxMs = Math.max(15000, (ttsText.length / 20) * 1000 + 5000);
-    safetyTimeout = setTimeout(() => {
-      clearInterval(keepAliveInterval);
-      synth.cancel();
-      setState('IDLE');
-      if (onDone) onDone();
-    }, maxMs);
-  };
-
-  u.onend = () => {
-    clearInterval(keepAliveInterval);
-    clearTimeout(safetyTimeout);
-    setState('IDLE');
-    if (onDone) onDone();
-  };
-
-  u.onerror = (e) => {
-    clearInterval(keepAliveInterval);
-    clearTimeout(safetyTimeout);
-    if (e.error !== 'interrupted' && e.error !== 'canceled') {
-      setStatus('Awaaz nahi aayi — upar jawab padh sakate ho');
-    }
-    setState('IDLE');
-    if (onDone) onDone();
-  };
-
-  function doSpeak() {
-    const best = pickHindiVoice();
-    if (best) u.voice = best;
-    if (synth.paused) synth.resume();
-    synth.speak(u);
-  }
-
-  if (synth.getVoices().length > 0) {
-    setTimeout(doSpeak, 50);
-  } else {
-    const prevHandler = synth.onvoiceschanged;
-    synth.onvoiceschanged = () => {
-      synth.onvoiceschanged = prevHandler || null;
-      voicesReady = true;
-      setTimeout(doSpeak, 50);
-    };
-    setTimeout(() => { if (!voicesReady) doSpeak(); }, 2000);
-  }
-}
+function hindiNumToWords(n) { return KhetiSpeech.numberWords(n); }
+function preprocessForTTS(text) { return KhetiSpeech.preprocess(text); }
+function speakText(text, onDone) { speaker.speak(text, onDone); }
 
 function addUserBubble(text) {
   const row = document.createElement('div');
   row.className = 'bubble-row user-row';
-  row.innerHTML = `
-    <div class="bubble-avatar">👤</div>
-    <div class="bubble user-bubble">
-      ${escHtml(text)}
-      <span class="bubble-time">${timeNow()}</span>
-    </div>`;
+  row.innerHTML = `<div class="bubble-avatar">👤</div><div class="bubble user-bubble">${escHtml(text)}<span class="bubble-time">${timeNow()}</span></div>`;
   chatArea.appendChild(row);
   scrollToBottom();
 }
-
 function addBotBubble(text, intent) {
-  const hint = document.getElementById('welcome-hint');
-  if (hint) hint.remove();
-
-  const intentLabel = { mandi: 'Mandi Bhaav', weather: 'Mausam', crop: 'Fasal', unknown: '' }[intent] || '';
-  const intentClass = `intent-${intent}`;
-  const badge = intentLabel
-    ? `<span class="intent-badge ${intentClass}">${intentLabel}</span><br>`
-    : '';
-
+  document.getElementById('welcome-hint')?.remove();
+  const label = { mandi: 'Mandi Bhaav', weather: 'Mausam', crop: 'Fasal' }[intent] || '';
+  const badge = label ? `<span class="intent-badge intent-${intent}">${label}</span><br>` : '';
   const row = document.createElement('div');
   row.className = 'bubble-row bot-row';
-  row.innerHTML = `
-    <div class="bubble-avatar">🌾</div>
-    <div class="bubble bot-bubble">
-      ${badge}${escHtml(text)}
-      <span class="bubble-time">${timeNow()}</span>
-    </div>`;
+  row.innerHTML = `<div class="bubble-avatar">🌾</div><div class="bubble bot-bubble">${badge}${escHtml(text)}<span class="bubble-time">${timeNow()}</span></div>`;
   chatArea.appendChild(row);
   scrollToBottom();
   return row;
 }
-
 function addTypingIndicator() {
   const row = document.createElement('div');
   row.className = 'bubble-row bot-row';
-  row.innerHTML = `
-    <div class="bubble-avatar">🌾</div>
-    <div class="typing-bubble">
-      <span></span><span></span><span></span>
-    </div>`;
+  row.innerHTML = '<div class="bubble-avatar">🌾</div><div class="typing-bubble"><span></span><span></span><span></span></div>';
   chatArea.appendChild(row);
   scrollToBottom();
   return row;
 }
-
-function removeTypingIndicator() {
-  if (typingRow && typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
-  typingRow = null;
-}
-
-function setState(s) {
-  appState = s;
-  document.body.dataset.state = s;
-
+function removeTypingIndicator() { typingRow?.remove(); typingRow = null; }
+function setState(state) {
+  appState = state;
+  document.body.dataset.state = state;
   if (micIcon && stopIcon) {
-    micIcon.style.display  = (s === 'LISTENING') ? 'none' : 'block';
-    stopIcon.style.display = (s === 'LISTENING') ? 'block' : 'none';
+    micIcon.style.display = state === 'LISTENING' ? 'none' : 'block';
+    stopIcon.style.display = state === 'LISTENING' ? 'block' : 'none';
   }
 }
-
-function setStatus(msg) {
-  if (statusEl) statusEl.textContent = msg;
+function setStatus(message) { if (statusEl) statusEl.textContent = message; }
+function setLiveTranscript(message) { if (liveTranscript) liveTranscript.textContent = message; }
+function scrollToBottom() { chatArea.scrollTop = chatArea.scrollHeight; }
+function escHtml(text) {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('\n', '<br>');
 }
-
-function setLiveTranscript(msg) {
-  if (liveTranscript) liveTranscript.textContent = msg;
-}
-
-function scrollToBottom() {
-  chatArea.scrollTop = chatArea.scrollHeight;
-}
-
-function escHtml(str) {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/\n/g, '<br>');
-}
-
-function timeNow() {
-  return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-}
-
-window.toggleInfoModal = function() {
+function timeNow() { return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }); }
+window.toggleInfoModal = function () {
   const modal = document.getElementById('info-modal');
   if (!modal) return;
   const infoBtn = document.getElementById('info-btn');
-
   modal.classList.toggle('open');
   if (modal.classList.contains('open')) {
     document.body.style.overflow = 'hidden';
     const closeBtn = modal.querySelector('.info-modal-close');
-    if (closeBtn) {
-      closeBtn.setAttribute('tabindex', '0');
-      setTimeout(() => closeBtn.focus(), 50);
-    }
-    modal.querySelectorAll('a, button, [tabindex]').forEach(el => {
-      if (!el.getAttribute('tabindex')) el.setAttribute('tabindex', '0');
-    });
-    modal._trapHandler = (e) => {
-      if (e.key !== 'Tab') return;
-      const focusable = Array.from(
-        modal.querySelectorAll('a, button, [tabindex="0"], input, select, textarea')
-      ).filter(el => !el.disabled);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last  = focusable[focusable.length - 1];
-      if (e.shiftKey) {
-        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
-      } else {
-        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
+    if (closeBtn) { closeBtn.setAttribute('tabindex', '0'); setTimeout(() => closeBtn.focus(), 50); }
+    modal._trapHandler = event => {
+      if (event.key !== 'Tab') return;
+      const elements = [...modal.querySelectorAll('a, button, [tabindex="0"], input, select, textarea')].filter(el => !el.disabled);
+      if (!elements.length) return;
+      const first = elements[0], last = elements.at(-1);
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     };
     modal.addEventListener('keydown', modal._trapHandler);
   } else {
     document.body.style.overflow = '';
     if (infoBtn) setTimeout(() => infoBtn.focus(), 50);
-    if (modal._trapHandler) {
-      modal.removeEventListener('keydown', modal._trapHandler);
-      modal._trapHandler = null;
-    }
+    if (modal._trapHandler) modal.removeEventListener('keydown', modal._trapHandler);
+    modal._trapHandler = null;
   }
 };
-
-document.addEventListener('click', (e) => {
+document.addEventListener('click', event => {
   const modal = document.getElementById('info-modal');
-  if (modal && e.target === modal) toggleInfoModal();
+  if (modal && event.target === modal) toggleInfoModal();
 });
-
 document.addEventListener('DOMContentLoaded', () => {
   const chips = document.querySelector('.chip-pills');
-  const btn   = document.querySelector('.sample-pill');
-  if (chips) {
-    chips.style.display = 'flex';
-  }
+  const btn = document.querySelector('.sample-pill');
+  if (chips) chips.style.display = 'flex';
   if (btn) {
-    if (!btn.querySelector('.chevron')) {
-      btn.innerHTML = 'Sawaalon ke udaaharan <span class="chevron">▾</span>';
-    }
+    if (!btn.querySelector('.chevron')) btn.innerHTML = 'Sawaalon ke udaaharan <span class="chevron">▾</span>';
     btn.setAttribute('aria-expanded', 'true');
   }
 });

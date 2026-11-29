@@ -7,7 +7,7 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node --test tests/conversation.test.js && playwright test tests/kheti-saathi.spec.js",
+    "test": "node --test tests/conversation.test.js tests/speech.test.js && playwright test tests/kheti-saathi.spec.js",
     "test:conversation": "node --test tests/conversation.test.js"
   },
   "repository": {

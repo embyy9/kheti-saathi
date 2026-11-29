@@ -1,5 +1,42 @@
 const { test, expect } = require('@playwright/test');
 
+test.describe('12. Speech playback', () => {
+  test('the app speaks the full formatted response and stays speaking until the last chunk', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('kheti_visited', '1');
+      window.testUtterances = [];
+      window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+      Object.defineProperty(window, 'speechSynthesis', { value: {
+        getVoices: () => [{ name: 'Test', lang: 'hi-IN', localService: true }],
+        cancel() {}, resume() {}, paused: false,
+        speak(utterance) { window.testUtterances.push(utterance); }
+      } });
+    });
+    const reply = 'Bhai, tum apni fasal dekho. 🌾 ₹2,340, 2.5 kg, 29-35 din. ' + 'आपका सवाल समझने के लिए जानकारी चाहिए। '.repeat(15);
+    await page.route('**/api/query', route => route.fulfill({ json: { reply, intent: 'crop' } }));
+    await page.goto('http://localhost:3000');
+    await sendTextMessage(page, 'Meri fasal ka sawaal');
+    await expect(page.locator('.bot-bubble').last()).toContainText('aap apni fasal dekhiye');
+    await expect(page.locator('body')).toHaveAttribute('data-state', 'SPEAKING');
+    const result = await page.evaluate(() => {
+      const states = [];
+      for (let i = 0; i < window.testUtterances.length; i++) {
+        states.push(document.body.dataset.state);
+        window.testUtterances[i].onend();
+      }
+      return { text: window.testUtterances.map(u => u.text).join(' '), states, state: document.body.dataset.state };
+    });
+    expect(result.states.length).toBeGreaterThan(1);
+    expect(result.states.every(state => state === 'SPEAKING')).toBeTruthy();
+    expect(result.state).toBe('IDLE');
+    expect(result.text).toContain('दो हज़ार तीन सौ चालीस रुपये');
+    expect(result.text).toContain('दो दशमलव पाँच किलोग्राम');
+    expect(result.text).toContain('उनतीस से पैंतीस');
+    expect(result.text).not.toMatch(/🌾|\bbhai\b|\btum\b/i);
+    expect(result.text).toMatch(/जानकारी चाहिए।$/);
+  });
+});
+
 // ─── Conversation memory regressions (local response stubs, no AI key) ──────
 test.describe('11. Conversation Memory', () => {
   async function replyTo(page, text, expected) {
@@ -180,10 +217,10 @@ test.describe('1. UI Load Tests', () => {
     await expect(brandName).toContainText('खेती साथी');
   });
 
-  test('TC-004: Hero section shows "नमस्ते, किसान भाई!"', async ({ page }) => {
+  test('TC-004: Hero section shows a respectful neutral greeting', async ({ page }) => {
     const heading = page.locator('.hero-heading');
     await expect(heading).toBeVisible();
-    await expect(heading).toContainText('नमस्ते, किसान भाई');
+    await expect(heading).toContainText('आपका स्वागत');
   });
 
   test('TC-005: Exactly 3 chip buttons present', async ({ page }) => {
@@ -209,7 +246,7 @@ test.describe('1. UI Load Tests', () => {
     // The greet() function fires on DOMContentLoaded — wait for first bot bubble
     const firstBotBubble = page.locator('.bot-bubble').first();
     await expect(firstBotBubble).toBeVisible({ timeout: 5000 });
-    await expect(firstBotBubble).toContainText('Namaste');
+    await expect(firstBotBubble).toContainText('नमस्ते');
   });
 
   test('TC-010: Textarea is present and editable', async ({ page }) => {

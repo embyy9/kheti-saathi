@@ -6,6 +6,16 @@
 
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 const synth = window.speechSynthesis;
+const speaker = KhetiSpeech.createSpeaker(synth, SpeechSynthesisUtterance, {
+  onStart: () => { setState('SPEAKING'); setStatus('Jawab sunaiye...'); },
+  onEnd: () => setState('IDLE'),
+  onError: error => {
+    setState('IDLE');
+    setStatus(error === 'hindi-voice-unavailable'
+      ? 'Hindi voice nahi mili. Chrome mein kholiye ya device settings mein Hindi voice install karein.'
+      : 'Awaaz poori nahi ho paayi — kripya upar jawab padhein.');
+  }
+});
 
 let appState    = 'IDLE';
 let recog       = null;
@@ -76,7 +86,7 @@ async function checkHealth() {
 
 // ── Greeting ──────────────────────────────────────────────────────────────
 function greet() {
-  const text = 'Namaste! Main Kheti Saathi hoon — aapka kisan dost. Fasal ki samasya, mandi bhaav, ya mausam — kuch bhi poochho!';
+  const text = 'नमस्ते! मैं खेती साथी हूँ। फसल, मंडी भाव या मौसम के बारे में अपना सवाल बताइए।';
   addBotBubble(text, 'unknown');
 
   // FIX VOICE-02: Handle no-SpeechRec case with in-chat bubble + disabled mic
@@ -103,7 +113,7 @@ function greet() {
   } else {
     localStorage.setItem('kheti_visited', '1');
     // Speak greeting only on first visit
-    speakText(text, () => setStatus('Mic button dabao ya neeche type karein'));
+    speaker.speak(text, () => setStatus('Mic button dabao ya neeche type karein'));
   }
 }
 
@@ -114,7 +124,7 @@ function onMicClick() {
     return;
   }
   if (appState === 'SPEAKING') {
-    synth.cancel();
+    speaker.cancel();
     setState('IDLE');
   }
   if (appState === 'PROCESSING') return; // ignore during processing
@@ -295,7 +305,7 @@ async function processQuery(text) {
 
   lastQuery = text;   // FIX UX-10: store for retry button
 
-  if (appState === 'SPEAKING') synth.cancel();
+  if (appState === 'SPEAKING') speaker.cancel();
   setState('PROCESSING');
   setStatus('Jawab dhundh raha hoon...');
   setLiveTranscript('');
@@ -319,7 +329,7 @@ async function processQuery(text) {
     if (typeof data.reply !== 'string' || !data.reply.trim() || data.intent === 'error') {
       throw new Error('invalid reply');
     }
-
+    data.reply = KhetiSpeech.respectfulReply(data.reply);
     conversationHistory.push(
       { role: 'user', content: text },
       { role: 'assistant', content: data.reply.trim().slice(0, 2000) }
@@ -335,9 +345,10 @@ async function processQuery(text) {
     addBotBubble(data.reply, data.intent || 'unknown');
 
     // FIX VOICE-06: Auto-restart mic after TTS if voice session
-    speakText(data.reply, () => {
+    speaker.speak(data.reply, () => {
       if (sessionIsVoice) {
         setTimeout(() => {
+          if (!sessionIsVoice || appState !== 'IDLE') return;
           setStatus('Phir se boliye...');
           startListening();
         }, 600);
@@ -364,174 +375,23 @@ async function processQuery(text) {
     chatArea.appendChild(row);
     scrollToBottom();
 
-    speakText(msg, () => setState('IDLE'));
+    speaker.speak(msg, () => setState('IDLE'));
   }
 }
 
 // ── Hindi Number-to-Words (FIX VOICE-01) ─────────────────────────────────
 function hindiNumToWords(n) {
-  if (isNaN(n)) return String(n);
-  n = Math.round(n);
-  const ones = [
-    '', 'ek', 'do', 'teen', 'chaar', 'paanch', 'chhah', 'saat', 'aath', 'nau', 'das',
-    'gyarah', 'barah', 'terah', 'chaudah', 'pandrah', 'solah', 'satrah', 'atharah', 'unees', 'bees'
-  ];
-  if (n === 0) return 'shunya';
-  if (n <= 20) return ones[n];
-  if (n < 100) {
-    const tens = ['', '', 'bees', 'tees', 'chaalees', 'pachaas', 'saath', 'sattar', 'assee', 'nabbe'];
-    return tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : '');
-  }
-  if (n < 1000) {
-    const h = ones[Math.floor(n / 100)] + ' sau';
-    return h + (n % 100 ? ' ' + hindiNumToWords(n % 100) : '');
-  }
-  if (n < 100000) {
-    const th = hindiNumToWords(Math.floor(n / 1000)) + ' hazaar';
-    return th + (n % 1000 ? ' ' + hindiNumToWords(n % 1000) : '');
-  }
-  const l = hindiNumToWords(Math.floor(n / 100000)) + ' lakh';
-  return l + (n % 100000 ? ' ' + hindiNumToWords(n % 100000) : '');
+  return KhetiSpeech.numberWords(n);
 }
 
 // ── TTS Preprocessing (FIX VOICE-01, VOICE-04, VOICE-07) ─────────────────
-// Crop name map for TTS
-const CROP_TTS_MAP = {
-  'cotton':  'kapas',
-  'maize':   'makka',
-  'wheat':   'gehun',
-  'rice':    'chawal',
-  'tomato':  'tamatar',
-  'potato':  'aalu',
-  'onion':   'pyaaz',
-  'mustard': 'sarso',
-  'soybean': 'soyabean',
-  'jaggery': 'gur',
-  'gram':    'chana',
-};
-
 function preprocessForTTS(text) {
-  return text
-    // Numbers first — convert to Hindi words
-    .replace(/\b(\d+)\b/g, (_, n) => hindiNumToWords(parseInt(n, 10)))
-    .replace(/₹/g, 'rupye')
-    .replace(/per quintal/gi, 'per kuintal')
-    .replace(/([0-9]+)-([0-9]+)/g, '$1 se $2')
-    // Abbreviations — expand to speakable form
-    .replace(/\bPMFBY\b/g, 'pradhan mantri fasal bima yojana')
-    .replace(/\bPM-?KISAN\b/gi, 'pradhan mantri kisan')
-    .replace(/\bKCC\b/g, 'kisan credit card')
-    .replace(/\bDAP\b/g, 'dee-ei-pee')
-    .replace(/\bNPK\b/g, 'en-pee-kay')
-    .replace(/\bMSP\b/g, 'minimum support price')
-    .replace(/\bKVK\b/g, 'krishi vigyan kendra')
-    .replace(/\bCSC\b/g, 'common service centre')
-    // Crop name normalization (FIX VOICE-07)
-    .replace(/\b(cotton|maize|wheat|rice|tomato|potato|onion|mustard|soybean|jaggery|gram)\b/gi,
-      (_, w) => CROP_TTS_MAP[w.toLowerCase()] || w)
-    // Structural cleanup (FIX VOICE-04)
-    .replace(/•/g, ' ')
-    .replace(/—/g, ', ')
-    .replace(/\*/g, '')
-    .replace(/\n+/g, '. ')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-}
-
-// ── Voice selection helper (FIX VOICE-05) ────────────────────────────────
-function pickHindiVoice() {
-  const voices = synth.getVoices();
-  return (
-    voices.find(v => v.name === 'Google हिन्दी') ||
-    voices.find(v => v.name.includes('Google') && v.lang === 'hi-IN') ||
-    voices.find(v => v.name.includes('Lekha')) ||
-    voices.find(v => v.name.includes('Hemant')) ||
-    voices.find(v => v.lang === 'hi-IN' && v.localService) ||
-    voices.find(v => v.lang === 'hi-IN') ||
-    voices.find(v => v.lang.startsWith('hi')) ||
-    voices.find(v => v.lang === 'en-IN')
-  );
+  return KhetiSpeech.preprocess(text);
 }
 
 // ── Speech synthesis (FIX VOICE-01/04/05/06/07/08/09) ────────────────────
 function speakText(text, onDone) {
-  setState('SPEAKING');
-  setStatus('Bol raha hoon...');
-  synth.cancel();
-
-  const ttsText = preprocessForTTS(text);  // FIX VOICE-01/04/07: full preprocessing
-
-  const u = new SpeechSynthesisUtterance(ttsText);
-  u.lang  = 'hi-IN';
-  u.rate  = 0.82;
-  u.pitch = 0.95;
-
-  // FIX VOICE-08: keepalive interval and safety timeout
-  let keepAliveInterval = null;
-  let safetyTimeout     = null;
-
-  u.onstart = () => {
-    keepAliveInterval = setInterval(() => {
-      if (synth.speaking) {
-        synth.pause();
-        setTimeout(() => { if (synth.speaking || synth.paused) synth.resume(); }, 50);
-      }
-    }, 10000);
-    // Max speaking time: estimate 20 chars/sec at rate 0.82
-    const maxMs = Math.max(15000, (ttsText.length / 20) * 1000 + 5000);
-    safetyTimeout = setTimeout(() => {
-      console.warn('[TTS] Safety timeout — forcing onDone');
-      clearInterval(keepAliveInterval);
-      synth.cancel();
-      setState('IDLE');
-      if (onDone) onDone();
-    }, maxMs);
-  };
-
-  u.onend = () => {
-    clearInterval(keepAliveInterval);
-    clearTimeout(safetyTimeout);
-    setState('IDLE');
-    if (onDone) onDone();
-  };
-
-  // FIX VOICE-09: Show Hindi notification on TTS error (not for interrupted/canceled)
-  u.onerror = (e) => {
-    clearInterval(keepAliveInterval);
-    clearTimeout(safetyTimeout);
-    console.warn('[TTS] Error:', e.error);
-    if (e.error !== 'interrupted' && e.error !== 'canceled') {
-      setStatus('Awaaz nahi aayi — upar jawab padh sakate ho');
-    }
-    setState('IDLE');
-    if (onDone) onDone();
-  };
-
-  // FIX VOICE-05: Wait for voices to load before speaking
-  function doSpeak() {
-    const best = pickHindiVoice();
-    if (best) {
-      u.voice = best;
-      console.log('[TTS] Using voice:', best.name, best.lang);
-    } else {
-      console.warn('[TTS] No suitable voice found, using default');
-    }
-    if (synth.paused) synth.resume();
-    synth.speak(u);
-  }
-
-  if (synth.getVoices().length > 0) {
-    setTimeout(doSpeak, 50);
-  } else {
-    // Wait for voices to load, max 2s
-    const prevHandler = synth.onvoiceschanged;
-    synth.onvoiceschanged = () => {
-      synth.onvoiceschanged = prevHandler || null;
-      voicesReady = true;
-      setTimeout(doSpeak, 50);
-    };
-    setTimeout(() => { if (!voicesReady) doSpeak(); }, 2000); // hard fallback
-  }
+  speaker.speak(text, onDone);
 }
 
 // ── Chat bubble builders ──────────────────────────────────────────────────

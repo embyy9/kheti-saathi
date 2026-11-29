@@ -77,7 +77,7 @@ These examples describe the demo experience. Claude-generated wording may differ
 
 - **Voice-first**: Web Speech API (`hi-IN`) — works in Chrome/Android Chrome
 - **Hindi/Hinglish input**: Supports Devanagari Hindi and Roman-script Hinglish; recognition is fixed to `hi-IN`, not a multilingual advisory system
-- **Browser TTS**: Prefers an available Hindi voice, with rate 0.82 and pitch 0.95; voice availability and quality depend on the browser and device
+- **Browser TTS**: Prefers a Hindi voice, speaks complete replies in short chunks, uses Hindi words for numbers and omits emojis; pronunciation and voice quality still depend on the browser and device
 - **Demo topic coverage**: Crop problems, illustrative mandi prices, sample weather, government schemes, cotton bollworm, drip irrigation, water/drought, soil testing, and KCC loans
 - **Mock mode**: Pre-written responses without an AI API key; not a guarantee of offline speech recognition
 - **Optional AI mode**: Claude-generated responses with automatic demo fallback on API errors
@@ -97,7 +97,7 @@ These examples describe the demo experience. Claude-generated wording may differ
 | Personalization | Some keyword-based regional demo guidance | A persistent farm profile, crop-stage tracking, and reminders |
 | Schemes | General explanations | Current eligibility checks, verified deadlines, and application assistance |
 
-**AI-generated does not mean verified.** Claude mode receives the current question, recent conversation history, and system prompt, without retrieved agricultural sources or live weather/market tools. It can generate unsupported prices, forecasts, or treatment recommendations. Some existing prompt examples encourage exact quantities and confident predictions without enough evidence; safer prompting and validation remain necessary.
+**AI-generated does not mean verified.** Claude mode receives the current question, recent conversation history, and system prompt, without retrieved agricultural sources or live weather/market tools. The prompt uses respectful, gender-neutral “aap” language and instructs the AI not to invent diagnoses, treatment quantities, prices, or forecasts. Expert review and validation remain necessary.
 
 Use this app as a demonstration and a starting point for questions. Confirm consequential advice with a local agricultural expert/KVK, official scheme information, and applicable product labels. Demo data must not be treated as current market or weather information.
 
